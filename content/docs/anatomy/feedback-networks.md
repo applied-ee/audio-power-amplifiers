@@ -16,6 +16,7 @@ _This page is in progress._
 - Loop gain
 - Gain setting
 - DC servos
+- Offset trimmer and servo compared: Marantz 2275 and Onkyo A-8170
 
 ## The Engineering Problem
 

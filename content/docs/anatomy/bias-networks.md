@@ -15,6 +15,7 @@ _This page is in progress._
 - Quiescent current
 - Thermal tracking
 - Thermal runaway
+- Bias adjustment in the Marantz 2275 and Onkyo A-8170
 
 ## The Engineering Problem
 

@@ -21,6 +21,7 @@ _This page is in progress._
 - Ripple
 - Inrush
 - Energy storage
+- Triac-controlled transformer drive: Carver M-500t
 
 ## The Engineering Problem
 

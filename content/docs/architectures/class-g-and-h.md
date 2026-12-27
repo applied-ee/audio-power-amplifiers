@@ -14,3 +14,4 @@ _This page is in progress._
 - Multiple supply rails
 - Rail switching
 - Rail tracking
+- Two-level switched rails: Carver M-500t

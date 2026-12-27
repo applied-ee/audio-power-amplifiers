@@ -4,6 +4,11 @@ Notes on, and links to, source material. The reading list itself is in `content/
 
 Do not commit copyrighted books, papers, or service manuals. Record where each one can be obtained instead.
 
-## Possible case study
+Local copies of manuals go in `references/manuals/`, which git ignores.
 
-- **Onkyo A-8170** — candidate for *Reverse Engineering Commercial Amplifiers*, if its service manual and schematics can be obtained.
+## Case studies
+
+- **[Overview](case-studies.md)** — the three roles, a comparison, the chapter map, and the rules for using service manuals
+- **[Marantz 2275](marantz-2275.md)** — the baseline
+- **[Onkyo A-8170](onkyo-a-8170.md)** — the main case study
+- **[Carver M-500t](carver-m-500t.md)** — the departure

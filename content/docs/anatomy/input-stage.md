@@ -15,6 +15,7 @@ _This page is in progress._
 - Long-tailed pairs
 - Common-mode rejection
 - Input impedance
+- Bipolar and JFET pairs compared: Marantz 2275 and Onkyo A-8170
 
 ## The Engineering Problem
 

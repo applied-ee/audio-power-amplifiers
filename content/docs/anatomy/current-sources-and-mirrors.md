@@ -14,6 +14,7 @@ _This page is in progress._
 - Constant-current sources
 - Active loads
 - Current mirror topologies
+- LED-referenced sources in the Onkyo A-8170
 
 ## The Engineering Problem
 

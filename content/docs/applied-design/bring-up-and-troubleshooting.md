@@ -17,3 +17,4 @@ _This page is in progress._
 - Bias adjustment
 - Oscillation
 - Fault isolation
+- Cascading failures in direct-coupled stages: Marantz 2275

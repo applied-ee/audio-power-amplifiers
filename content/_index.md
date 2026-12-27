@@ -11,7 +11,7 @@ type: docs
 
 The task is deceptively simple: reproduce an input waveform at a higher power level. Everything that makes it difficult is where the interesting electrical engineering lives. The load is not a resistor, the transistors are not linear, the supply is not constant, and the whole assembly is trying to heat itself out of adjustment.
 
-This notebook is an engineering exploration rather than a collection of schematics or a guide to one particular amplifier. One principle runs through it:
+This notebook is an engineering exploration rather than a collection of schematics or a service guide. Three real amplifiers carry it: the Marantz 2275 as the baseline, the Onkyo A-8170 as the main case study, and the Carver M-500t where convention is set aside. One principle runs through it:
 
 > **Derive why a circuit works, simulate it, build it, measure it, and investigate why the measurements sometimes disagree with theory.**
 

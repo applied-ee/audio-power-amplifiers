@@ -7,6 +7,11 @@ resources/
 # Hugo lock
 .hugo_build.lock
 
+# Copyrighted service manuals: local copies only, never committed
+references/manuals/
+*.pdf
+*.PDF
+
 # Claude Code local settings
 .claude/
 

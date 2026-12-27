@@ -1,0 +1,44 @@
+# Carver M-500t: Case Study Notes
+
+The departure from convention. Roles, comparison, and the rules for using service manuals are in [case-studies.md](case-studies.md).
+
+**Source:** *Carver M-500t Power Amplifier Service Manual*, with service bulletin M-500t-1. Local copy only.
+
+> **Hazard:** the triac control circuit is connected directly to the mains, and the high rails are about 148 V apart. A grounded oscilloscope probe on the mains side can be lethal and destructive. This amplifier is the last of the three to be worked on, and not without experience and suitable isolation equipment.
+
+## Published ratings
+
+- More than 200 W per channel into 8 Ω, both channels driven, 20 Hz to 20 kHz, 0.05% THD
+- 2.0 V input for 200 W; damping factor more than 30
+- Weight 10.5 kg
+
+The specification page lists a 220 V supply while the schematic shows 120 V. Check the author's unit before relying on either.
+
+## How it differs
+
+| Area | What is there |
+|------|---------------|
+| Rails | Two levels, about ±40 V and ±74 V. Diodes feed the output stage from the low rails; transistor switches (2SD1047/2SB817) bring in the high rails when the output needs them |
+| Transformer drive | A triac in the primary controls how much of each mains cycle reaches the transformer. The supply is compared with a reference and the error returns through an optocoupler |
+| Voltage stages | Fed from a separate ±74 V supply |
+| Input | One half of an NJM072 op-amp per channel, followed by complementary discrete stages |
+| Output | Two complementary pairs per channel (2SD845/2SB755) with 0.22 Ω emitter resistors |
+| Bridging | One channel inverts, so the pair can drive a single load |
+
+## Worth teaching
+
+- **Heat** — most music sits well below full power, so running from the low rails wastes less voltage across the output devices.
+- **Class G or H?** — switching between fixed rails is what this book calls rail switching. Makers and authors use the two letters inconsistently, so the mechanism matters more than the label.
+- **Regulating before the transformer** — the control loop acts on the primary, which is part of how a 200 W per channel amplifier can weigh 10.5 kg.
+- **A repair detail** — bulletin M-500t-1 calls for spacing two reservoir capacitors off the board because they vent from the bottom.
+
+## Reported but not supported by the manual
+
+Secondhand descriptions of Carver amplifiers mention three supply tiers. This schematic shows two for the output stage.
+
+## Open questions
+
+- At what output level do the rail switches operate, and what distortion do they add?
+- How does the control loop respond to a sudden demand?
+- How is DC offset controlled?
+- Which circuit changes, if any, are specific to the "t" version?

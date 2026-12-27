@@ -16,6 +16,7 @@ _This page is in progress._
 - Active loading
 - Cascoding
 - Bootstrapping
+- A cascoded example: Onkyo A-8170
 
 ## The Engineering Problem
 

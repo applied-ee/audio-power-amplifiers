@@ -4,7 +4,7 @@
 
 A practical, in-depth reference on audio power amplifiers: the engineering problem, the architectures, the subsystems, and the work of designing, building, measuring, and repairing them. The author is a novice who is learning to repair power amplifiers and intends one day to design and build a solid-state one. The book exists to build the understanding both require.
 
-It is an engineering exploration, not a collection of schematics or a guide to one amplifier.
+It is an engineering exploration, not a collection of schematics or a service guide. Three of the author's own amplifiers carry it: the Marantz 2275 as the baseline, the Onkyo A-8170 as the main case study, and the Carver M-500t as the departure from convention.
 
 This is one volume in a set of engineering notebooks (alongside `ee-notebook`, `embedded`, and `digital-logic-notebook`). It shares their voice, structure, and Hugo setup.
 
@@ -35,6 +35,8 @@ Each part is a directory with `bookCollapseSection: true` in its `_index.md`; ea
 
 ## Scope & the Sibling Notebooks
 
+- **Three case studies.** Derive the general idea, then show the Marantz, then the Onkyo, then the Carver only where it differs. Never force a comparison. Read `references/case-studies.md` and the amplifier's own notes first, and never guess circuit details.
+- **Power amplifier only.** The preamp sections of the Marantz and Onkyo are reserved for a future volume.
 - **Solid-state emphasis.** Tubes are covered in *Alternative Architectures* and could become their own part later.
 - **General theory belongs to `ee-notebook`** (device basics, op-amps, passives, instruments). Refer to it by notebook and section name rather than duplicating it. This book covers what is specific to power amplifiers.
 - **`ee-notebook`'s *Power Amplifier Evolution* section** is the short version of this book. Keep the two consistent.
@@ -50,7 +52,7 @@ See `styleguide.md` for the full rules. The essentials:
 - **Labelled evidence** — calculated, simulated, measured, and published values are kept distinct; never invent measurements
 - **Running example** — 1 V RMS in, 100 W into 8 Ω, ±45 V rails
 - **Evergreen entries** — no dates in filenames or frontmatter
-- **No copyrighted manuals, books, or papers in the repository**
+- **No copyrighted manuals, books, or papers in the repository** — this includes scans, excerpts, and full schematics redrawn from a manual; draw original, simplified, stage-level figures instead
 
 ## Adding a Page
 

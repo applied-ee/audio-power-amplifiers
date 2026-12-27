@@ -17,7 +17,7 @@ Repair teaches a great deal, but it can be done with an incomplete picture. A fa
 
 The task sounds simple: reproduce a waveform at a higher power level. Everything that makes it difficult is where the interesting electrical engineering lives.
 
-This is not a collection of schematics or a guide to one particular amplifier. It follows five activities: understanding the problem, measuring success, exploring architectures, engineering the individual subsystems, and integrating and validating a complete design. The principle behind all of them is to derive why a circuit works, simulate it, build it, measure it, and investigate why the measurements sometimes disagree with the theory.
+This is not a collection of schematics or a service guide. The Onkyo is its main example, joined by two other amplifiers I own: a Marantz 2275, which shows each idea in a simpler form, and a Carver M-500t, which breaks many of the usual rules. Preamps are saved for another volume. The book follows five activities: understanding the problem, measuring success, exploring architectures, engineering the individual subsystems, and integrating and validating a complete design. The principle behind all of them is to derive why a circuit works, simulate it, build it, measure it, and investigate why the measurements sometimes disagree with the theory.
 
 The emphasis is on solid-state amplifiers. Tubes appear where they help explain an idea, and may earn more space later.
 

@@ -1,0 +1,41 @@
+# Marantz 2275: Case Study Notes
+
+The baseline amplifier. Roles, comparison, and the rules for using service manuals are in [case-studies.md](case-studies.md).
+
+**Source:** *Marantz Service Manual, Model 2275 Stereophonic Receiver*. Local copy only.
+
+> **Gap:** this copy ends at manual page 37. The schematics, pages 38 and 39, are missing. A complete copy is needed before tracing the circuit.
+
+## Published ratings
+
+- 75 W per channel into 8 Ω or 4 Ω, 40 W into 16 Ω, all channels driven, 20 Hz to 20 kHz, 0.25% THD
+- Damping factor 60
+- 1 V at MAIN IN for rated output
+
+## Power amplifier
+
+From the manual's circuit description (pages 5 and 6) and parts list (pages 26 and 27).
+
+| Stage | What is there |
+|-------|---------------|
+| Input | Bipolar differential pair (2SC1327), coupled through a capacitor |
+| VAS | 2SA721 fed from one side of the pair |
+| Bias | Adjustable transistor circuit with a varistor, thermally coupled to the output heatsink |
+| Pre-driver and driver | 2SA794/2SC1567, then 2SD382/2SB537 |
+| Output | One complementary pair of socketed power transistors, SJ2518/SJ2517 |
+| DC offset | Trimmer, adjusted for zero at the speaker terminals |
+| Protection | Discrete limiter that removes drive to keep the output stage in its safe area; separate discrete circuit for the speaker relay, with a 3 to 5 second delay |
+| Supply | 2 × 13,000 µF reservoirs, 55 V rated |
+
+## Worth teaching
+
+- **Close to the running example** — 1 V in and a gain of about 24.5 (*calculated*), against the book's 1 V, 100 W, and gain of about 28.
+- **A clean dividing line** — PRE OUT and MAIN IN jacks separate the preamp from the power amplifier, so the power amplifier can be driven and measured alone.
+- **Failures cascade** — the manual warns that the stages are direct coupled, so one failed part can take others with it. Every neighbour is checked before power returns.
+
+## Open questions
+
+- What are the rail voltages?
+- The manual describes the output transistors' collectors as the center point. Is the output stage a compound (Sziklai) arrangement? Confirm on the schematic.
+- What loads the VAS?
+- What modern devices suit the original output and bias parts?

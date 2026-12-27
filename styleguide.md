@@ -128,6 +128,22 @@ Where it fits, reuse the book's running example so chapters build on each other:
 
 ---
 
+## The Three Case Studies
+
+Present the general principle first, then the real amplifiers in this order:
+
+1. **Marantz 2275** — the baseline, showing the stage in its simplest form
+2. **Onkyo A-8170** — the main case study, showing the stage refined
+3. **Carver M-500t** — only where it departs from convention
+
+Leave out a comparison that teaches nothing.
+
+The running example above stays as the round-number case for derivations. The three amplifiers are compared with it; keep each set of numbers separate.
+
+Values from a service manual are *published* evidence and are cited as such. The rules for using the manuals are in `references/case-studies.md`.
+
+---
+
 ## Final Principle
 
 Derive why a circuit works, simulate it, build it, measure it, and investigate why the measurements sometimes disagree with theory. That is applied electrical engineering.

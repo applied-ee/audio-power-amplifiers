@@ -18,3 +18,4 @@ _This page is in progress._
 - Short-circuit
 - Overtemperature
 - Speaker protection
+- Discrete and IC protection compared: Marantz 2275 and Onkyo A-8170
