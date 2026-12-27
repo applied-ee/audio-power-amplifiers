@@ -201,5 +201,29 @@
     "aliases": [
       "harmonics"
     ]
+  },
+  {
+    "term": "signal-to-noise ratio",
+    "definition": "The level of a stated reference signal compared with the noise, in decibels. It is only meaningful with its reference, input condition, and weighting.",
+    "anchor": "signal-to-noise-ratio",
+    "aliases": [
+      "SNR"
+    ]
+  },
+  {
+    "term": "A-weighting",
+    "definition": "A measurement filter that imitates the ear's reduced sensitivity to quiet low and very high frequencies. It strongly understates hum.",
+    "anchor": "a-weighting",
+    "aliases": [
+      "A-weighted"
+    ]
+  },
+  {
+    "term": "ground loop",
+    "definition": "A closed path formed when equipment is joined by more than one ground connection. Mains-related current in it adds hum to the signal.",
+    "anchor": "ground-loop",
+    "aliases": [
+      "ground loops"
+    ]
   }
 ]

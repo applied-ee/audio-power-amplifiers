@@ -11,6 +11,7 @@ The baseline amplifier. Roles, comparison, and the rules for using service manua
 - 75 W per channel into 8 Ω or 4 Ω, 40 W into 16 Ω, all channels driven, 20 Hz to 20 kHz, 0.25% THD
 - Damping factor 60
 - 1 V at MAIN IN for rated output
+- Signal-to-noise 82 dB at Aux, which includes the preamp; reference and weighting not stated
 
 ## Power amplifier
 

@@ -11,6 +11,7 @@ The departure from convention. Roles, comparison, and the rules for using servic
 - More than 200 W per channel into 8 Ω, both channels driven, 20 Hz to 20 kHz, 0.05% THD
 - 2.0 V input for 200 W; damping factor more than 30
 - Weight 10.5 kg
+- Signal-to-noise more than 100 dB and residual noise 300 µV (IHF-A, input shorted)
 - Input impedance 15 kΩ; maximum power consumption 1100 W
 
 The specification page lists a 220 V supply while the schematic shows 120 V. Check the author's unit before relying on either.
