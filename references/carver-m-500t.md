@@ -31,6 +31,7 @@ From the schematic, page 14. All six must be discharged and measured separately.
 | Area | What is there |
 |------|---------------|
 | Rails | Two levels, about ±40 V and ±74 V. Diodes feed the output stage from the low rails; transistor switches (2SD1047/2SB817) bring in the high rails when the output needs them |
+| Rail switch control | An AN6912 comparator (IC301), one section per rail per channel. The output, divided by 10 kΩ and 1.8 kΩ, is compared with the low rail, divided by 56 kΩ and 8.2 kΩ (positive) or 9.1 kΩ (negative). 470 kΩ adds hysteresis |
 | Transformer drive | A triac in the primary controls how much of each mains cycle reaches the transformer. The supply is compared with a reference and the error returns through an optocoupler |
 | Voltage stages | Fed from a separate ±74 V supply |
 | Input | One half of an NJM072 op-amp per channel, followed by complementary discrete stages |
@@ -51,7 +52,7 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 ## Open questions
 
 - What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.
-- At what output level do the rail switches operate, and what distortion do they add?
+- Do the rail switches operate where the schematic predicts, about +36 V and −38 V at the output (*calculated* with exact ±40 V rails, a little over 80 W into 8 Ω)? How much headroom is left at that point, and what distortion does the changeover add?
 - How does the control loop respond to a sudden demand?
 - How is DC offset controlled?
 - Which circuit changes, if any, are specific to the "t" version?

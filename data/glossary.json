@@ -225,5 +225,28 @@
     "aliases": [
       "ground loops"
     ]
+  },
+  {
+    "term": "conduction angle",
+    "definition": "The part of each 360° signal cycle during which an output device carries current. It is the basis for naming Classes A, AB, and B.",
+    "anchor": "conduction-angle"
+  },
+  {
+    "term": "pulse-width modulation",
+    "definition": "Representing a signal by the width of pulses at a fixed frequency, so that the average of the pulses follows the signal. Common in Class D amplifiers.",
+    "anchor": "pulse-width-modulation",
+    "aliases": [
+      "PWM"
+    ]
+  },
+  {
+    "term": "duty cycle",
+    "definition": "The fraction of each switching period that a pulse spends high. In a Class D amplifier it sets the average output voltage.",
+    "anchor": "duty-cycle"
+  },
+  {
+    "term": "shoot-through",
+    "definition": "A fault in a switching output stage in which both devices conduct at once and short the supply. Dead time is used to prevent it.",
+    "anchor": "shoot-through"
   }
 ]
