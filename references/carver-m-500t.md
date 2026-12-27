@@ -11,8 +11,19 @@ The departure from convention. Roles, comparison, and the rules for using servic
 - More than 200 W per channel into 8 Ω, both channels driven, 20 Hz to 20 kHz, 0.05% THD
 - 2.0 V input for 200 W; damping factor more than 30
 - Weight 10.5 kg
+- Input impedance 15 kΩ; maximum power consumption 1100 W
 
 The specification page lists a 220 V supply while the schematic shows 120 V. Check the author's unit before relying on either.
+
+## Reservoir capacitors
+
+From the schematic, page 14. All six must be discharged and measured separately.
+
+| Capacitors | Value and rating | Rail |
+|------------|------------------|------|
+| C508, C509 | 6800 µF, 80 V, with 22 kΩ bleeders | ±74 V |
+| C510, C511 | 6800 µF, 50 V | ±40 V |
+| C512, C513 | 2200 µF, 80 V | Separate ±74 V |
 
 ## How it differs
 
@@ -38,6 +49,7 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 
 ## Open questions
 
+- What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.
 - At what output level do the rail switches operate, and what distortion do they add?
 - How does the control loop respond to a sudden demand?
 - How is DC offset controlled?

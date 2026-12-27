@@ -130,7 +130,7 @@ A conventional amplifier already isolates its rails with its own power transform
 
 A variac is **not** an isolation transformer. It adjusts the voltage, but its output stays connected to the mains.
 
-> **Hazard:** The Carver M-500t has control circuitry connected directly to the mains. An earthed oscilloscope clip on that side can be lethal and destructive. It needs isolation equipment, suitable differential probes, and experience, and it is not a beginner's amplifier.
+> **Hazard:** The Carver M-500t has control circuitry connected directly to the mains. An earthed oscilloscope clip on that side can be lethal and destructive. It needs isolation equipment, suitable differential probes, and experience, and it is not a beginner's amplifier. See [The Carver Needs a Different Bench]({{< relref "the-amplifier-workbench#the-carver-needs-a-different-bench" >}}).
 
 ## Working Habits
 

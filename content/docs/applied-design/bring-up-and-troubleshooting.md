@@ -122,7 +122,7 @@ A variac raises the voltage gradually, but it does not limit the current into a 
 
 With the lamp glowing, the rails are lower than normal, and a relay may refuse to close. That is not a fault. Bias set under these conditions is not a final setting.
 
-> **Hazard:** The Carver M-500t regulates its supply with a triac on the mains side, and that circuit tries to correct for low voltage. A lamp or variac changes how it behaves, so the table above cannot be relied on. That amplifier needs its own procedure and an experienced hand.
+> **Hazard:** The Carver M-500t regulates its supply with a triac on the mains side, and that circuit tries to correct for low voltage. A lamp or variac changes how it behaves, so the table above cannot be relied on. That amplifier needs its own procedure and an experienced hand. See [The Carver Needs a Different Bench]({{< relref "the-amplifier-workbench#the-carver-needs-a-different-bench" >}}).
 
 ### Limiting the Rails as Well
 
