@@ -5,7 +5,13 @@ weight: -1
 
 # Preface
 
-I am currently learning to repair power amplifiers, and one day I want to build a home-brew solid-state amplifier of my own. I am a novice at both repair and design. This book is a resource to help me build a mental map that gives repair work better context, and to gain exposure to the design concepts I need to understand deeply enough to build that amplifier.
+Growing up in the 70s and 80s, I gained a strong appreciation from an early age for music, and for the HiFi equipment used to enjoy it. By high school in the 80s I was working in a music store that also happened to sell HiFi. At one point I traded my 125 watt per channel integrated amplifier for an 80 watt per channel Onkyo A-8170 integrated amplifier with "all discrete components." After doing the A-B comparison with my old amp, and seeing the speaker cones practically jumping out of the cabinet with the "smaller" amplifier, I was hooked. I still have that amp today as my "daily driver."
+
+As I've progressed into middle age, I too have the mindset of "they don't make 'em like they used to." To me, the pinnacle of HiFi was the era of separate components in the late 70s and 80s. By the 90s, ICs and home theater were taking over, and that just didn't have the same magic for me as the earlier two-channel era.
+
+Somewhere along the way in my electronics learning journey, I started thinking it would be very cool to design and build my own system: amp, preamp, and speakers. This is way outside my wheelhouse, and I don't even have an EE degree. But where there's a will, there's a way, and this notebook and the help of AI will help me on my journey. I will begin with some repairs, then hopefully progress to some simple designs, and continue to refine until there is a new "daily driver" that I built myself and can appreciate to the same level as the Onkyo.
+
+This book is a resource to help me build a mental map that gives repair work better context, and to gain exposure to the design concepts I need to understand deeply enough to build a home-brew solid-state amplifier of my own.
 
 Repair teaches a great deal, but it can be done with an incomplete picture. A failed part can be found and replaced without knowing why the designer put it there. Designing an amplifier removes that option. Every value has to come from somewhere, and every stage has to be there for a reason. Doing it properly takes a deep understanding of both the electronics and the domain they serve.
 
