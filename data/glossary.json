@@ -1,0 +1,154 @@
+[
+  {
+    "term": "voltage amplification stage",
+    "definition": "The stage that converts the input stage's small error current into nearly the full output voltage swing. It provides most of a conventional amplifier's open-loop voltage gain.",
+    "anchor": "voltage-amplification-stage",
+    "aliases": [
+      "VAS",
+      "voltage amplifier stage"
+    ]
+  },
+  {
+    "term": "quiescent current",
+    "definition": "The current that flows through a stage with no signal applied. In a Class AB output stage it is set by the bias network to minimize crossover distortion.",
+    "anchor": "quiescent-current",
+    "aliases": [
+      "standing current"
+    ]
+  },
+  {
+    "term": "crossover distortion",
+    "definition": "Distortion produced near zero output, where conduction passes from one half of a push-pull output stage to the other. It becomes proportionally worse as the signal gets smaller.",
+    "anchor": "crossover-distortion"
+  },
+  {
+    "term": "safe operating area",
+    "definition": "The combinations of voltage, current, and time a power device can withstand without damage. At higher voltages the limit is often much lower than the power rating alone suggests.",
+    "anchor": "safe-operating-area",
+    "aliases": [
+      "SOA"
+    ]
+  },
+  {
+    "term": "damping factor",
+    "definition": "The ratio of load impedance to the amplifier's output impedance. It indicates how firmly the amplifier controls the voltage at the loudspeaker terminals.",
+    "anchor": "damping-factor"
+  },
+  {
+    "term": "thermal runaway",
+    "definition": "A self-reinforcing failure in which heating raises a device's current, which produces more heating, until the device is destroyed.",
+    "anchor": "thermal-runaway"
+  },
+  {
+    "term": "total harmonic distortion",
+    "definition": "The combined level of the harmonics an amplifier adds to a pure tone, expressed relative to the fundamental or to the total signal.",
+    "anchor": "total-harmonic-distortion",
+    "aliases": [
+      "THD"
+    ]
+  },
+  {
+    "term": "intermodulation distortion",
+    "definition": "Distortion products at sums and differences of the input frequencies, created when two or more tones pass through a nonlinear system.",
+    "anchor": "intermodulation-distortion",
+    "aliases": [
+      "IMD"
+    ]
+  },
+  {
+    "term": "negative feedback",
+    "definition": "Returning a portion of the output to oppose the input, so that surplus gain is used to reduce error.",
+    "anchor": "negative-feedback"
+  },
+  {
+    "term": "open-loop gain",
+    "definition": "The gain of an amplifier with its feedback path disconnected.",
+    "anchor": "open-loop-gain"
+  },
+  {
+    "term": "closed-loop gain",
+    "definition": "The gain of an amplifier with its feedback connected. It is set mainly by the feedback network when loop gain is high.",
+    "anchor": "closed-loop-gain"
+  },
+  {
+    "term": "loop gain",
+    "definition": "The gain around the complete feedback loop. It determines how strongly errors are corrected and is central to stability.",
+    "anchor": "loop-gain"
+  },
+  {
+    "term": "phase margin",
+    "definition": "How far the loop's phase shift is from causing oscillation at the frequency where loop gain falls to one.",
+    "anchor": "phase-margin"
+  },
+  {
+    "term": "slew rate",
+    "definition": "The fastest rate at which an amplifier's output voltage can change, usually given in volts per microsecond.",
+    "anchor": "slew-rate"
+  },
+  {
+    "term": "differential pair",
+    "definition": "Two matched transistors sharing a common tail current, which respond to the difference between their two inputs.",
+    "anchor": "differential-pair",
+    "aliases": [
+      "long-tailed pair"
+    ]
+  },
+  {
+    "term": "VBE multiplier",
+    "definition": "A transistor and two resistors arranged to hold an adjustable multiple of one base-emitter voltage. Commonly used to set output-stage bias and track its temperature.",
+    "anchor": "vbe-multiplier",
+    "aliases": [
+      "VBE multipliers",
+      "rubber diode"
+    ]
+  },
+  {
+    "term": "Miller compensation",
+    "definition": "Stabilizing an amplifier with a small capacitor around its voltage gain stage, which makes gain fall smoothly as frequency rises.",
+    "anchor": "miller-compensation"
+  },
+  {
+    "term": "Zobel network",
+    "definition": "A series resistor and capacitor across the amplifier output that keeps the load resistive at high frequencies and helps prevent oscillation.",
+    "anchor": "zobel-network"
+  },
+  {
+    "term": "Sziklai pair",
+    "definition": "Two transistors of opposite polarity connected to act as one high-gain device. Also called a complementary feedback pair.",
+    "anchor": "sziklai-pair",
+    "aliases": [
+      "complementary feedback pair"
+    ]
+  },
+  {
+    "term": "Darlington pair",
+    "definition": "Two transistors of the same polarity connected so that the first drives the base of the second, multiplying their current gains.",
+    "anchor": "darlington-pair",
+    "aliases": [
+      "Darlington"
+    ]
+  },
+  {
+    "term": "dead time",
+    "definition": "The brief interval in a switching output stage when both devices are held off, so that they never conduct together and short the supply.",
+    "anchor": "dead-time"
+  },
+  {
+    "term": "reservoir capacitor",
+    "definition": "A large capacitor after the rectifier that supplies current between charging peaks. It can hold a dangerous charge after power is removed.",
+    "anchor": "reservoir-capacitor",
+    "aliases": [
+      "reservoir capacitors"
+    ]
+  },
+  {
+    "term": "clipping",
+    "definition": "Flattening of a waveform's peaks when the output is asked to go beyond what the supply rails or current limits allow.",
+    "anchor": "clipping"
+  },
+  {
+    "term": "noise floor",
+    "definition": "The level of residual noise at an amplifier's output, below which signal detail is masked.",
+    "anchor": "noise-floor"
+  }
+]
