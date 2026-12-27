@@ -44,7 +44,8 @@
   var SKIP_TAGS = {
     A: true, CODE: true, PRE: true, SCRIPT: true, STYLE: true,
     H1: true, H2: true, H3: true, H4: true, H5: true, H6: true,
-    TEXTAREA: true, INPUT: true
+    TEXTAREA: true, INPUT: true,
+    svg: true // an HTML link inside SVG text makes the label disappear
   };
 
   function shouldSkip(node) {

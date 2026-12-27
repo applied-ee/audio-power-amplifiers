@@ -7,6 +7,7 @@ The main case study. Roles, comparison, and the rules for using service manuals 
 ## Published ratings
 
 - 80 W per channel into 8 Ω, both channels driven, 20 Hz to 20 kHz, 0.008% THD
+- 0.008% THD at 1 W output as well as at rated power
 - Dynamic power 170 W into 4 Ω and 224 W into 2 Ω
 - Damping factor 50; IM distortion 0.005% at rated power
 
