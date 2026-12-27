@@ -175,5 +175,23 @@
     "term": "DC offset",
     "definition": "A steady voltage at an amplifier's output with no signal applied. Ideally it is zero.",
     "anchor": "dc-offset"
+  },
+  {
+    "term": "back EMF",
+    "definition": "The voltage a moving voice coil generates as it travels through its magnet's field. It opposes the current that caused the movement and creates the impedance peak at resonance.",
+    "anchor": "back-emf"
+  },
+  {
+    "term": "nominal impedance",
+    "definition": "The round-number rating given to a loudspeaker, such as 8 ohms. The actual impedance varies with frequency.",
+    "anchor": "nominal-impedance"
+  },
+  {
+    "term": "equivalent peak dissipation resistance",
+    "definition": "The plain resistor that would cause the same peak heating in an output device as a given reactive load.",
+    "anchor": "equivalent-peak-dissipation-resistance",
+    "aliases": [
+      "EPDR"
+    ]
   }
 ]
