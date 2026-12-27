@@ -5,7 +5,7 @@ weight: -1
 
 # Preface
 
-I repair power amplifiers, and one day I want to build one of my own. This book is how I intend to get from the first to the second.
+I am currently learning to repair power amplifiers, and one day I want to build a home-brew solid-state amplifier of my own. I am a novice at both repair and design. This book is a resource to help me build a mental map that gives repair work better context, and to gain exposure to the design concepts I need to understand deeply enough to build that amplifier.
 
 Repair teaches a great deal, but it can be done with an incomplete picture. A failed part can be found and replaced without knowing why the designer put it there. Designing an amplifier removes that option. Every value has to come from somewhere, and every stage has to be there for a reason. Doing it properly takes a deep understanding of both the electronics and the domain they serve.
 

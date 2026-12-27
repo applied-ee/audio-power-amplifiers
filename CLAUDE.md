@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A practical, in-depth reference on audio power amplifiers: the engineering problem, the architectures, the subsystems, and the work of designing, building, measuring, and repairing them. The author repairs power amplifiers and intends to design and build one. The book exists to build the understanding both require.
+A practical, in-depth reference on audio power amplifiers: the engineering problem, the architectures, the subsystems, and the work of designing, building, measuring, and repairing them. The author is a novice who is learning to repair power amplifiers and intends one day to design and build a solid-state one. The book exists to build the understanding both require.
 
 It is an engineering exploration, not a collection of schematics or a guide to one amplifier.
 
