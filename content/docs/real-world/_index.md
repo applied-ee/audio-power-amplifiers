@@ -10,7 +10,7 @@ There is a considerable difference between a circuit that works in SPICE and one
 
 This part covers what the schematic leaves out: where the heat goes, where the current returns, what happens in the first and last half second of operation, and how the amplifier behaves when something breaks. These are common reasons a correct circuit makes a poor amplifier, and they account for much of what arrives on a repair bench.
 
-**Read [Electrical Safety]({{< relref "electrical-safety" >}}) before working on a mains-powered amplifier.** It is a stub for now, and until it is written it is no substitute for qualified guidance.
+**Read [Electrical Safety]({{< relref "electrical-safety" >}}) before working on a mains-powered amplifier.** It covers mains voltage, stored charge, and how to make an amplifier safe to touch. It is general information, not a substitute for training.
 
 ## Chapters
 

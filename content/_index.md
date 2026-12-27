@@ -48,6 +48,8 @@ digraph amp {
 
 Start with [What Makes It Hard?]({{< relref "/docs/engineering-problem/what-makes-it-hard" >}}), which gives nearly every later chapter its reason to exist.
 
+Before opening any amplifier, read [Electrical Safety]({{< relref "/docs/real-world/electrical-safety" >}}), then [Bring-Up and Troubleshooting]({{< relref "/docs/applied-design/bring-up-and-troubleshooting" >}}).
+
 <div class="section-cards">
 
 <div class="section-card">

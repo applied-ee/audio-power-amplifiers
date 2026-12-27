@@ -150,5 +150,30 @@
     "term": "noise floor",
     "definition": "The level of residual noise at an amplifier's output, below which signal detail is masked.",
     "anchor": "noise-floor"
+  },
+  {
+    "term": "input impedance",
+    "definition": "The impedance an amplifier presents to the source driving it. The higher it is, the less it disturbs the source.",
+    "anchor": "input-impedance"
+  },
+  {
+    "term": "output impedance",
+    "definition": "The effective impedance in series with an amplifier's output. The lower it is, the less the output voltage changes with the load.",
+    "anchor": "output-impedance"
+  },
+  {
+    "term": "dummy load",
+    "definition": "A power resistor used in place of a loudspeaker for testing. It must be rated for the test power and can get dangerously hot.",
+    "anchor": "dummy-load"
+  },
+  {
+    "term": "protective earth",
+    "definition": "The connection from a chassis to earth that lets a fuse or breaker open if a live conductor touches the metalwork.",
+    "anchor": "protective-earth"
+  },
+  {
+    "term": "DC offset",
+    "definition": "A steady voltage at an amplifier's output with no signal applied. Ideally it is zero.",
+    "anchor": "dc-offset"
   }
 ]
