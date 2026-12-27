@@ -27,10 +27,19 @@ Read from the 120 V schematic. Stage names are this book's.
 | Protection | Output current sensing and a TA7317P driving the speaker relay, which closes after about 5 seconds |
 | Supply | One bridge and 2 × 12,000 µF shared by both channels; +52.9 V and −51.7 V marked on the schematic |
 
+## Feedback, servo, and idle current
+
+Component values are read from the schematic; results are *calculated*.
+
+- **DC-coupled feedback** — R507 (360 Ω) goes straight to ground with no series capacitor, so the full gain applies to DC and the servo is essential.
+- **Servo** — one op-amp half integrates the output (R539 18 kΩ, C513 and C515 22 µF in series), the other inverts, and R511 (68 kΩ) feeds the result into the feedback node. Corner about 0.80 Hz, which predicts −0.65 dB at 2 Hz and agrees with the published 2 Hz limit. The schematic marks a servo output range of −4 to +4 V.
+- **Feedback takeoff** — before output coil L601, so the coil, relay, and speaker switch are outside the loop.
+- **Idle current** — the 7.5 mV test voltage is across R615 (0.47 Ω), and R619 (0.75 Ω) bridges both emitter resistors. Together they imply about 36 mA in the output pair.
+
 ## Worth teaching
 
 - **"All discrete"** — the main audio path through the power amplifier is discrete. The DC servo and phono stage use op-amps, and protection uses an IC.
-- **Very high gain** — in CD Direct only the volume control comes before the power amplifier, so it supplies all the gain: about 169 (*calculated* from 150 mV and 80 W). The feedback resistors appear to set about 190 (68 kΩ and 360 Ω, *calculated*).
+- **Very high gain** — in CD Direct only the volume control comes before the power amplifier, so it supplies all the gain: about 169 (*calculated* from 150 mV and 80 W). The feedback resistors set about 190 (R509 68 kΩ and R507 360 Ω, *calculated*). The 1 dB difference is unexplained.
 - **Refinement at similar power** — compared with the Marantz: a JFET input, cascodes, an active load, a third output stage, and a servo in place of a trimmer.
 
 ## Split with the preamp volume
@@ -39,6 +48,5 @@ This volume covers everything from the volume control's output to the speaker te
 
 ## Open questions
 
-- Which resistance is the 7.5 mV idle voltage measured across? One 0.47 Ω resistor would imply about 16 mA.
-- How does the servo couple into the feedback network, and what is its corner frequency?
+- Why is the gain from the feedback resistors 1 dB above the gain implied by the ratings?
 - What is the loop gain, and which parts besides the 12 pF VAS capacitor shape it?

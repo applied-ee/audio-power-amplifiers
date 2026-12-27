@@ -28,6 +28,8 @@ From the manual's circuit description (pages 5 and 6) and parts list (pages 26 a
 | Protection | Discrete limiter that removes drive to keep the output stage in its safe area; separate discrete circuit for the speaker relay, with a 3 to 5 second delay |
 | Supply | 2 × 13,000 µF reservoirs, 55 V rated |
 
+The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is 25 mA (*calculated*).
+
 ## Worth teaching
 
 - **Close to the running example** — 1 V in and a gain of about 24.5 (*calculated*), against the book's 1 V, 100 W, and gain of about 28.

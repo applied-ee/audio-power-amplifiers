@@ -169,7 +169,7 @@ All ratings are *published*.
 | 80 W | 113 µV | 6.0 nV/√Hz |
 | 1 W | 12.6 µV | 0.67 nV/√Hz |
 
-The feedback network appears to include a 360 Ω resistor at the input stage, and that resistor alone produces 2.4 nV/√Hz. The second row is quieter than one of its own resistors, so it cannot be right. The first row leaves room for the resistor and the transistors. The figure must be relative to **full power**. This assumes the gain of 169 calculated earlier and evenly spread noise, but the margin is wide enough not to depend on the details.
+The schematic shows a 360 Ω feedback resistor at the input stage (*published*), and that resistor alone produces 2.4 nV/√Hz. The second row is quieter than one of its own resistors, so it cannot be right. The first row leaves room for the resistor and the transistors. The figure must be relative to **full power**. This assumes the gain of 169 calculated earlier and evenly spread noise, but the margin is wide enough not to depend on the details.
 
 **The Marantz figure should not be ranked against the others.** It includes the preamp, and neither the reference nor the weighting is stated. The manual gives no separate noise figure for MAIN IN.
 
@@ -214,7 +214,7 @@ Noise in volts means little until it reaches a loudspeaker. Assume one that prod
 
 0 dB SPL is close to the threshold of hearing in ideal silence, and a quiet room is commonly 25–35 dB SPL. At these ratings, hiss from the power amplifier alone would not be heard from a chair. It might be heard with an ear against the tweeter, and a very sensitive loudspeaker raises it: 100 dB SPL per watt adds 12 dB.
 
-Real use can be somewhat worse than the rating. The volume-control example above adds about 340 µV (unweighted) at the Onkyo's output, roughly 10 dB more than its rated noise, with the control at its noisiest position. The rating's volume setting is not stated. Even so, about 10 dB SPL at 1 m remains well below a quiet room.
+Real use can be somewhat worse than the rating. The volume-control example above adds about 340 µV (unweighted) at the Onkyo's output, roughly 10 dB more than its rated noise, with the control at its noisiest position. The Onkyo's actual volume network differs from the example, so this is an estimate of scale. The rating's volume setting is not stated. Even so, about 10 dB SPL at 1 m remains well below a quiet room.
 
 Two consequences follow:
 
