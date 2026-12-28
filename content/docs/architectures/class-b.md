@@ -149,6 +149,8 @@ Feedback therefore turns a wide gap into a narrow spike. The average distortion 
 
 The better plan is to shrink the gap before feedback is asked to help.
 
+*Class AB has a working model of this stage. It can [start with no bias]({{< relref "class-ab" >}}#lab=push-pull&preset=none&level=-1), and the gap closes as the bias slider moves.*
+
 ## Turning Off Takes Time
 
 A second handover problem appears at high frequencies. A bipolar power transistor that has been conducting stores charge in its base, and does not stop at once when told to. If its partner starts first, both conduct together for a moment and current passes straight from rail to rail.

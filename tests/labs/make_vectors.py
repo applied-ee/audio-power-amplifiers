@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Reference values for the interactive labs, from the book's own Python models.
+
+    python3 make_vectors.py            write vectors.json
+    python3 make_vectors.py --check    fail if vectors.json no longer matches the models
+
+The reference is CALCULATED, from tools/architectures/architecture_model.py. Agreement shows
+that the JavaScript repeats the Python. It does not show that either is a real amplifier.
+"""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "architectures"))
+import architecture_model as am         # noqa: E402
+
+POINTS = 12000                          # finer than the chapters use, so table error is small
+STAGES = [(iq, 0.22, 8.0) for iq in (0, 0.01, 0.025, am.VT / 0.22, 0.5)] + [(0.1, 0.1, 4.0), (am.VT / 0.47, 0.47, 8.0)]
+
+
+def sig(x, n=10):
+    return float(f"{x:.{n}g}")
+
+
+def follower():
+    out = {"device": [], "stage": []}
+    for re in (0.1, 0.22, 0.47):
+        for w in (-1, 0, 0.3, 0.55, 0.6, 0.65, 0.8, 1.5, 2.5):
+            out["device"].append({"w": w, "re": re, "i": sig(am.device(w, re))})
+    for iq, re, load in STAGES:
+        f = am.Follower(iq, POINTS, re, load, 2 + 40 / load * re)
+        row = {"iq": sig(iq), "re": re, "load": load, "vbias": sig(2 * am.half_bias(iq, re), 14), "points": [], "sines": []}
+        for v in (-40, -5, -0.7, -0.1, 0.02, 0.5, 1, 12, 39):
+            row["points"].append({"vin": v, "out": sig(f.out(v)), "iN": sig(f.at(v, f.i_n)), "iP": sig(f.at(v, f.i_p))})
+        for peak in (0.4, 1.264911064, 4, 12.64911064, 40):
+            y = [f.out(peak * s) for s in am.SIN]
+            power = sum(v * v for v in y) / load / am.N
+            drawn = sum(f.at(peak * s, f.i_n) + f.at(peak * s, f.i_p) for s in am.SIN) * am.RAIL / am.N
+            t = am.thd(f.out, peak)
+            row["sines"].append({"peak": peak, "power": sig(power), "heat": sig(drawn - power), "thd": None if math.isnan(t) else sig(t)})
+        out["stage"].append(row)
+    return out
+
+
+def close(a, b):
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(map(close, a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-9)
+    return a == b
+
+
+if __name__ == "__main__":
+    path = os.path.join(HERE, "vectors.json")
+    data = {"rail": am.RAIL, "follower": follower()}
+    if "--check" in sys.argv:
+        if not close(data, json.load(open(path))):
+            sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")
+        print("vectors.json matches the Python models")
+    else:
+        with open(path, "w") as f:
+            json.dump(data, f, indent=1)
+            f.write("\n")

@@ -132,6 +132,35 @@ This is the output stage alone, **without feedback**. Three things stand out:
 - **More current is not better everywhere.** At 10 W, 500 mA is about four to five times worse than 118 mA.
 - **More current is better at low level.** Up to about 4 W, the 500 mA stage is in Class A.
 
+### Try It
+
+This is a working model of the stage, and not a recording. Every wire, waveform, and number is recalculated when a control moves.
+
+{{< lab name="push-pull" models="follower signal" caption="Calculated live from the model behind the tables on this page. Time is slowed greatly." >}}
+**Included:** the exponential law of each transistor, the emitter resistors, a perfect bias source, and a resistive load. It is the same calculation as `tools/architectures/architecture_model.py`, and an automatic test compares the two each time this book is published.
+
+**Left out:**
+
+- **Heat has no effect.** The transistors stay at 27 °C, so nothing drifts or runs away.
+- **Base current.** The drive is perfect. A real driver has to work, and that adds distortion.
+- **Feedback.** A complete amplifier would show far less distortion than this.
+- **Frequency.** There is no stored charge, so the result is the same at any frequency.
+- **Limits.** The rails never sag, and nothing clips or fails. Into 4 Ω at full input, real transistors would need more output pairs.
+
+**Not to scale:** wire thickness follows the square root of current, so that small currents can be seen. The moving dots do follow the charge. "Both conducting" counts the time when each transistor carries more than a tenth of the quiescent current, and at least 1 mA. "Near the best balance" means 13 to 52 mV across each emitter resistor, a range chosen for this lab.
+
+**Range:** 27 °C, up to 40 V peak. The laws used are ideal, and real transistors do worse at high current, as the second table below shows.
+{{< /lab >}}
+
+Each link sets up an experiment:
+
+1. **[Remove the bias](#lab=push-pull&preset=none&level=-1).** The output waits near zero while neither transistor conducts. The harmonics stay strong far up the scale.
+2. **[Add only 10 mA](#lab=push-pull&preset=under&level=-1).** The gap almost disappears from the output. The distortion panel still shows it, at each crossing.
+3. **[Zoom in on a balanced handover](#lab=push-pull&preset=best&level=-0.5&zoom=1).** One current falls as the other rises, and the two overlap.
+4. **[Use too much bias](#lab=push-pull&preset=over&level=-0.5).** The distortion moves away from zero, to the points where each transistor lets go. The idle heat is 45 W.
+5. **[Turn the same setting down to 1 W](#lab=push-pull&preset=over&level=-1).** Both transistors now conduct all the time. This is Class A, and it is very clean.
+6. **Move the bias slider slowly near 1.26 V.** Adding 0.04 V raises the current from 118 mA to about 167 mA. Ten degrees of warming would have the same effect, at 2 mV per degree in each of two junctions. This is why bias needs a trimmer, and why it has to follow the temperature.
+
 **Do real transistors agree?** The table assumes ideal ones. The same test was repeated in SPICE with onsemi's MJL3281A and MJL1302A models, adjusted for temperature behavior (*simulated*):
 
 | Quiescent current | 10 mW | 100 mW | 1 W | 10 W | 100 W |

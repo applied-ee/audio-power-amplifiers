@@ -46,18 +46,18 @@ def device(w, re=RE):
     return math.exp(lo)
 
 
-def half_bias(iq):
-    return VT * math.log(iq / IS) + RE * iq if iq else 0.0
+def half_bias(iq, re=RE):
+    return VT * math.log(iq / IS) + re * iq if iq else 0.0
 
 
 class Follower:
-    def __init__(self, iq, points=1500):
-        hb, top = half_bias(iq), 2.6
+    def __init__(self, iq, points=1500, re=RE, load=RL, top=2.6):
+        hb = half_bias(iq, re)
         self.vin, self.u, self.i_n, self.i_p = [], [], [], []
         for k in range(-points, points + 1):
             u = top * k / points
-            a, b = device(hb + u), device(hb - u)
-            self.vin.append((a - b) * RL + u)
+            a, b = device(hb + u, re), device(hb - u, re)
+            self.vin.append((a - b) * load + u)
             self.u.append(u)
             self.i_n.append(a)
             self.i_p.append(b)

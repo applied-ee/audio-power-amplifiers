@@ -148,6 +148,39 @@ The two volumes should agree. `ee-notebook` has not been reviewed as a whole; th
 - [Onkyo A-8170](../references/onkyo-a-8170.md#open-questions) — includes the unexplained 1 dB gain difference in *Negative Feedback*
 - [Carver M-500t](../references/carver-m-500t.md#open-questions) — includes a safe first-power procedure
 
+## 7. Interactive labs
+
+The aim is a textbook in which a reader can study the theory, run the model, look at a real amplifier, and compare it with the bench. Labs are executable models, tested against the Python references. The design and the rules are in [`assets/js/lab/README.md`](../assets/js/lab/README.md).
+
+**Working:**
+
+- [x] **Framework and tests** — `assets/js/lab/core.js`, `tests/labs/`, and a check before every deployment
+- [x] **1. Push-pull handover** — in *Class AB*. Bias, input, emitter resistors, load, currents, distortion, harmonics, and heat
+
+**Planned, in the suggested order.** Several ideas share one model, so they are grouped.
+
+- [ ] **2. Audible distortion** — the same stage, with a tone or a file from the reader's own computer that is never uploaded. Needs oversampling, or the browser adds distortion of its own. Match loudness between settings, start quietly, and start only on a click. State that it has no feedback, so it sounds worse than a real amplifier.
+- [ ] **3 and 4. VBE multiplier and thermal runaway** — one lab, since the first is the cure for the second. From `tools/bias/bias_model.py` and `tools/thermal/thermal_model.py`. Needs a clock in seconds, not in cycles.
+- [ ] **5 and 6. Reactive loads and the safe operating area** — one lab: the same current and voltage, seen first as waves and then as a path on the safe area. Add the limiter, including the Marantz's. From `tools/loudspeaker-load/`, `tools/devices/`, and `tools/protection/`.
+- [ ] **10. Class G and H rails** — from `tools/architectures/architecture_model.py`. Leads to the Carver.
+- [ ] **9. Clipping and harmonics** — mostly existing parts: add rails that limit to the signal chain. From `tools/distortion/`.
+- [ ] **7 and 8. Miller compensation and the Zobel network** — one loop-stability lab, with a Bode plot beside the step response. From `tools/compensation/` and `tools/output-network/`.
+- [ ] **12 and 13. Supply ripple and power-on sequence** — one supply model over two time scales. From `tools/power-supply/` and `tools/sequencing/`.
+- [ ] **11. Class D** — from `tools/class-d/`. The switching and the audio differ by a factor of hundreds in time, so the drawing needs thought.
+
+**Further ideas:**
+
+- [ ] **Find the fault** — a hidden fault in a working model: a lost bias, an open emitter resistor, a leaky limiter. The reader takes readings and names the part. This suits the book's repair thread best of all.
+- [ ] **Feedback around the push-pull stage** — shows how feedback shrinks crossover distortion, and why the high harmonics are left. Needs a stage that varies with frequency.
+- [ ] **Compare with the bench** — boxes for the reader's own readings, or a CSV file from `measurements/`, drawn over the model. Always labelled *measured* and *calculated*.
+- [ ] **Better transistors** — a stage with base current, falling gain, and temperature, checked against `simulations/class-ab/`.
+
+**The three amplifiers.** None of them is the simple follower in lab 1, so their settings are not offered there. Each needs its own stage model:
+
+- [ ] **Marantz 2275** — compound output pairs, and its limiter. `tools/output-stage/output_model.py` already has the compound pair.
+- [ ] **Onkyo A-8170** — three followers in a row, with the resistor that bridges its emitter resistors
+- [ ] **Carver M-500t** — rails that switch between levels
+
 ## Resolved
 
 - [x] **Protection model** — warm case and the full Marantz limiter added. The Marantz limit falls as well as rises, through R729. The page had also understated where the example's limiter passes more than the steady safe area. Still assumed: a 0.6 V turn-on, and Sanken's safe area reduced in proportion to heat. The safe area of the Marantz's own transistors is unknown.

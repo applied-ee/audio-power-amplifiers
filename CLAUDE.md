@@ -73,6 +73,10 @@ Use weight increments of 10. Add the page to its part's `_index.md` list.
 - **Images** — `{{</* img src="..." alt="..." width="..." */>}}` resizes page-bundle images to WebP
 - **KaTeX** — any page using `$$` must include `{{</* katex */>}}{{</* /katex */>}}` on the line immediately after the frontmatter
 
+## Interactive Labs
+
+`{{</* lab name="..." models="..." caption="..." */>}}assumptions{{</* /lab */>}}` places a live model in a page. Labs are executable models, tested against the Python references, and never scripted animations. Read `assets/js/lab/README.md` before adding or changing one. The roadmap is in `notes/review-reconcile.md`.
+
 ## Glossary & Tooltips
 
 `data/glossary.json` is the single source of truth (term, definition, anchor, aliases). `static/js/glossary.js` links the first occurrence of each term on every page except the glossary and preface. Aliases of two characters or fewer are ignored.

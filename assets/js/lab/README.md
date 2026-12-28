@@ -1,0 +1,31 @@
+# AmpLab: Interactive Labs
+
+Labs are **executable models**, not animations. What is drawn must come from a calculated quantity. `core.js` grew out of `vcs-anim.js` in the Atari VCS book.
+
+| Layer | Where | Rule |
+|---|---|---|
+| Reference model | `tools/`, `simulations/` (Python, SPICE) | The authority. Chapters quote it |
+| Model | `models/*.js` | The same calculation in JavaScript. No page code, so Node can test it |
+| Test vectors | `tests/labs/` | Written by the Python model, checked against the JavaScript |
+| Lab | `labs/*.js` | Controls, readouts, and drawing for one subject. No physics |
+| Framework | `core.js` | Clock, controls, presets, links, units, themes, plots. Knows nothing about amplifiers |
+
+What came from `vcs-anim.js`: the registry, the clock with scrubbing, theme colors read from the page, reduced motion, and no dependencies. What is new: a separate compute step that runs only when a control changes, readouts, presets, links that set up an experiment, waveform panels, pausing when off screen, and a description for screen readers.
+
+## Adding a lab
+
+1. **Start from a Python model.** If none fits, write and check that first.
+2. **Port it** to `models/`, listing its assumptions at the top. An output stage provides `create({ vbias, re, load, rail })`, returning `{ iq, solve(vin) -> { out, iN, iP } }`. Any stage with that interface works with `signal.js`, so a better transistor model can replace `follower.js` without touching the lab.
+3. **Add vectors** to `tests/labs/make_vectors.py`, and a test. Include checks that need no reference, such as current balance.
+4. **Write the lab** with `AmpLab.register(...)`. The fields are listed at the top of `core.js`.
+5. **Place it** with the `lab` shortcode. Its body must say what the model includes, what it leaves out, its range, and anything not drawn to scale.
+6. **Suggest experiments** in the text, with links such as `#lab=push-pull&preset=none&level=-1`. A link starts from the defaults, then applies its settings. `phase=0.25` also pauses there.
+
+## Testing
+
+```sh
+python3 tests/labs/make_vectors.py --check     # vectors still match the Python models
+node --test tests/labs/*.test.js               # JavaScript matches the vectors
+```
+
+Both run before every deployment, and a failure stops it. If a Python model changes on purpose, run `make_vectors.py` and review the difference. Agreement proves that two programs calculate the same thing. It does not prove that either describes a real amplifier.
