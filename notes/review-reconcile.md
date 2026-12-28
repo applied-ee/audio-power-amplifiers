@@ -37,7 +37,7 @@ Cited from general knowledge, excerpts, or summaries, and marked so on the page.
 
 **Needs a book, a library, or a purchase:**
 
-- [ ] **Self, *Audio Power Amplifier Design*, 6th edition** — the author owns this, and Self's preamplifier book. Done: the definition of Class B, and the cause of high-frequency VAS distortion (C<sub>bc</sub>, from the section heading). Still useful: whether Self blames the Early effect for the low-frequency part, and the advice on VAS types and input-pair degeneration. Several other pages list the book as unread.
+- [ ] **Self, *Audio Power Amplifier Design*, 6th edition** — the author owns this, and Self's preamplifier book. Done: the definition of Class B, and the causes of VAS distortion (Early effect at low frequency, C<sub>bc</sub> at high). Still useful: the advice on VAS types and input-pair degeneration. Several other pages list the book as unread.
 - [ ] **Walker and Albinson, AES and *Wireless World*, 1975** — current dumping, in *Alternative Architectures*. The balance condition there was derived for this book; check it, and the claim that the dumpers have no bias, against the article.
 - [ ] **Mills and Hawksford, *JAES*, 1989** — the case for current drive, in *Alternative Architectures*
 - [ ] **Standards not read** — IEC 60268-3, AES17, ANSI/CTA-490-B, and IEC 61672-1 are cited by scope only in *Audio Measurement Standards and Methodology*. CTA dates its standard 2020; DIN Media lists 2023. Confirm the AES17 meaning of dBFS, and what "IHF-A" means in the Onkyo and Carver manuals.
@@ -65,7 +65,6 @@ The anatomy chapters use small ideal models written in Python. The Class AB circ
 ### With the existing Class AB circuit
 
 - [ ] **Architecture figures in SPICE** — the Class AB bias table is done (`simulations/class-ab/bias_table.py`), and its conclusions hold. Still to do: the Class D dead-time result with real device models.
-- [ ] ★ **Protection model** — `tools/protection/protection_model.py` assumes a 0.65 V turn-on, a 25 °C case, and a 1 V detector threshold. The limiter has now been repeated at temperature (`run.py limiter`). Still to do: a warm case, and the Marantz network in full.
 - [ ] **Output stage model** — `tools/output-stage/output_model.py` agrees with Self's SPICE table within about a factor of two. The doubled-device disagreement is explained (`run.py pairs`). Still to do: compare topologies with a real VAS and drivers.
 - [ ] **Class AB reference design** — input-stage mismatch and one case of wiring inductance are done (`simulations/methods/`). Still to do: a supply that sags, mismatched output devices, and a protection board that senses limiting.
 - [ ] **Compensation model** — `tools/compensation/compensation_model.py` assumes a 2 MHz output stage and the stray capacitances. Repeat, and check the Onkyo's 1.3 MHz crossover, which leaves out strays.
@@ -149,9 +148,10 @@ The two volumes should agree. `ee-notebook` has not been reviewed as a whole; th
 
 ## Resolved
 
+- [x] **Protection model** — warm case and the full Marantz limiter added. The Marantz limit falls as well as rises, through R729. The page had also understated where the example's limiter passes more than the steady safe area. Still assumed: a 0.6 V turn-on, and Sanken's safe area reduced in proportion to heat. The safe area of the Marantz's own transistors is unknown.
 - [x] **Self's "Class B"** — the author supplied the definitions from the 6th edition. *Class B* now sets the two meanings side by side.
 - [x] **Self's doubled output devices** — Self measured 1.9 times less distortion. The Class AB circuit gives 1.4 to 2.6 times, depending on frequency (`simulations/class-ab/run.py pairs`). *Output Stage* now shows both.
-- [x] **VAS model against Self's measurements** — two causes were mixed. In SPICE (`simulations/class-ab/vas_test.py`) the Early effect is flat with frequency, and junction capacitance rises 6 dB per octave. Removing the first leaves Self's slope. *Voltage Amplification Stage* now explains this. Self's book names C<sub>bc</sub> as a source of the high-frequency part, which agrees.
+- [x] **VAS model against Self's measurements** — two causes were mixed. In SPICE (`simulations/class-ab/vas_test.py`) the Early effect is flat with frequency, and junction capacitance rises 6 dB per octave. Removing the first leaves Self's slope. *Voltage Amplification Stage* now explains this. Self's book gives the same two causes.
 - [x] **Speaker relay advice** — Elliott's AN-017 and Project 33 read, as text supplied by the author. Both say that the released relay grounds the *loudspeaker*, as *Protection Circuits* draws it. One sentence in AN-017 puts the amplifier on the common terminal; Project 33 contradicts it.
 - [x] **±45 V means the rail under load** — kept, by the author's decision. *Bring-Up and Troubleshooting* now gives about ±52 V at idle, and says why.
 - [x] **Input impedance** — 22 kΩ throughout, by the author's decision. *The Ideal Amplifier* was recalculated.

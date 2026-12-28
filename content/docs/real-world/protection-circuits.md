@@ -121,7 +121,17 @@ The green parts solve this. As the output rises, they pull the sensing point dow
 The figure shows the limiter failing at both of its jobs, at the edges:
 
 - **It interrupts a load that is safe for a moment.** The 4 Ω reactive loop crosses the green line. Music with such a loudspeaker would be clipped harshly, with audible spikes.
-- **It allows what is not safe for long.** Above about 50 V, the green line lies over the steady safe area.
+- **It allows what is not safe for long.** The green line lies over the steady safe area from about 21 V to 41 V, and again above about 50 V.
+
+A warm transistor makes the second failure worse. The safe area shrinks, while the limit stays the same unless the limiter's own transistor is heated too:
+
+| Transistor case | Steady safe current at 45 V, both pairs | Limiter allows | Limiter is above the 100 ms safe area |
+|------|------|------|------|
+| 25 °C | 6.7 A | 5.9 A | Above about 70 V |
+| 50 °C | 5.3 A | 5.9 A | Above about 65 V |
+| 75 °C | 4.0 A | 5.9 A | Above about 60 V |
+
+*Calculated*, by reducing the whole safe area in proportion to the heat allowed. **A short circuit that a cool amplifier could survive for a long time can destroy a warm one.** At every temperature here, 45 V is still inside the 100 ms area. So the limiter buys time, and something else must use it.
 
 A loudspeaker is [reactive]({{< relref "understanding-the-load" >}}), so its current peaks while voltage remains across the transistor. A straight line cannot follow a curved boundary. Designers add a second slope, or a capacitor that ignores short peaks. **The best cure is more output pairs.** The safe area then grows until the limiter can stand well clear of any real load.
 
@@ -234,10 +244,29 @@ A sensible mixture recovers from heat, and stays off after DC. The TPA3255, a Cl
 
 The manual describes both guards in words (page 6, *published*):
 
-- **Limiter** — H705 and H708 guard the upper half, H706 and H707 the lower. They sense R740, the emitter resistors, and remove drive "to the value which maintains the operation of the output stage within the safe area". With the output near 0 V, the limit is roughly 5 A (*calculated*, from 0.2 Ω, 100 Ω, and 150 Ω).
+- **Limiter** — H705 and H708 guard the upper half, H706 and H707 the lower. They sense R740, the emitter resistors, and remove drive "to the value which maintains the operation of the output stage within the safe area". With the output at 0 V, the limit is about 5 A (*calculated*, from 0.2 Ω, 100 Ω, and 150 Ω).
 - **Relay** — H805 detects positive DC. Negative DC turns off H806 and H807 directly. Either way, the relay releases.
 - **Delay** — three to five seconds at switch-on, set by C809 and R813.
 - **Deep bass** — the manual says the relay also protects against overdrive at "7 Hz or less". That is the averaging time at work, and close to the 1 s row above.
+
+**The Marantz limit moves in both directions.** R730 and R731 (3.3 kΩ) run from the two sensing points to diodes H717 and H718, which hold their far ends near ground. R729 (1 kΩ) links the two. For the upper half, at the edge of limiting:
+
+| Output voltage | Voltage across the upper transistor | Limit | Limit without R729 |
+|------|------|------|------|
+| +34.6 V, the peak at 75 W into 8 Ω | 12 V | 10 A | 10 A |
+| +20 V | 27 V | 8.0 A | 8.0 A |
+| 0 V | 47 V | 5.0 A | 5.0 A |
+| −20 V | 67 V | 2.8 A | 5.0 A |
+| −34.6 V | 82 V | 1.1 A | 5.0 A |
+
+*Calculated* for 47 V rails, and *simulated* to within 3%.
+
+- **At positive output**, H717 conducts and pulls the sensing point toward ground. The limit rises, as in the drawing above.
+- **At negative output**, H718 conducts. R729 then feeds current from near ground *into* the upper sensing point, and the limit falls.
+
+The second case matters with a reactive load, which can ask the upper transistor for current while the output is negative. The transistor then has more than the full rail across it. The simple limiter does nothing extra there. The Marantz's follows the general shape of a safe area much more closely, for the price of one resistor. The safe area of its own output transistors is not known here.
+
+It still leaves room for music. At 75 W into 8 Ω, a load as reactive as 60° passes with 1 A to spare. At the same 34.6 V peak, a 4 Ω resistor also passes, but a 4 Ω load that is 45° reactive would be clipped.
 
 ### Onkyo: One Chip
 
@@ -308,6 +337,7 @@ A symptom suggests where to measure. It is not a diagnosis.
 - Sanken, [2SC3857 datasheet](https://www.ame.cz/2SC3857-2SA1493-Sanken-par-pro-NF-vykonove-zesilovace-a42650712.pdf), for the safe area
 - DatasheetCafe, [TA7317P listing](https://www.datasheetcafe.com/ta7317p-datasheet-pdf/); Toshiba's own datasheet was not read
 - Limiter stability: `simulations/class-ab/run.py limiter`, ngspice 47
+- Marantz limiter and warm safe area: `tools/protection/protection_model.py`, checked with `simulations/protection/marantz_limiter.py`
 - *Marantz Model 2275 Service Manual*, page 6; *Onkyo Service Manual, Model A-8170*, page 4 and schematic; *Carver M-500t Service Manual*, pages 13 and 14
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
-- Rod Elliott, [*DC Detection Circuits for Speaker Protection*](https://sound-au.com/appnotes/an017.htm), AN-017, 2019. and [*Loudspeaker Protection and Muting*](https://sound-au.com/project33.htm), Project 33, updated 2022. Their text was read, without the drawings
+- Rod Elliott, [*DC Detection Circuits for Speaker Protection*](https://sound-au.com/appnotes/an017.htm), AN-017, 2019, and [*Loudspeaker Protection and Muting*](https://sound-au.com/project33.htm), Project 33, updated 2022. Their text was read, without the drawings

@@ -61,7 +61,7 @@ A finned heatsink runs along each side of the chassis (photograph, printed page 
 
 From the service manual, page 6, and the redrawn schematic.
 
-- **Limiter** — H705 and H708 (upper), H706 and H707 (lower), sensing R740 (0.2 + 0.2 Ω) through 100 Ω and 150 Ω. About 5 A with the output at 0 V (*calculated*, 0.6 V turn-on). The effect of R729 to R731, H717, and H718 has not been worked out.
+- **Limiter** — H705 and H708 (upper), H706 and H707 (lower), sensing R740 (0.2 + 0.2 Ω) through 100 Ω and 150 Ω. About 5 A with the output at 0 V, 10 A at +34.6 V, and 1.1 A at −34.6 V, for the upper half (*calculated*, 0.6 V turn-on, and checked in ngspice). R730 and R731 with H717 and H718 raise the limit toward the half's own rail. R729 lowers it toward the other rail.
 - **Relay** — H805 for positive DC, H806 and H807 for negative; L801. Delay 3 to 5 s from C809 (220 µF) and R813 (240 kΩ). The manual says it also acts on overdrive at 7 Hz or less.
 
 ## Boards

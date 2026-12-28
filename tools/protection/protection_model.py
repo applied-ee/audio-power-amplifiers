@@ -8,7 +8,7 @@ Standard library only. Running example: +/-45 V rails, 40 V peak, 0.22 ohm
 emitter resistors, two output pairs. Limiter: a transistor turning on at
 0.65 V, fed from the emitter resistor through R1, with R2 to ground through a
 diode, as drawn in the Carver. Safe area: 2SC3857 at 25 C case, points read by
-eye in tools/devices. A real case is hotter, so real limits are lower.
+eye in tools/devices. warm() scales it for a hotter case.
 Detector: one resistor and one capacitor. Not measured, no SPICE.
 """
 import math
@@ -42,6 +42,50 @@ def locus(z, deg, n=361):
 R1, R2 = 270.0, 6800.0
 
 
+def marantz(vo, half="upper", link=1000.0, von=0.6, vd=0.6):
+    """Current at which one half of the Marantz limiter starts to act, A, for an output voltage.
+
+    From the redrawn schematic: 100 ohm (R736, R737) from each emitter resistor to a base, 150 ohm
+    (R732, R733) from each base to the output, 3.3 kohm (R730, R731) from each base to a point held
+    near ground by a diode (H717 above ground, H718 below), and R729 (1 kohm) joining those two
+    points. The transistor under test is at the edge of conduction; the other half carries no
+    current. Diodes are ideal with a fixed drop. By symmetry the lower half is the upper at -vo.
+    """
+    if half == "lower":
+        vo = -vo
+    gs, gb, gp, gl = 1 / 100, 1 / 150, 1 / 3300, 1 / link
+    bu = vo + von                               # base of the half under test
+    # other base: its emitter resistor carries nothing, so 100 and 150 ohm both return to vo
+    go = 1 / (1 / gp + 1 / (gs + gb))           # that whole path, from vo to its 3.3k's far end
+    # nodal equations for p and n, with each diode off or clamping
+    for clamp_p in (False, True):
+        for clamp_n in (False, True):
+            if clamp_p and clamp_n:
+                p, n = vd, -vd
+            elif clamp_p:
+                p = vd
+                n = (go * vo + gl * p) / (go + gl)
+            elif clamp_n:
+                n = -vd
+                p = (gp * bu + gl * n) / (gp + gl)
+            else:
+                a, b, c = gp + gl, go + gl, gl
+                det = a * b - c * c
+                p = (gp * bu * b + c * go * vo) / det
+                n = (a * go * vo + c * gp * bu) / det
+            ip = gp * (bu - p) + gl * (n - p)   # current left over for the diode at p
+            in_ = go * (n - vo) + gl * (n - p)  # current the diode at n must supply
+            if (ip >= -1e-12 if clamp_p else p <= vd + 1e-9) and (in_ >= -1e-12 if clamp_n else n >= -vd - 1e-9):
+                need = gb * von + gp * (bu - p)     # current that must arrive through the 100 ohm
+                return (von + need / gs) / 0.2
+    raise RuntimeError("no consistent state")
+
+
+def warm(table, v, case):
+    """Safe area at a warmer case: every point reduced as heat is. Cautious for second breakdown."""
+    return dm.loglog(table, v) * (150 - case) / 125
+
+
 def trip(rc, vth, v):
     return -rc * math.log(1 - vth / v)
 
@@ -54,6 +98,17 @@ def tables():
         print(f"     into a short: {i*RAIL:.0f} W in each device, {2*i*RAIL:.0f} W in all")
     print("Carver left, 270/4700, 0.22 ohm, two devices:", *(f"{v} V {limit(v,.22,270,4700,2):.1f} A" for v in (0, 20, 40, 56.6)))
     print("Marantz, output at 0 V, 0.2 ohm, 100/150 divider, 0.6 V:", round(0.6 / (150 / 250) / 0.2, 1), "A")
+    print("Marantz in full: output V, upper limit A, voltage across it, W; without R729")
+    for v in (34.6, 20, 10, 0, -10, -20, -34.6):
+        i, j = marantz(v), marantz(v, link=1e9)
+        print(f"  {v:+.1f} V: {i:.1f} A at {47 - v:.0f} V, {i * (47 - v):.0f} W; without the link {j:.1f} A, {j * (47 - v):.0f} W")
+    for z, w, d in ((8, 75, 0), (4, 75, 0), (8, 75, 45), (8, 75, 60), (4, 75, 45), (4, 75, 60)):
+        pk = math.sqrt(2 * w * z)
+        pts = [(pk * math.sin(math.pi * k / 360 + math.radians(d)), pk / z * math.sin(math.pi * k / 360)) for k in range(361)]
+        print(f"  Marantz, {w} W, {z} ohm at {d} deg: smallest margin {min(marantz(v) - i for v, i in pts):+.1f} A")
+    for c in (25, 50, 75):
+        k = lambda table: next((v for v in range(20, 91) if limit(RAIL - v, 0.22, R1, R2, 2) > 2 * warm(table, v, c)), None)
+        print(f"  case {c} C: limiter passes more than the steady area from {k(dm.SOA_DC)} V, the 100 ms area from {k(dm.SOA_100MS)} V; steady area at 45 V {2 * warm(dm.SOA_DC, 45, c):.1f} A, 100 ms {2 * warm(dm.SOA_100MS, 45, c):.1f} A")
     print("Safe area per device at 45 V: DC", round(dm.loglog(dm.SOA_DC, 45), 1), "A, 100 ms", round(dm.loglog(dm.SOA_100MS, 45), 1), "; at 85 V", round(dm.loglog(dm.SOA_DC, 85), 2), round(dm.loglog(dm.SOA_100MS, 85), 2))
     for z, d in ((8, 0), (4, 0), (8, 45), (8, 60), (4, 45), (4, 60)):
         m = min(limit(RAIL - v, 0.22, R1, R2, 2) - i for v, i in locus(z, d))

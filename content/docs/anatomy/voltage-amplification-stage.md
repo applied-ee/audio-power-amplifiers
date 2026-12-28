@@ -310,7 +310,7 @@ The script reduces each transistor to a few numbers. So the test was repeated in
 
 What a bench shows is whichever is larger. In this transistor model, the Early effect hides the slope below about 10 kHz. With a transistor of higher Early voltage, only the slope is left, as in the second row.
 
-Self's book also treats low-frequency and high-frequency VAS distortion separately, and names the transistor's collector-base capacitance, C<sub>bc</sub>, as a source of the second (*published*). That agrees with the simulation. The steady slope in Self's measurements is then probably this capacitance, with the Early effect too small to see (*inferred*).
+Self's book makes the same division. It blames the Early effect for low-frequency VAS distortion, and names the transistor's collector-base capacitance, C<sub>bc</sub>, as a source of the high-frequency kind (*published*). Both agree with the simulation. The steady slope in Self's measurements is then probably this capacitance, with the Early effect too small to see (*inferred*).
 
 The follower and the cascode remove both causes. What remains for them at 20 kHz is mostly 3rd harmonic, and comes from the [input stage]({{< relref "input-stage" >}}), which works hardest there.
 
@@ -378,7 +378,7 @@ A shorted output device can send rail voltage back through the driver to the VAS
 ## References
 
 - Douglas Self, [*Distortion in Power Amplifiers*](http://www.douglas-self.com/ampins/dipa/dipa.htm), sections 5.2 and 5.4, on VAS distortion, its enhancements, and its loading
-- Douglas Self, *Audio Power Amplifier Design*, 6th edition, the section on high-frequency distortion from the VAS transistor's C<sub>bc</sub>; its heading and subject only were consulted
+- Douglas Self, *Audio Power Amplifier Design*, 6th edition, on low-frequency VAS distortion and on high-frequency distortion from the VAS transistor's C<sub>bc</sub>; consulted for the causes only
 - Toshiba, [2SA1015](https://doc.platan.ru/pdf/datasheets/toshiba/2SA1015.pdf) and [2SC2229](https://doc.platan.ru/pdf/datasheets/toshiba/2SC2229.pdf) datasheets
 - Toshiba, 2SA949 datasheet, ratings as listed by distributors
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
