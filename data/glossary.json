@@ -565,5 +565,13 @@
     "definition": "A protection device that deliberately short-circuits a fault so that a fuse opens.",
     "anchor": "crowbar",
     "aliases": []
+  },
+  {
+    "term": "soft start",
+    "definition": "A circuit that limits the current drawn from the mains for a moment at switch-on, usually with a resistor that a relay then bypasses.",
+    "anchor": "soft-start",
+    "aliases": [
+      "soft-start"
+    ]
   }
 ]
