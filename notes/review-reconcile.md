@@ -10,7 +10,9 @@ Follow-ups for the whole book: conflicts to settle, claims to verify, and source
 
 ## Conflicts with `ee-notebook`
 
-The two volumes should agree. No conflicts are open. The four found so far came up by chance while writing this book. `ee-notebook` has not been reviewed as a whole; that is planned as separate work.
+The two volumes should agree. One is open. The first four found came up by chance while writing this book. `ee-notebook` has not been reviewed as a whole; that is planned as separate work.
+
+- [ ] **Trace resistance** — *Layout & Parasitics* there says a 0.25 mm trace in 1 oz copper is about 1 Ω per inch. It is about 0.05 Ω (*calculated*, `tools/pcb/pcb_model.py`). Its own *Thermal Considerations* page says 50 mΩ, which agrees. Left for the `ee-notebook` review session.
 
 ## Check on the bench or in simulation
 
@@ -29,6 +31,7 @@ The two volumes should agree. No conflicts are open. The four found so far came 
 - [ ] **Bias parts to look at in the real amplifiers** — where the Marantz drivers sit, whether the Onkyo's bias diodes are on the board or the heatsink, and where the Carver's thermistor is. *Bias Networks* infers the last two. The Onkyo's exploded view shows only the sensor transistors on the heatsink, which supports the diodes being on the board.
 - [ ] **Thermal model** — `tools/thermal/thermal_model.py` assumes a 1.0 °C/W heatsink, the heat capacities, and the split of junction-to-case resistance in time. Its fin formula comes from Bar-Cohen and Rohsenow (1984), which was not read directly. Measure a heatsink with a known heat, and warm-up times in the real amplifiers.
 - [ ] **Grounding model** — `tools/grounding/ground_model.py` uses ideal half waves, straight wires, and charging pulses from the supply model. Measure the added distortion with a rail wire at a known distance, and trace the ground wiring of all three amplifiers.
+- [ ] **PCB model** — `tools/pcb/pcb_model.py` uses the IPC-2221 fit, simple strip inductance formulas, and an assumed 1 pF between neighbors. Measure drop and heating on a real trace.
 - [ ] **Onkyo L301** — *Grounding and Signal Integrity* infers that it is a common-mode choke. Check the winding sense and inductance.
 - [ ] **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] **Driver turn-off model** — *Driver Stage* uses a constant transition frequency and no junction capacitance (`tools/driver/driver_model.py`). Repeat in SPICE, then sweep a real amplifier's supply current against frequency.
@@ -56,6 +59,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Claims without a source
 
+- [ ] **PCB Design** — conductive capacitor glue, capacitor life doubling for each 10 °C, and the 10 mm decoupling distance are common practice, not cited.
 - [ ] **Vertical MOSFETs in linear use** — the hot-spot warning in *Semiconductor Devices* needs a maker's application note. So do the counterfeit advice and the comparison table there.
 - [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
 - [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.

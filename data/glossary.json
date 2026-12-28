@@ -513,5 +513,21 @@
       "balanced connections",
       "balanced input"
     ]
+  },
+  {
+    "term": "creepage",
+    "definition": "The shortest path between two conductors along the surface of an insulator. Clearance is the shortest path through air.",
+    "anchor": "creepage",
+    "aliases": [
+      "creepage distance"
+    ]
+  },
+  {
+    "term": "ground plane",
+    "definition": "A wide, continuous area of copper used as the return path for current. It keeps loops small when it is not cut by gaps.",
+    "anchor": "ground-plane",
+    "aliases": [
+      "ground planes"
+    ]
   }
 ]

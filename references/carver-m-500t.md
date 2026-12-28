@@ -105,6 +105,13 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 
 The parts list (pages 10 and 11) has one heatsink 2M7 and two 2M8, two "Fittings (Thermal Relay)", and eight AC243 mica insulators, which matches eight output transistors (*inferred*). The thermal relays' circuit has not been traced. Weight 10.5 kg.
 
+## Boards
+
+Read from the foil-side drawings, pages 4 to 6.
+
+- **PS-533** — mains circuits in one corner with bare board around them; PC501 (optocoupler) spans the gap. Broad pours for rectifiers, reservoirs, and rail switches.
+- **MA-375** — inputs at one edge with IC101 just behind; output transistors on the two long edges; channels roughly mirrored. Many wire links, so probably single-sided (*inferred*).
+
 ## Open questions
 
 - Where are the thermal relays, and what do they switch?

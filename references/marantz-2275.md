@@ -57,6 +57,10 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 
 A finned heatsink runs along each side of the chassis (photograph, printed page 36), probably one per channel (*inferred*). No thermal cutout found. Worst sine wave into 8 Ω about 56 W of heat per channel (*calculated*, ideal Class B, 47 V).
 
+## Boards
+
+P700, one for each channel, is drawn in Figure 13 of the service manual. H701 and H702 are drawn back to back. The input connector J710 is at the lower left, and J703 to J706 are at the lower right.
+
 ## Open questions
 
 - H703's emitter is marked 14.9 V, which gives 1.8 mA through R715 (56 Ω). H704, its load, should set about 6 mA. The two should agree. Measure both on the amplifier.
