@@ -39,11 +39,15 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Oliver, *Hewlett-Packard Journal*, 1971** — the 26 mV bias rule in *Class AB*. Confirm the title and issue as well.
 - [ ] **Self, *Audio Power Amplifier Design*** — his use of "Class B" for an optimally biased stage, in *Class B* and *Class AB*
 - [ ] **Benjamin, *JAES*, 1994, and Howard, *Stereophile*, 2007** — EPDR, in *Understanding the Load*
+- [ ] **Walker and Albinson, AES and *Wireless World*, 1975** — current dumping, in *Alternative Architectures*. The balance condition there was derived for this book; check it, and the claim that the dumpers have no bias, against the article.
+- [ ] **Mills and Hawksford, *JAES*, 1989** — the case for current drive, in *Alternative Architectures*
+- [ ] **Analog Devices MT-034** — current-feedback bandwidth and slew rate, in *Alternative Architectures*. The link did not respond when tried.
 
 ## Claims without a source
 
 - [ ] **MOSFET temperature behavior** — lateral types steadying themselves above roughly 100 mA, in *Class AB*
 - [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
+- [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.
 
 ## Decisions to confirm
 
