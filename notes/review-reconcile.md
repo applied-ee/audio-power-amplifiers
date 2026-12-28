@@ -46,8 +46,8 @@ Cited from general knowledge, excerpts, or summaries, and marked so on the page.
 
 Written from general knowledge. Find a source, or label the claim on the page.
 
-- [ ] ★ **Input-stage repair advice** — the reverse base-emitter damage, the symptom table, and the 2SK389 counterfeit warning in *Input Stage*
-- [ ] ★ **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures*. A tube maker's datasheet and a repair text would settle most of it.
+- [ ] **Input-stage repair advice** — reverse base-emitter damage and the 2SK389 counterfeits now have sources, but only as search extracts. Read the Analog Devices article (*Amplifier Input Protection… Friend or Foe?*, or MT-036) in full. The symptom table still needs a repair text.
+- [ ] **Tube amplifiers** — damping, distortion, and no-load damage now have a KT88 datasheet and three makers' manuals. The fault table still needs a repair text. The claim that the MC275 uses unusually strong feedback is inferred.
 - [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*. The core comparison assumes 1.2 T and 0.2 T.
 - [ ] **Current source fault tables and reference comparison** — in *Current Sources and Mirrors*, reasoned from the circuit or general knowledge. The shorted-tail estimate for the Onkyo is calculated, not observed.
 - [ ] **VAS datasheets and advice** — the 2SA949 ratings in *Voltage Amplification Stage* come from distributor listings, not the maker's datasheet. The bootstrap section, fault tables, and capacitor advice are general knowledge.

@@ -79,7 +79,19 @@ The classes still apply. A tube stage can be Class A, AB, or B, by conduction an
 
 ### What Is Different at the Loudspeaker
 
-With less feedback, tube amplifiers usually have a higher output impedance. A figure of 2 Ω, a damping factor of 4, is plausible. Into the modeled loudspeaker of [Understanding the Load]({{< relref "understanding-the-load" >}}), that alone changes the frequency response by 2.5 dB, against 0.2 dB for the Onkyo's 0.16 Ω.
+With less feedback, tube amplifiers usually have a higher output impedance. The Genalex KT88 datasheet shows where they start, because it lists the output impedance of a complete push-pull stage without feedback:
+
+| Two KT88s | Rating | Output impedance, and intended load | Seen from 8 Ω | Damping factor |
+|---|---|---|---|---|
+| Ultra-linear, fixed bias | 100 W, 2% THD | 7 kΩ, for 4.5 kΩ | 12 Ω | 0.6 |
+| Ultra-linear, cathode bias | 50 W, 1.5% THD | 4.8 kΩ, for 6 kΩ | 6.4 Ω | 1.3 |
+| Triode | 31 W, 1.5% THD | 1.9 kΩ, for 4 kΩ | 3.8 Ω | 2.1 |
+
+The ratings and impedances are *published*. The last two columns are *calculated*, for a perfect transformer. "Ultra-linear" means that each screen grid is fed from a tap on the transformer, which is feedback inside the tube.
+
+Negative feedback around the whole amplifier does the rest. How much is used varies greatly, so there is no typical figure. The McIntosh MC275, a design with unusually strong feedback for its type (*inferred*), is specified at a damping factor above 14 and distortion of at most 0.5% (*published*, Mk IV manual).
+
+An amplifier with modest feedback might reach 2 Ω, a damping factor of 4 (*assumed*). Into the modeled loudspeaker of [Understanding the Load]({{< relref "understanding-the-load" >}}), that alone changes the frequency response by 2.5 dB, against 0.2 dB for the Onkyo's 0.16 Ω.
 
 This is a measurable reason for one amplifier to sound different from another. It depends on the loudspeaker, and a resistor in series with a solid-state amplifier would do much the same.
 
@@ -91,7 +103,7 @@ Distortion often differs too. It tends to be higher, lower in order, and to rise
 
 Two habits have to be reversed:
 
-- **Do not run a transformer-coupled tube amplifier without a load.** A solid-state amplifier is generally safe with nothing connected and endangered by a short. With a tube amplifier, a missing load is the greater danger: the energy in the transformer has nowhere to go, and the voltage can rise until something arcs. Connect the dummy load first.
+- **Do not run a transformer-coupled tube amplifier without a load.** A solid-state amplifier is generally safe with nothing connected and endangered by a short. With a tube amplifier, a missing load is the greater danger: the energy in the transformer has nowhere to go, and the voltage can rise until something arcs. One maker's manual forbids both an open and a shorted output, and warns of damage to transformers or tubes (*published*). Another forbids running with no load. Connect the dummy load first.
 - **Expect wear.** Tubes are consumable, and lose emission with use. A push-pull pair must be reasonably matched, because unequal currents push the transformer's core toward saturation.
 
 | Symptom | Likely cause, and why | What to measure |
@@ -324,9 +336,12 @@ They also give a practical warning. The first question on the bench is what kind
 
 ## Sources
 
-Only the article on Black has been read for this page. The others are listed from library and search records, and their full texts have not yet been reviewed.
+The article on Black, the KT88 datasheet, and the relevant parts of the three amplifier manuals have been read for this page. The others are listed from library and search records, and their full texts have not yet been reviewed. The table of tube faults is general knowledge, and still needs a repair text to support it.
 
 - P. J. Walker and M. P. Albinson, ["Current Dumping Audio Amplifier"](https://aes2.org/publications/elibrary-page/?id=2440), Audio Engineering Society 50th Convention, 1975; also *Wireless World*, December 1975
 - P. G. Mills and M. J. Hawksford, ["Distortion Reduction in Moving-Coil Loudspeaker Systems Using Current-Drive Technology"](https://aes2.org/publications/elibrary-page/?id=6099), *Journal of the Audio Engineering Society*, vol. 37, no. 3, 1989
+- Genalex, [KT88 datasheet](https://img.audiomania.ru/data/genalex_kt88_gold_lion_matched.pdf), a "draft of new spec sheet" dated 2002
+- McIntosh, [MC275 Mk IV owner's manual](https://cdn.shopify.com/s/files/1/0478/4884/9576/files/MC275MK4_own.pdf), page 14
+- Running without a load: [Neo Classic SEPP 300B manual](https://moon-audio.com/cdn/shop/files/Neo_Classic_SEPP_300B_Manual.pdf); [VAC Phi 300.1 manual](https://www.manualslib.com/manual/975666/Vac-Phi-300-1.html?page=6), page 6
 - Harold Black's early feedforward work: ["Scanning the Past"](https://ieeecincinnati.org/?p=690), IEEE Cincinnati Section, reprinted from *Proceedings of the IEEE*, August 1997
 - Current feedback: Analog Devices, [MT-034](https://www-cce.cldnet.analog.com/media/en/training-seminars/tutorials/MT-034.pdf)

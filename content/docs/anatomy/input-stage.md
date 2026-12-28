@@ -375,7 +375,7 @@ A symptom suggests where to measure. It is not a diagnosis.
 
 ### Damage from Elsewhere
 
-A small bipolar transistor withstands only about 5 V of *reverse* voltage from base to emitter. An output stuck at a rail can exceed that through the feedback resistor, especially where a capacitor blocks DC in the lower arm. The junction may survive with reduced gain and more noise. After an output-stage failure, a channel that works again but hisses, or drifts, deserves a check here.
+A small bipolar transistor withstands only about 5 V of *reverse* voltage from base to emitter. An output stuck at a rail can exceed that through the feedback resistor, especially where a capacitor blocks DC in the lower arm. Analog Devices warns that reverse-biasing an op-amp's input pair can leave hidden defects, with more input bias current and more offset (*published*). More bias current means less current gain. More noise is also likely (*inferred*). After an output-stage failure, a channel that works again but hisses, or drifts, deserves a check here.
 
 ### Replacing the Pair
 
@@ -386,7 +386,7 @@ A small bipolar transistor withstands only about 5 V of *reverse* voltage from b
 5. **Restore the thermal contact** if the originals were clipped or glued together.
 6. **Check the offset** cold and warm before reconnecting a loudspeaker.
 
-The 2SK389 is discontinued, which makes it a target for counterfeits. The LSK389 is made as its replacement, but it is rated at 40 V instead of 50 V, and its leads and grade have to be compared with the original's.
+The 2SK389 is discontinued, which makes it a target for counterfeits. Buyers on audio forums report parts that were not what they were marked as, including one that proved to be a pair of bipolar transistors. These are anecdotes, not tests. Measure a new part before fitting it. The LSK389 is made as its replacement, but it is rated at 40 V instead of 50 V, and its leads and grade have to be compared with the original's.
 
 *Continues in [Current Sources and Mirrors]({{< relref "current-sources-and-mirrors" >}}) and [Voltage Amplification Stage]({{< relref "voltage-amplification-stage" >}}).*
 
@@ -398,4 +398,6 @@ The 2SK389 is discontinued, which makes it a target for counterfeits. The LSK389
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Marantz Service Manual, Model 2275*, pages 5 and 26; *Onkyo Service Manual, Model A-8170*, schematic; *Carver M-500t Service Manual*, schematic
 - `ee-notebook`, *Multistage Amplifiers* and *Refining Linear Amplifiers*
+- Analog Devices, [*Amplifier Input Protection… Friend or Foe?*](https://www.analog.com/en/resources/analog-dialogue/articles/amplifier-input-protection-friend-or-foe.html), read only as search extracts
+- diyAudio, [a thread on suspect 2SK389 parts](https://www.diyaudio.com/community/threads/are-these-fake-2sk389.129654/), read only as search extracts
 - Further reading, not yet reviewed for this page: Bob Cordell, *Designing Audio Power Amplifiers*, on input stages
