@@ -156,10 +156,10 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 
 - [x] **Framework and tests** — `assets/js/lab/core.js`, `tests/labs/`, and a check before every deployment
 - [x] **1. Push-pull handover** — in *Class AB*. Bias, input, emitter resistors, load, currents, distortion, harmonics, and heat
+- [x] **2. Audible distortion** — in *Class AB*. Tones, plucked notes, or the reader's own file, matched in loudness, at 8 times oversampling. Checked in a browser with an offline audio context only, because the build machine has no sound session. **Still to do: listen on a real computer and a phone.**
 
 **Planned, in the suggested order.** Several ideas share one model, so they are grouped.
 
-- [ ] **2. Audible distortion** — the same stage, with a tone or a file from the reader's own computer that is never uploaded. Needs oversampling, or the browser adds distortion of its own. Match loudness between settings, start quietly, and start only on a click. State that it has no feedback, so it sounds worse than a real amplifier.
 - [ ] **3 and 4. VBE multiplier and thermal runaway** — one lab, since the first is the cure for the second. From `tools/bias/bias_model.py` and `tools/thermal/thermal_model.py`. Needs a clock in seconds, not in cycles.
 - [ ] **5 and 6. Reactive loads and the safe operating area** — one lab: the same current and voltage, seen first as waves and then as a path on the safe area. Add the limiter, including the Marantz's. From `tools/loudspeaker-load/`, `tools/devices/`, and `tools/protection/`.
 - [ ] **10. Class G and H rails** — from `tools/architectures/architecture_model.py`. Leads to the Carver.
@@ -172,6 +172,7 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 
 - [ ] **Find the fault** — a hidden fault in a working model: a lost bias, an open emitter resistor, a leaky limiter. The reader takes readings and names the part. This suits the book's repair thread best of all.
 - [ ] **Feedback around the push-pull stage** — shows how feedback shrinks crossover distortion, and why the high harmonics are left. Needs a stage that varies with frequency.
+- [ ] **Blind listening test** — the sound lab plays *A*, *B*, and an unknown *X*, and counts correct answers. It would show each reader how much distortion can be heard on their own equipment.
 - [ ] **Compare with the bench** — boxes for the reader's own readings, or a CSV file from `measurements/`, drawn over the model. Always labelled *measured* and *calculated*.
 - [ ] **Better transistors** — a stage with base current, falling gain, and temperature, checked against `simulations/class-ab/`.
 

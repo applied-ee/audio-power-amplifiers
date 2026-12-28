@@ -12,8 +12,13 @@
     <script src="{{ ($file | fingerprint).RelPermalink }}" defer></script>
   {{- end -}}
 {{- end }}
+{{- $worklet := "" -}}
+{{- with .Get "worklet" -}}
+  {{- $parts := slice (resources.Get (printf "js/lab/models/%s.js" .)) (resources.Get (printf "js/lab/worklets/%s.js" .)) -}}
+  {{- $worklet = (resources.Concat (printf "js/lab/%s-worklet.js" .) $parts | fingerprint).RelPermalink -}}
+{{- end }}
 <figure class="lab-figure no-glossary">
-  <div class="lab" data-lab="{{ .Get "name" }}"><noscript>This interactive lab needs JavaScript.</noscript></div>
+  <div class="lab" data-lab="{{ .Get "name" }}"{{ with $worklet }} data-worklet="{{ . }}"{{ end }}><noscript>This interactive lab needs JavaScript.</noscript></div>
   {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
   <details class="lab-about"><summary>What this model includes, and what it leaves out</summary>
   {{ .Inner | $page.RenderString (dict "display" "block") }}

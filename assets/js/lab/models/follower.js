@@ -11,7 +11,7 @@
 (function (root, make) {
   if (typeof module === "object" && module.exports) module.exports = make();
   else (root.AmpModels = root.AmpModels || {}).follower = make();
-})(typeof self !== "undefined" ? self : this, function () {
+})(globalThis, function () {
   "use strict";
 
   var VT = 0.02585;                               // kT/q at 27 C

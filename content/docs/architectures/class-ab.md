@@ -161,7 +161,35 @@ Each link sets up an experiment:
 5. **[Turn the same setting down to 1 W](#lab=push-pull&preset=over&level=-1).** Both transistors now conduct all the time. This is Class A, and it is very clean.
 6. **Move the bias slider slowly near 1.26 V.** Adding 0.04 V raises the current from 118 mA to about 167 mA. Ten degrees of warming would have the same effect, at 2 mV per degree in each of two junctions. This is why bias needs a trimmer, and why it has to follow the temperature.
 
-**Do real transistors agree?** The table assumes ideal ones. The same test was repeated in SPICE with onsemi's MJL3281A and MJL1302A models, adjusted for temperature behavior (*simulated*):
+### Hear It
+
+The same output stage, with sound through it. **Turn the listening volume down first**, then press *Listen*. It starts quietly and with no bias.
+
+{{< lab name="hear-it" models="follower signal shaper" worklet="shaper" caption="Calculated live, and heard through whatever is connected to this device." >}}
+**Included:** the same transistor model as the lab above, with 0.22 Ω emitter resistors and an 8 Ω load. Every sample of the sound passes through it.
+
+**The comparison is matched in loudness.** An output stage loses a little level, and a quieter sound tends to be judged as worse. The amplifier's sound is therefore raised to match the input, by at most 20 dB.
+
+**No distortion of its own.** Sharp corners in a digital signal can create false tones. The calculation runs at eight times the normal rate to avoid this, and an automatic test checks that false tones stay more than 90 dB below a 1.8 kHz test tone.
+
+**Left out:**
+
+- **Feedback.** A complete amplifier divides this distortion by a large factor, so a healthy one sounds far better than this.
+- **Heat, base current, frequency, and clipping**, as in the lab above.
+- **The reader's own equipment.** Headphones and loudspeakers add distortion too. Small ones may add more than the balanced setting does.
+
+**A sound file stays on this device.** The browser reads it directly, and nothing is uploaded. Its loudest peak is set to the chosen voltage.
+{{< /lab >}}
+
+Things to listen for:
+
+1. **[Plucked notes with no bias](#lab=hear-it&preset=none&source=2).** Each note starts rough and then breaks up as it fades, because the gap stays the same size while the note shrinks.
+2. **[The same, much louder](#lab=hear-it&preset=none&source=2&level=0).** At a 40 V peak the gap matters less. Crossover distortion hides from loud tests.
+3. **[Only 10 mA of bias](#lab=hear-it&preset=under&source=2).** Most of the roughness is gone.
+4. **[The distortion alone](#lab=hear-it&preset=under&source=2&mode=2&boost=10), ten times larger.** This is what the 10 mA stage adds to the music. The balanced setting needs more magnification still.
+5. **Any favorite recording.** Choose a file, start with no bias, and move the bias slider slowly up.
+
+**Do real transistors agree?** The first table above assumes ideal ones. The same test was repeated in SPICE with onsemi's MJL3281A and MJL1302A models, adjusted for temperature behavior (*simulated*):
 
 | Quiescent current | 10 mW | 100 mW | 1 W | 10 W | 100 W |
 |-------------------|-------|--------|-----|------|-------|

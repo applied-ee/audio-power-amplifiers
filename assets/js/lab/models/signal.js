@@ -3,7 +3,7 @@
 (function (root, make) {
   if (typeof module === "object" && module.exports) module.exports = make();
   else (root.AmpModels = root.AmpModels || {}).signal = make();
-})(typeof self !== "undefined" ? self : this, function () {
+})(globalThis, function () {
   "use strict";
 
   var TAU = 2 * Math.PI;

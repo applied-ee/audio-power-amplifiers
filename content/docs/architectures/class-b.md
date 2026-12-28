@@ -149,7 +149,7 @@ Feedback therefore turns a wide gap into a narrow spike. The average distortion 
 
 The better plan is to shrink the gap before feedback is asked to help.
 
-*Class AB has a working model of this stage. It can [start with no bias]({{< relref "class-ab" >}}#lab=push-pull&preset=none&level=-1), and the gap closes as the bias slider moves.*
+*Class AB has a working model of this stage. It can [start with no bias]({{< relref "class-ab" >}}#lab=push-pull&preset=none&level=-1), and the gap closes as the bias slider moves. The next lab on that page plays [the sound of it]({{< relref "class-ab" >}}#lab=hear-it&preset=none).*
 
 ## Turning Off Takes Time
 

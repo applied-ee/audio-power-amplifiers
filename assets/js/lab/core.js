@@ -14,7 +14,10 @@
 //     compute:  (p) => result,                  only when a control changes
 //     read:     (result, p) => ({ id: text }),  the numbers under the drawing
 //     describe: (result, p) => text,            for screen readers
-//     draw:     (g, result, phase, p, turns) => {}
+//     draw:     (g, result, phase, p, turns, extra) => {},
+//     transport: false,                         for a lab with no cycle to play
+//     setup:    (api) => extra                  for a lab with parts of its own, such as sound;
+//                                               extra.changed(result, p) runs after compute
 //   });
 // =============================================================================
 (function () {
@@ -169,6 +172,8 @@
     var canvas = el("canvas", "lab-canvas", "", host), g = new Pen(canvas.getContext("2d"));
     canvas.setAttribute("role", "img");
 
+    var cyclic = def.transport !== false, extra = null, live = false;
+    if (!cyclic) playing = false;
     var transport = el("div", "lab-row", "", host);
     var play = el("button", "lab-button lab-play", "", transport); play.type = "button";
     var reset = el("button", "lab-button", "Reset", transport); reset.type = "button";
@@ -181,6 +186,7 @@
     }
     var scrub = slider(transport, "Position in the cycle", 0, 1, 0.001, 0);
     var pace = slider(transport, "Speed", -3, 1.6, 0.1, 0);          // powers of two
+    if (!cyclic) [play, scrub.parentNode, pace.parentNode].forEach(function (e) { e.remove(); });
 
     var knobs = el("div", "lab-row lab-knobs", "", host);
     def.controls.forEach(function (c) {
@@ -228,6 +234,7 @@
       var text = def.read(result, p);
       Object.keys(cells).forEach(function (k) { cells[k].textContent = text[k]; });
       canvas.setAttribute("aria-label", def.describe(result, p));
+      if (extra && extra.changed) extra.changed(result, p);
     }
 
     function size() {
@@ -250,8 +257,8 @@
       if (!result) recompute();
       size();
       g.ctx.clearRect(0, 0, g.w, g.h);
-      def.draw(g, result, phase, p, turns);
-      if (playing && visible) paintSoon();
+      def.draw(g, result, phase, p, turns, extra);
+      if ((playing || live) && visible) paintSoon();
     }
 
     function setPlaying(on) { playing = on; last = null; play.textContent = on ? "Pause" : "Play"; paintSoon(); }
@@ -259,12 +266,23 @@
     scrub.addEventListener("input", function () { phase = Math.min(0.9999, +scrub.value); turns = 0; setPlaying(false); });
     pace.addEventListener("input", function () { speed = Math.pow(2, +pace.value); });
     reset.addEventListener("click", function () {
-      defaults(); phase = turns = 0; speed = 1; pace.value = scrub.value = 0; changed(); setPlaying(!still.matches);
+      defaults(); phase = turns = 0; speed = 1; pace.value = scrub.value = 0; changed(); setPlaying(cyclic && !still.matches);
     });
 
     new ResizeObserver(paintSoon).observe(host);
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; last = null; paintSoon(); }).observe(host);
     dark.addEventListener("change", function () { g.c = palette(); paintSoon(); });
+
+    if (def.setup) extra = def.setup({
+      params: p, worklet: host.getAttribute("data-worklet"),
+      row: function () { return transport; },
+      button: function (label, row) { var b = el("button", "lab-button", label, row); b.type = "button"; return b; },
+      result: function () { if (!result) recompute(); return result; },
+      changed: changed, repaint: paintSoon,
+      live: function (on) { live = on; paintSoon(); },       // redraw every frame while something runs
+    });
+
+    if (!cyclic) transport.appendChild(reset);               // last in the row
 
     mounted.push({
       name: name, host: host,
@@ -281,7 +299,7 @@
           else if (c.type === "select") { if (c.options.some(function (o) { return o[0] === v; })) p[c.id] = v; }
           else p[c.id] = Math.min(c.max, Math.max(c.min, v));
         });
-        if (q.has("phase")) { phase = Math.min(0.9999, Math.max(0, parseFloat(q.get("phase")) || 0)); scrub.value = phase; turns = 0; setPlaying(false); }
+        if (cyclic && q.has("phase")) { phase = Math.min(0.9999, Math.max(0, parseFloat(q.get("phase")) || 0)); scrub.value = phase; turns = 0; setPlaying(false); }
         changed();
       },
     });
