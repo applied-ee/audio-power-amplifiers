@@ -64,6 +64,14 @@
     r.match = Math.max(0.1, c.gain);               // never restore more than 20 dB
     return r;
   }
+  // Distortion adds energy of its own. This takes it back, so that no setting plays louder.
+  function trim(r, p) { var d = Math.min(100, r.ratio || 0) * (p.boost || 1); return 1 / Math.sqrt(1 + d * d); }
+  // How much harder a recording must be driven, in dB, for its body to be affected like the
+  // built-in chord. Recordings have peaks far above their body; 15 dB is the most allowed.
+  function push(source) {
+    var s = source === 3 && sources[3].data ? sources[3] : null;
+    return s ? Math.round(2 * Math.min(15, Math.max(0, 20 * Math.log10(0.8 / s.body)))) / 2 : 0;
+  }
   function percent(x) { return x < 0.001 ? "below 0.001%" : x < 100 ? x.toPrecision(2) + "%" : "over 100%"; }
   function distortion(r) {
     if (r.gain < 0.01) return "almost no output";
@@ -74,7 +82,7 @@
     if (!p.mode) return false;
     return r.src.spread.some(function (x) {
       var v = x * r.volts, e = ((v - S.loss(r.table, v) - r.offset) / r.match / r.volts - x) * (p.boost || 1);
-      return Math.abs(p.mode === 2 ? e : x + e) > CEILING;
+      return Math.abs(p.mode === 2 ? e : (x + e) * trim(r, p)) > CEILING;
     });
   }
 
@@ -89,14 +97,14 @@
     var warn = document.createElement("p");
     warn.className = "lab-warn"; warn.setAttribute("role", "status"); row.after(warn);
 
-    function send(r, p) { if (node) node.port.postMessage({ table: r.table, volts: r.volts, gain: r.match, offset: r.offset, mode: p.mode, boost: p.boost || 1 }); }
+    function send(r, p) { if (node) node.port.postMessage({ table: r.table, volts: r.volts, gain: r.match, offset: r.offset, trim: trim(r, p), mode: p.mode, boost: p.boost || 1 }); }
     function level(db, over) { gain.gain.setTargetAtTime(db === null ? 0 : Math.pow(10, db / 20), ctx.currentTime, over); }
     function feed(src) {
       if (player) { player.stop(); player.disconnect(); }
       var b = ctx.createBuffer(src.data.length, src.data[0].length, src.rate);
       src.data.forEach(function (d, k) { b.copyToChannel(d, k); });
       player = ctx.createBufferSource(); player.buffer = b; player.loop = true;
-      player.connect(node); player.start(); playing = src;
+      player.connect(node); player.start(0, (src.start || 0) / src.rate); playing = src;
     }
     function open() {
       if (ctx) return Promise.resolve();
@@ -140,8 +148,9 @@
         data.forEach(function (d) { for (var n = 0; n < d.length; n++) top = Math.max(top, Math.abs(d[n])); });
         if (!top) throw new Error("the file is silent");
         data.forEach(function (d) { for (var n = 0; n < d.length; n++) d[n] /= top; });
-        sources[3] = { data: data, rate: a.sampleRate };
-        note.textContent = f.name; api.params.source = 3; api.changed();
+        var loud = M.signal.loudest(data[0], a.sampleRate);
+        note.textContent = f.name + (loud.start ? ", from its loudest part" : "");
+        api.keeping(function () { sources[3] = { data: data, rate: a.sampleRate, start: loud.start, body: loud.body }; api.params.source = 3; });
       }).catch(function (e) { note.textContent = "That file could not be read" + (e.message ? ": " + e.message : "."); });
     });
 
@@ -178,7 +187,7 @@
   // With no sound running, the same calculation is done on one stretch of the source.
   function preview(r) {
     if (r.preview) return r.preview;
-    var x = r.src.data[0], n = FRAME + 600, at = Math.max(0, Math.floor(x.length * 0.501)), part = new Float64Array(n);
+    var x = r.src.data[0], n = FRAME + 600, at = r.src.start ? r.src.start + r.src.rate : Math.floor(x.length * 0.501), part = new Float64Array(n);
     for (var k = 0; k < n; k++) part[k] = x[(at + k) % x.length];
     var c = new Float64Array(n), a = new Float64Array(n);
     new S.Channel().process(part, r.volts, r.table, c, a);
@@ -217,7 +226,7 @@
   }
 
   window.AmpLab.sound = {
-    controls: controls, compare: compare, percent: percent, distortion: distortion, setup: setup, draw: draw,
+    controls: controls, compare: compare, push: push, percent: percent, distortion: distortion, setup: setup, draw: draw,
     height: function (w) { return w < 560 ? 560 : 300; },
   };
 })();

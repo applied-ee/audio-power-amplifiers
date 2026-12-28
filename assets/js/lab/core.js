@@ -7,7 +7,7 @@
 //
 //   AmpLab.register("name", {
 //     controls: [{ id, type: "range"|"select"|"check", label, value, ... }],
-//     presets:  [{ id, label, set: { control: value } }],
+//     presets:  [{ id, label, set: { control: value } }],     set can be a function of p
 //     readouts: [{ id, label, hint }],
 //     seconds:  6,                              one cycle at normal speed
 //     height:   (width) => pixels,
@@ -165,7 +165,7 @@
     (def.presets || []).forEach(function (s) {
       var b = el("button", "lab-button", s.label, presets);
       b.type = "button";
-      b.addEventListener("click", function () { Object.assign(p, s.set); changed(); });
+      b.addEventListener("click", function () { Object.assign(p, wanted(s)); changed(); });
       buttons.push([b, s]);
     });
 
@@ -201,8 +201,8 @@
         outputs[c.id] = el("output", "", "", i.parentNode);
       }
       i.addEventListener(c.type === "range" ? "input" : "change", function () {
-        p[c.id] = c.type === "check" ? i.checked : +i.value;
-        changed();
+        var v = c.type === "check" ? i.checked : +i.value;
+        if (c.type === "select") keeping(function () { p[c.id] = v; }); else { p[c.id] = v; changed(); }
       });
       inputs[c.id] = i;
     });
@@ -215,6 +215,14 @@
       if (r.hint) d.title = r.hint;
     });
 
+    function wanted(s) { return typeof s.set === "function" ? s.set(p) : s.set; }
+    // Make a change, and if a preset was in force, keep it in force under the new conditions.
+    function keeping(change) {
+      var on = (def.presets || []).filter(function (s) { return typeof s.set === "function" && same(wanted(s)); })[0];
+      change();
+      if (on) Object.assign(p, wanted(on));
+      changed();
+    }
     function same(set) { return Object.keys(set).every(function (k) { return Math.abs(p[k] - set[k]) < 1e-9; }); }
 
     // Many slider events can arrive in one frame, so the model runs once, just before drawing.
@@ -230,7 +238,7 @@
           inputs[c.id].setAttribute("aria-valuetext", outputs[c.id].textContent);
         }
       });
-      buttons.forEach(function (b) { b[0].setAttribute("aria-pressed", same(b[1].set)); });
+      buttons.forEach(function (b) { b[0].setAttribute("aria-pressed", same(wanted(b[1]))); });
       var text = def.read(result, p);
       Object.keys(cells).forEach(function (k) { cells[k].textContent = text[k]; });
       canvas.setAttribute("aria-label", def.describe(result, p));
@@ -278,7 +286,7 @@
       row: function () { return transport; },
       button: function (label, row) { var b = el("button", "lab-button", label, row); b.type = "button"; return b; },
       result: function () { if (!result) recompute(); return result; },
-      changed: changed, repaint: paintSoon,
+      changed: changed, keeping: keeping, repaint: paintSoon,
       live: function (on) { live = on; paintSoon(); },       // redraw every frame while something runs
     });
 
@@ -290,15 +298,17 @@
       // It starts from the defaults, so a link always sets up the same experiment.
       apply: function (q) {
         defaults();
-        (def.presets || []).forEach(function (s) { if (s.id === q.get("preset")) Object.assign(p, s.set); });
-        def.controls.forEach(function (c) {
+        settings();                                          // first, because a preset can depend on them
+        (def.presets || []).forEach(function (s) { if (s.id === q.get("preset")) Object.assign(p, wanted(s)); });
+        settings();
+        function settings() { def.controls.forEach(function (c) {
           if (!q.has(c.id)) return;
           var v = parseFloat(q.get(c.id));
           if (!isFinite(v)) return;
           if (c.type === "check") p[c.id] = !!v;
           else if (c.type === "select") { if (c.options.some(function (o) { return o[0] === v; })) p[c.id] = v; }
           else p[c.id] = Math.min(c.max, Math.max(c.min, v));
-        });
+        }); }
         if (cyclic && q.has("phase")) { phase = Math.min(0.9999, Math.max(0, parseFloat(q.get("phase")) || 0)); scrub.value = phase; turns = 0; setPlaying(false); }
         changed();
       },

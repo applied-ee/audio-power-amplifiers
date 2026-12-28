@@ -6,7 +6,7 @@ const ref = require("./vectors.json");
 const limits = require("../../assets/js/lab/models/limits.js");
 const signal = require("../../assets/js/lab/models/signal.js");
 const shaper = require("../../assets/js/lab/models/shaper.js");
-const db = (x) => 20 * Math.log10(x), RATE = 48000, VMAX = 95, HALF = 8192;
+const db = (x) => 20 * Math.log10(x), RATE = 48000, VMAX = 520, HALF = 8192;
 
 test("harmonics of a clipped sine wave agree with the Python model", () => {
   for (const r of ref.clipping) {
@@ -50,3 +50,12 @@ for (const [low, high, peak] of [[-45, 45, 63.6], [-20, 20, 40], [-45, 20, 40]])
     assert.ok(db(worst / want[0]) < -80);
   });
 }
+
+test("the loudest part of a recording is found, and its body measured", () => {
+  const rate = 8000, x = new Float32Array(40 * rate);
+  for (let n = 0; n < x.length; n++) { const t = n / rate; x[n] = (t < 20 ? 0.02 : 0.25) * Math.sin(2 * Math.PI * 300 * t) + (t >= 20 && t % 0.5 < 0.02 ? 0.75 * Math.sin(2 * Math.PI * 300 * t) : 0); }
+  const r = signal.loudest(x, rate);
+  assert.ok(r.start >= 19.9 * rate && r.start <= 30 * rate, `start ${r.start / rate} s`);
+  assert.ok(Math.abs(r.body - 0.25) < 0.01, `body ${r.body}`);
+  assert.ok(signal.loudest(new Float32Array(100).fill(0.5), rate).body === 0.5);
+});

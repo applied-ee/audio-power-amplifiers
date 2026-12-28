@@ -53,5 +53,24 @@
     return r;
   }
 
-  return { harmonics: harmonics, cycle: cycle };
+  // Where a recording is loudest, and how loud its body is there. x has a peak of 1.
+  // start: the first sample of the loudest 10 seconds. body: the middle value of the peaks in
+  // each 20 ms of that stretch, so half the time the wave stays below it. A steady tone gives 1.
+  function loudest(x, rate) {
+    var len = Math.max(1, Math.round(rate / 50)), n = Math.max(1, Math.floor(x.length / len)), power = [], peak = [], b, k;
+    for (b = 0; b < n; b++) {
+      var s = 0, top = 0;
+      for (k = b * len; k < Math.min(x.length, (b + 1) * len); k++) { s += x[k] * x[k]; top = Math.max(top, Math.abs(x[k])); }
+      power.push(s); peak.push(top);
+    }
+    var wide = Math.min(n, 500), sum = 0, best = -1, at = 0;
+    for (b = 0; b < n; b++) {
+      sum += power[b] - (b >= wide ? power[b - wide] : 0);
+      if (b >= wide - 1 && sum > best * (1 + 1e-9)) { best = sum; at = b - wide + 1; }
+    }
+    var part = peak.slice(at, at + wide).sort(function (p, q) { return p - q; });
+    return { start: at * len, body: part[Math.floor(part.length / 2)] };
+  }
+
+  return { loudest: loudest, harmonics: harmonics, cycle: cycle };
 });

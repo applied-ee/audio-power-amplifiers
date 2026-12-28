@@ -205,6 +205,8 @@ Clipping and crossover distortion can sound alike, because both put sharp corner
 - **Rails that move.** Real rails sag under load and carry ripple. A real output also stops a volt or more short of its rail.
 - **A steady offset.** One low rail also puts DC on the output. It is removed here, because it is not sound.
 
+**A recording is pushed harder.** Its drum peaks stand far above the rest of the music. If the levels were set by those peaks, only the peaks would clip. So the presets raise the overload or the volume, or lower the rail, by up to 15 dB, until the body of the music is affected about as much as the chord. Playback starts at the loudest part.
+
 **A sound file stays on this device.** Nothing is uploaded.
 {{< /lab >}}
 
@@ -227,10 +229,11 @@ Now choose *Plucked notes*, still with too much input gain. The percentage hardl
 - **It blends in.** The harmonics of a single note are in tune with it, so the note mostly sounds brighter.
 - **Part of the percentage is only loudness.** Clipping makes the loud parts quieter compared with the soft ones. That counts as an error, but it is not harsh.
 
-Drums can hide clipping for the same reason: the peak is short, and the strike itself covers it. No bias has no such cover, because it does its damage as the sound fades.
+Drums can hide clipping for the same reason: the peak is short, and the strike itself covers it. That is why an amplifier can clip on drum peaks and go unnoticed. No bias has no such cover, because it does its damage as the sound fades.
 
 - **Too much input gain** is the one that the volume control cannot cure. The wave was already flat when it reached the control. The cure is a lower output from the source, or the correct input: a line-level source connected to a phono input does this.
 - **[A low rail on one side](#lab=clipping&preset=rail&source=0)** flattens only one half of the wave. In the spectrum, even harmonics appear at 2, 4, and 6 kHz. With [equal rails](#lab=clipping&preset=loud&source=0), only the odd ones do.
+- **The [100 Hz tone](#lab=clipping&preset=input&source=1)** shows why clipping is described as a buzz. Dozens of its harmonics fall where hearing is most sensitive. The [1 kHz tone](#lab=clipping&preset=input&source=0) has only a few in that range, so it sounds brighter and more hollow instead.
 - **On a real amplifier**, this test needs only a volume control and a pair of ears. It suggests where to look first, and the oscilloscope confirms it.
 
 ## Two Tones at Once
