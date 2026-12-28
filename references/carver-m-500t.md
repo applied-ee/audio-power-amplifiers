@@ -112,6 +112,7 @@ Read from the schematic, pages 13 and 14.
 - **Limiter** — left channel Q129 and Q127, 270 Ω from a 0.22 Ω emitter resistor, 4.7 kΩ and a diode (D107, D109) to ground. About 5.9 A in all with the output at 0 V (*calculated*, 0.65 V turn-on). C125 and C127 (0.01 µF) run from collector to base of Q129 and Q127. In simulation of this book's own amplifier, that position keeps a limiter steady into a short circuit, with or without an output coil.
 - **Overload** — D105, D106, and the 18 kΩ resistors R185 and R184 lead to Q201, which appears to release the relay when limiting continues (*inferred*).
 - **DC** — R201 and R202 (56 kΩ) from the two channels, C201 (47 µF). Q202 for one polarity, Q203 and Q204 for the other.
+- **Relay** — RL101 is drawn with one plain contact for each channel, between the amplifier and the terminal. No grounded contact is shown. Its DC rating has not been checked.
 - **Heat** — two thermal switches in series between the +40 V side and the coil of RL101.
 - **Supply loss** — Q206 and C203, fed from terminal 25, appear to release the relay at switch-off (*inferred*).
 - **Relay** — two contacts, one for each channel. No grounding contact is drawn.

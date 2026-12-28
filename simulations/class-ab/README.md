@@ -12,7 +12,7 @@ python3 run.py            # everything, about a minute
 python3 run.py short      # one test
 ```
 
-`run.py limiter` compares four positions for the limiter's capacitor. `bias_table.py` repeats the bias table in *Class AB* with real device models.
+`run.py limiter` compares four positions for the limiter's capacitor. `bias_table.py` repeats the bias table in *Class AB* with real device models. `vas_test.py` measures the voltage stage alone, with each cause of distortion removed in turn.
 
 **Simulator:** ngspice 47. Set `NGSPICE` to its path if needed.
 

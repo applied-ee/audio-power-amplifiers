@@ -173,15 +173,41 @@ Choosing the averaging time is a compromise. With a threshold of 1 V:
 | **1 s** | **6.4 Hz** | **22 ms** | **0.2 s** |
 | 3 s | 2.1 Hz | 67 ms | 0.7 s |
 
-About one second suits a home amplifier. The relay adds some 10 ms (*assumed*).
+About one second suits a home amplifier. Rod Elliott's published design uses 100 kΩ and 10 µF, which is also one second. It is meant to ignore 50 V RMS at 16 Hz, and to trip at 10 Hz. Most relays then release in under 10 ms (*published*).
 
-**Both channels often share one detector.** It saves parts, and has a blind spot. If one channel fails to the positive rail and the other to the negative, the average is zero. That is rare, but a direct supply fault or a careless repair could do it.
+**The diode across the relay's coil slows it.** Elliott *measured* one 24 V relay:
+
+| Across the coil | Time to open | Voltage from the coil |
+|-----------------|--------------|-----------------------|
+| Nothing | 1.2 ms | Estimated above 500 V, enough to destroy the driver |
+| Diode | 7.2 ms | 0.65 V |
+| Diode and resistor | 3.5 ms | 30 V |
+
+A diode in series with a resistor or a zener is the usual compromise.
+
+Elliott estimates that 35 V for 50 ms, about 8 J, does a woofer no harm. A tweeter connected directly to an amplifier needs a faster detector.
+
+**Both channels often share one detector.** It saves parts, and has a blind spot. If one channel fails to the positive rail and the other to the negative, the average is zero. That is very unlikely, but Elliott still advises against it: if the amplifier is switched on again with both faults present, there is no protection at all. The cure is a separate filter for each channel. The Onkyo and the Carver both join the channels through resistors, so both appear to have this blind spot (*inferred*).
 
 ### The Relay Is Not a Perfect Switch
 
 Opening a steady DC current is far harder than opening AC, which passes through zero 120 times a second. DC draws an arc, and the arc keeps conducting. Many relays rated for 250 V AC are rated for only about 30 V DC. In that case an amplifier with 45 V rails is already beyond its relay.
 
-Rod Elliott's published advice is to wire the relay so that the released contact **grounds the loudspeaker**. If an arc forms, it goes to ground, and the fuses open. For high rails, two contacts in series or a MOSFET switch are better.
+Rod Elliott's published advice is to use a changeover relay, so that the loudspeaker is **grounded when the relay releases**. The figure above does this. If an arc forms, its current goes to ground and not through the voice coil. Elliott reports testing the ordinary wiring, and finding that the arc passes DC straight to the loudspeaker.
+
+The path to ground also has less resistance than a loudspeaker, so the rail fuse opens sooner. The relay may still be destroyed. That is a fair trade, since it costs far less than a loudspeaker.
+
+| Supply rails | Elliott's advice (*published*) |
+|--------------|------------------|
+| Up to about 30 V | One contact, within the usual DC rating |
+| Up to about 60 V | Two contacts in series, in an industrial relay with a 0.8 mm gap. Tested by Elliott at 60 V and about 16 A |
+| Above about 35 V, as an alternative | A MOSFET switch, which has no contacts to arc |
+
+Miniature relays have a gap of 0.4 mm or less, and are not suitable. **By this advice, the running example's 45 V rails already need more than one ordinary contact.**
+
+**Many amplifiers have only the simple contact.** The Carver's schematic shows one plain contact for each channel, with nothing to ground, and rails of 74 V. The relay's DC rating is not known.
+
+> **Hazard:** A changeover contact must never be added to an amplifier without checking what it connects to ground. In a bridged amplifier, or one whose loudspeaker return is not ground, it can short the output.
 
 ### The Crowbar
 
@@ -284,4 +310,4 @@ A symptom suggests where to measure. It is not a diagnosis.
 - Limiter stability: `simulations/class-ab/run.py limiter`, ngspice 47
 - *Marantz Model 2275 Service Manual*, page 6; *Onkyo Service Manual, Model A-8170*, page 4 and schematic; *Carver M-500t Service Manual*, pages 13 and 14
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
-- Rod Elliott, [relay note](https://sound-au.com/appnotes/an017.htm) and [loudspeaker protection project](https://sound-au.com/project33.htm); known here only from excerpts
+- Rod Elliott, [*DC Detection Circuits for Speaker Protection*](https://sound-au.com/appnotes/an017.htm), AN-017, 2019. and [*Loudspeaker Protection and Muting*](https://sound-au.com/project33.htm), Project 33, updated 2022. Their text was read, without the drawings

@@ -290,11 +290,29 @@ Distortion caused by the VAS alone, in the running example at 100 W, with a conv
 
 - **Unloaded, the cascode and the follower are equals.** Loaded, they are not. The cascode's advantage shrinks to about half when the load is 4 Ω.
 - **Most of what the load adds is 3rd harmonic**, while the VAS's own share is 2nd.
-- **The lines are nearly flat with frequency.** This disagrees in part with Self, whose *measurements* of a simple VAS rose 6 dB per octave. The model leaves out the curvature described above and the input stage's limits, so the measurement carries more weight at high frequency.
+- **The lines are flat at low frequency, and rise only near the top of the band.** Self's *measurements* of a simple VAS rose steadily, at 6 dB per octave. The next section explains the difference.
 
 Self reaches the same ranking, calling cascoding largely cosmetic unless a buffer separates the VAS from the output stage.
 
-A SPICE run with real models is the next step, starting with the Early effect, which this script reduces to a single number.
+### Two Causes, Two Slopes
+
+The script reduces each transistor to a few numbers. So the test was repeated in SPICE, with a real input stage, real device models, and a perfect buffer in place of the output stage. It has one advantage over a bench: a cause can be *removed* (*simulated*, 40 V peak, no load on the VAS):
+
+| VAS | 100 Hz | 1 kHz | 5 kHz | 10 kHz | 20 kHz |
+|-----|--------|-------|-------|--------|--------|
+| Simple, current-source load | 0.0080% | 0.0080% | 0.0091% | 0.012% | 0.018% |
+| The same, without the Early effect | 0.0001% | 0.0007% | 0.0035% | 0.0070% | 0.014% |
+| The same, with almost no junction capacitance | 0.0080% | 0.0080% | 0.0079% | 0.0077% | 0.0083% |
+| With a follower | Below 0.0001% | Below 0.0001% | 0.0001% | 0.0006% | 0.005% |
+| With a cascode | Below 0.0001% | Below 0.0001% | 0.0001% | 0.0006% | 0.005% |
+
+**The two causes have different slopes.** The Early effect gives the same distortion at every frequency. The junction capacitance gives distortion that doubles with each octave, which is 6 dB per octave.
+
+What a bench shows is whichever is larger. In this transistor model, the Early effect hides the slope below about 10 kHz. With a transistor of higher Early voltage, only the slope is left, as in the second row. That is probably what Self measured (*inferred*).
+
+The follower and the cascode remove both causes. What remains for them at 20 kHz is mostly 3rd harmonic, and comes from the [input stage]({{< relref "input-stage" >}}), which works hardest there.
+
+**This is also a diagnosis.** Distortion that is flat with frequency points to a VAS with too little current gain or too much load. Distortion that climbs steadily with frequency points to capacitance, or to the input stage.
 
 ## Experimental Validation
 
