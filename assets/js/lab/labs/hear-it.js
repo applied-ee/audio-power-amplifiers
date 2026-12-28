@@ -167,7 +167,7 @@
       for (var k = 0; k < a.length; k++) top = Math.max(top, Math.abs(a[k]), Math.abs(b[k]));
       var d = a.map(function (v, j) { return (b[j] - v) * p.boost; });
       var show = p.mode === 2 ? [{ y: d, color: C.red, name: "distortion" }] : [];
-      g.plot({ x: 0, y: 0, w: wide, h: high }, { title: "Waveform", note: eng(span / r.src.rate, "s", 2) + " across, matched in level", lo: -1.15 * top, hi: 1.15 * top, unit: "V", from: 0, to: 0.999, phase: -1,
+      g.plot({ x: 0, y: 0, w: wide, h: high }, { title: "Waveform", note: eng(span / r.src.rate, "s", 2) + " across, matched in level", lo: -1.15 * top, hi: 1.15 * top, unit: "V", from: 0, to: 1 - 1.5 / a.length, phase: -1,
         series: [{ y: a, color: C.muted, dash: [5, 4], width: 1.4, name: "input" }, { y: b, color: C.green, name: "amplifier" }].concat(show) });
       spectra(g, narrow ? { x: 0, y: 292, w: wide, h: 262 } : { x: wide + 24, y: 0, w: wide, h: high }, r, f, p);
     },
