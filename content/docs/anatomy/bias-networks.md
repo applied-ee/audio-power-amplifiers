@@ -150,7 +150,7 @@ $$S = \frac{2 \text{ mV/°C} \times V_{rail} \times R_{th(j-hs)}}{R_E + r_e}$$
 | Tracked, poor mounting | 4 °C/W | 0.82 |
 | Tracked, dry or loose | 6 °C/W | **1.23, runs away** |
 
-The last row matters most in repair. **A perfect sensor on a perfect heatsink cannot protect a transistor that is not properly attached to it.** The transistor overheats, and the heatsink, along with the sensor, stays cool.
+The last row matters most in repair. **A perfect sensor on a perfect heatsink cannot protect a transistor that is not properly attached to it.** The transistor overheats, while the heatsink and the sensor on it show almost nothing unusual.
 
 The first row looks safe and is not. S is worked out at 118 mA, where the output device's internal resistance still helps. As the current grows that help disappears, as the simulation below shows.
 

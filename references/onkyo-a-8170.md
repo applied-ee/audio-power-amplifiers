@@ -102,6 +102,10 @@ From Sanken's 2SC3857 and 2SA1493 datasheets (*published*): 200 V, 15 A, 150 W w
 
 This volume covers everything from the volume control's output to the speaker terminals, plus the main supply and protection. The phono stage, input selection, tone, and volume controls wait for a future preamp volume, which is a plan only.
 
+## Cooling
+
+One heatsink (A12) with vertical fins is inside the case and carries both channels: Q609 to Q612 in a row, with a bias sensor (Q517, Q518) between each pair (exploded view, page 6). Page 4 asks for a 15 mm gap underneath, no breeze, and about 5 minutes before setting the bias. Worst sine wave into 8 Ω about 69 W of heat per channel (*calculated*, ideal Class B, 52 V).
+
 ## Open questions
 
 - What are the two center-tap diodes for? Measure the DC between the center tap and ground, at idle and with uneven load on the rails.

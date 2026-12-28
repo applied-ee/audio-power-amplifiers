@@ -53,6 +53,10 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - **Not the simplest circuit** — it has three voltage-gain stages, counting the input pair, and a complementary VAS. The Onkyo is closer to the textbook three-stage layout, though with better parts.
 - **Failures cascade** — the manual warns that the stages are direct coupled, so one failed part can take others with it. Every neighbour is checked before power returns.
 
+## Cooling
+
+A finned heatsink runs along each side of the chassis (photograph, printed page 36), probably one per channel (*inferred*). No thermal cutout found. Worst sine wave into 8 Ω about 56 W of heat per channel (*calculated*, ideal Class B, 47 V).
+
 ## Open questions
 
 - H703's emitter is marked 14.9 V, which gives 1.8 mA through R715 (56 Ω). H704, its load, should set about 6 mA. The two should agree. Measure both on the amplifier.

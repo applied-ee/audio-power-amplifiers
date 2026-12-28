@@ -474,5 +474,26 @@
     "term": "switching node",
     "definition": "The point between the two switches of a Class D stage, which jumps from one rail to the other.",
     "anchor": "switching-node"
+  },
+  {
+    "term": "thermal resistance",
+    "definition": "How much a part's temperature rises for each watt passing through it, in degrees per watt. Lower is better.",
+    "anchor": "thermal-resistance"
+  },
+  {
+    "term": "junction temperature",
+    "definition": "The temperature of the silicon inside a transistor or diode. It is always higher than the case while the device gives off heat.",
+    "anchor": "junction-temperature",
+    "aliases": [
+      "junction temperatures"
+    ]
+  },
+  {
+    "term": "thermal compound",
+    "definition": "A paste that fills the microscopic gaps between a transistor, its insulator, and the heatsink.",
+    "anchor": "thermal-compound",
+    "aliases": [
+      "thermal grease"
+    ]
   }
 ]

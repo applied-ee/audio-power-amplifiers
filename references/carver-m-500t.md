@@ -101,8 +101,13 @@ Read from the schematic, page 13. Left channel. Purposes are *inferred*.
 
 Secondhand descriptions of Carver amplifiers mention three supply tiers. This schematic shows two for the output stage.
 
+## Cooling
+
+The parts list (pages 10 and 11) has one heatsink 2M7 and two 2M8, two "Fittings (Thermal Relay)", and eight AC243 mica insulators, which matches eight output transistors (*inferred*). The thermal relays' circuit has not been traced. Weight 10.5 kg.
+
 ## Open questions
 
+- Where are the thermal relays, and what do they switch?
 - How high do the rails go if the triac shorts or the loop opens? The 80 V capacitors leave little margin above 74 V.
 - How does the loop start, when the optocoupler's own supply comes from the rails it controls?
 - What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.
