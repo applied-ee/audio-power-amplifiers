@@ -7,17 +7,20 @@
 The reference is CALCULATED, from the models in tools/. Agreement shows
 that the JavaScript repeats the Python. It does not show that either is a real amplifier.
 """
+import cmath
 import json
 import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ("architectures", "bias", "distortion"):
+for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "protection"):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
 import bias_model as bm                 # noqa: E402
 import distortion_model as dm           # noqa: E402
+import load_model as lm                 # noqa: E402
+import protection_model as pm           # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
 STAGES = [(iq, 0.22, 8.0) for iq in (0, 0.01, 0.025, am.VT / 0.22, 0.5)] + [(0.1, 0.1, 4.0), (am.VT / 0.47, 0.47, 8.0)]
@@ -77,6 +80,25 @@ def warming():
     return out
 
 
+def guarding():
+    """Loudspeaker impedance, limiter lines, safe area, and whole cycles under each limiter."""
+    volts = [-45, -34.6, -20, -5, -0.3, 0, 0.3, 5, 20, 34.6, 44]
+    out = {"speaker": [], "limits": {}, "safe": [], "cycles": []}
+    for f in (20, 37, 55, 76, 200, 900, 2000, 11777, 20000):
+        z = lm.loudspeaker(f)
+        out["speaker"].append([f, sig(abs(z)), sig(math.degrees(cmath.phase(z)))])
+    for kind in ("fixed", "slope", "marantz"):
+        out["limits"][kind] = [[v, sig(pm.limiter(kind)(v))] for v in volts]
+    for v in (3, 12, 35, 45, 58, 66, 91):
+        out["safe"].append([v, sig(pm.warm(pm.dm.SOA_DC, v, 60)), sig(pm.warm(pm.dm.SOA_100MS, v, 60))])
+    for kind, rail, peak in (("none", 45.0, 40), ("fixed", 45.0, 40), ("slope", 45.0, 40), ("marantz", 47.0, 34.6)):
+        for z, d in ((8, 0), (4, 0), (4, 45), (4, 60), (4, -45), (6, -24), (3, 75)):
+            rows = pm.drive(z, d, peak, pm.limiter(kind), rail)
+            out["cycles"].append({"kind": kind, "rail": rail, "peak": peak, "ohms": z, "deg": d, "summary": [sig(v) for v in pm.summary(rows, rail)],
+                                  "rows": [[sig(v) for v in r[1:4]] for r in rows[::60]]})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -89,7 +111,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

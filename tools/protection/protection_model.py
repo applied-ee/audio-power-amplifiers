@@ -86,6 +86,73 @@ def warm(table, v, case):
     return dm.loglog(table, v) * (150 - case) / 125
 
 
+def limiter(kind, pairs=2):
+    """Upper-half limit against output voltage: none, fixed, slope, or marantz (one pair, 0.2 ohm)."""
+    return {"none": lambda v: math.inf, "fixed": lambda v: limit(v, 0.22, R1, 1e9, pairs),
+            "slope": lambda v: limit(v, 0.22, R1, R2, pairs), "marantz": lambda v: max(0.0, marantz(v))}[kind]    # it can only turn a transistor off
+
+
+def drive(z, deg, peak, lim, rail=RAIL, n=1440, cycles=4, diode=0.7):
+    """A sine wave into R and L, or R and C, in series, with a limiter: one settled cycle.
+
+    Each row: (wanted V, output V, load A, transistor A, limiting). Transistor current is
+    positive in the upper half. While the limiter acts, the output goes to the first lower voltage at
+    which the load accepts what the limit allows. If there is none, the load drives the output
+    past the opposite rail, and a catch diode takes the rest. There the limit is lower, so the
+    limiter holds itself on until the load's current has fallen to that limit. The limiter is
+    instant and Class B ideal, so a real one is slower and may oscillate. Backward Euler, period 1.
+    """
+    w, dt = 2 * math.pi, 1 / n
+    phi = math.radians(deg)
+    r, x = z * math.cos(phi), z * math.sin(phi)
+    i = peak / z * math.sin(-w * dt - phi)
+    if x >= 0:
+        a, state = r + x / w / dt, None                     # v = a i + b, with b = -L/dt times the last i
+    else:
+        a, state = r - x * w * dt, peak / z * -x * math.sin(-w * dt - phi - math.pi / 2)
+    rows, held, low = [], 0.0, -(rail + diode)
+    for k in range(n * cycles):
+        want = peak * math.sin(w * k * dt)
+        b = -x / w / dt * i if x >= 0 else state
+        i = (want - b) / a
+        v, q, acting = want, i, False
+        s = 1.0 if i > 0 else -1.0
+        if held and (low - held * b) / a > lim(low):        # still held at the opposite rail
+            v, acting = held * low, True
+            i, q = (v - b) / a, held * lim(low)
+        elif abs(i) > lim(s * want):                        # solved for the upper half, mirrored by s
+            acting = True
+            over = lambda u: (u - s * b) / a - lim(u)
+            hi, steps = s * want, 64
+            gap, found = (hi - low) / steps, False
+            for m in range(1, steps + 1):
+                if over(hi - gap) <= 0:
+                    lo, found = hi - gap, True
+                    for _ in range(40):
+                        mid = (lo + hi) / 2
+                        lo, hi = (lo, mid) if over(mid) > 0 else (mid, hi)
+                    break
+                hi -= gap
+            v = s * (lo if found else low)
+            i = (v - b) / a
+            q = i if found else s * lim(low)
+            held = 0.0 if found else s
+        else:
+            held = 0.0
+        if x < 0:
+            state += -x * w * dt * i
+        if k >= n * (cycles - 1):
+            rows.append((want, v, i, q, acting))
+    return rows
+
+
+def summary(rows, rail=RAIL):
+    """Average heat in both halves, peak heat in one, real power, share of time limiting."""
+    n = len(rows)
+    heat = [(rail - v) * q if q > 0 else (rail + v) * -q for _, v, _, q, _ in rows]
+    return sum(heat) / n, max(heat), sum(v * i for _, v, i, _, _ in rows) / n, sum(r[4] for r in rows) / n
+
+
 def trip(rc, vth, v):
     return -rc * math.log(1 - vth / v)
 
@@ -109,6 +176,12 @@ def tables():
     for c in (25, 50, 75):
         k = lambda table: next((v for v in range(20, 91) if limit(RAIL - v, 0.22, R1, R2, 2) > 2 * warm(table, v, c)), None)
         print(f"  case {c} C: limiter passes more than the steady area from {k(dm.SOA_DC)} V, the 100 ms area from {k(dm.SOA_100MS)} V; steady area at 45 V {2 * warm(dm.SOA_DC, 45, c):.1f} A, 100 ms {2 * warm(dm.SOA_100MS, 45, c):.1f} A")
+    print("Limiter at work, 40 V peak wanted: heat W average and peak, real W, share of time limiting, farthest output V")
+    for kind, rail in (("none", RAIL), ("fixed", RAIL), ("slope", RAIL), ("marantz", 47.0)):
+        for z, d in ((8, 0), (4, 0), (8, 45), (4, 45), (4, 60), (4, -45)):
+            rows = drive(z, d, PEAK if kind != "marantz" else 34.6, limiter(kind), rail)
+            h, pk, w, share = summary(rows, rail)
+            print(f"  {kind:8s} {z} ohm {d:+d}: {h:5.1f} {pk:5.0f} {w:5.1f} {100*share:5.1f}%  {max(abs(r[1]) for r in rows):.1f} V")
     print("Safe area per device at 45 V: DC", round(dm.loglog(dm.SOA_DC, 45), 1), "A, 100 ms", round(dm.loglog(dm.SOA_100MS, 45), 1), "; at 85 V", round(dm.loglog(dm.SOA_DC, 85), 2), round(dm.loglog(dm.SOA_100MS, 85), 2))
     for z, d in ((8, 0), (4, 0), (8, 45), (8, 60), (4, 45), (4, 60)):
         m = min(limit(RAIL - v, 0.22, R1, R2, 2) - i for v, i in locus(z, d))

@@ -152,6 +152,35 @@ The obvious place, across the transistor's input, is the harmful one. It delays 
 
 **Heat lowers the limit.** The transistor's 0.65 V falls as it warms. In the same simulation, 5.8 A became 5.1 A at 60 °C and 4.4 A at 90 °C. This is the safe direction, but a limiter mounted beside a hot heatsink may clip music that it passed when cold.
 
+### Try It: Load, Safe Area, and Limiter
+
+The dot follows one cycle of a sine wave. To the right means more voltage across the transistors, and up means more current. Far up *and* far right is where they die.
+
+{{< lab name="safe-area" models="load guard" caption="Calculated live. The amplifier is the running example, or the Marantz's limiter on its own 47 V rails." >}}
+**Included:** an ideal Class B stage, a load with resistance and one reactance, and a limiter that acts on that load. When the drive is cut, a coil keeps its current flowing and pushes the output past the opposite rail, where a catch diode stops it. The limiter then holds itself on until the current has fallen to its new, lower limit.
+
+**Safe areas** are for the 2SC3857, read by eye from its datasheet, times the number of pairs. A warmer case reduces the whole curve in proportion to the heat allowed.
+
+**Left out:**
+
+- **The limiter's delay.** This one is instant. A real one is slower, and can oscillate, as described above.
+- **Sagging supplies**, which make the peak heat a little smaller.
+- **Music.** This is one steady tone. Harmonics made by the limiter meet the loudspeaker's impedance at *their* frequencies, which is not modeled.
+- **The Marantz's own transistors.** Their safe area is not known here, so none is drawn. Its limiter works for one pair, and ignores *Output pairs*.
+
+**The loudspeaker** is the invented one from [Understanding the Load]({{< relref "understanding-the-load" >}}), not a real product.
+{{< /lab >}}
+
+1. **[An 8 Ω resistor](#lab=safe-area&preset=r8).** The path is a straight line, far inside both curves. Now move *Phase angle* slowly to 60°. The line opens into a loop. The current has not changed, but the hottest instant rises from 63 W to 199 W. To the transistors, this 8 Ω load is now as hard as a 2.5 Ω resistor.
+2. **[Warm the transistors](#lab=safe-area&preset=x8).** Move *Transistor case* up from 25 °C. The load stays the same, and the safe area comes down to meet it. By 75 °C, the loop is outside the steady curve.
+3. **[A real shape](#lab=safe-area&load=1&freq=1.3).** Sweep *Loudspeaker at* from bass to treble. The loop swings open and shut, while the label on the back would say "8 Ω" throughout.
+4. **[A hard load, no limiter](#lab=safe-area&preset=coil).** At 4 Ω and 45°, the path stays 2.4 times inside the 100 ms curve.
+5. **[The same load, with a simple limiter](#lab=safe-area&preset=coil&limiter=2).** It acts for only 3% of the time. The coil then throws the output to the opposite rail, and leaves the transistors with the whole supply across them *and* 5.9 A. The hottest instant rises from 318 W to 536 W, and the path is now **outside** the 100 ms curve. The spike in the output is also what a listener hears.
+6. **[The Marantz's limiter](#lab=safe-area&preset=coil&limiter=3).** Its limit falls almost to zero as the voltage rises, so the transistors are nearly off while the output is thrown across. The hottest instant falls to about 124 W. That is the work of one resistor, R729, [described below](#marantz-built-from-transistors). The price is heard. In this ideal model, the output stays at the wrong rail until the coil's current has died away, for 15% of the time. This drives it harder than its rating. At its rated 34.6 V peak, the figure is 14%.
+7. **[The best cure](#lab=safe-area&preset=coil&limiter=2&pairs=3).** With a third pair, the same limiter never acts, and the path is 3.6 times inside the 100 ms curve.
+
+**The lesson:** a limiter is meant for short circuits. If it acts on a legitimate loudspeaker, it can add danger as well as noise. The output stage has to be large enough that it never does.
+
 ### After the Limit
 
 A limiter holds the current. It does not remove the fault. Into a continued short circuit, the example's stage makes about 270 W of heat, five times its normal worst case. The heatsink gains 60 °C in some 45 seconds. Something slower has to finish the job.

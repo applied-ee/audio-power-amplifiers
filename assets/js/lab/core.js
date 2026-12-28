@@ -338,7 +338,11 @@
     });
   }
 
-  window.AmpLab = { register: function (name, def) { labs[name] = def; }, eng: eng };
+  window.AmpLab = { register: function (name, def) {
+    // Links use these words themselves, so a control with the same name would be set by accident.
+    def.controls.forEach(function (c) { if (/^(lab|preset|phase)$/.test(c.id)) throw new Error(name + ": a control cannot be called " + c.id); });
+    labs[name] = def;
+  }, eng: eng };
   function start() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-lab]"), mount);
     fromHash(true);

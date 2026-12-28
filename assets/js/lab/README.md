@@ -19,7 +19,8 @@ What came from `vcs-anim.js`: the registry, the clock with scrubbing, theme colo
 3. **Add vectors** to `tests/labs/make_vectors.py`, and a test. Include checks that need no reference, such as current balance.
 4. **Write the lab** with `AmpLab.register(...)`. The fields are listed at the top of `core.js`.
 5. **Place it** with the `lab` shortcode. Its body must say what the model includes, what it leaves out, its range, and anything not drawn to scale.
-6. **Suggest experiments** in the text, with links such as `#lab=push-pull&preset=none&level=-1`. A link starts from the defaults, then applies its settings. `phase=0.25` also pauses there.
+6. **Check the step size.** A model that switches can chatter at its own time step and still look plausible. Results must not change when the step does; see `guard.test.js`.
+7. **Suggest experiments** in the text, with links such as `#lab=push-pull&preset=none&level=-1`. A link starts from the defaults, then applies its settings. `phase=0.25` also pauses there.
 
 ## Labs that run live
 

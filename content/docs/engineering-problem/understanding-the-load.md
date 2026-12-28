@@ -144,6 +144,8 @@ At 200 Hz the modeled "8 Ω" loudspeaker stresses each output transistor like a 
 
 High phase angles often occur where the impedance is also high, which softens the effect. The model reaches −56° at 76 Hz, where it is 17 Ω, and the peak heat is about 88 W. That is more than the 8 Ω resistor causes, but well below the 146 W at 200 Hz. The difficult places are where a sizable angle and a low impedance coincide.
 
+A lab in [Protection Circuits]({{< relref "protection-circuits" >}}#try-it-load-safe-area-and-limiter) draws this heat live, for any impedance and angle.
+
 These are steady sine waves at full output. Music spends most of its time far lower, but its peaks arrive with the same angles, and a transistor can fail in milliseconds if it leaves its safe operating area. That is why output stages use larger or paralleled devices than the resistor arithmetic suggests, and why protection circuits that watch both voltage and current can trip on a legitimate loudspeaker.
 
 *Continues in [Output Stage]({{< relref "output-stage" >}}), [Thermal Engineering]({{< relref "thermal-engineering" >}}), and [Protection Circuits]({{< relref "protection-circuits" >}}).*
