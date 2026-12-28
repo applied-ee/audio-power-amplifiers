@@ -37,7 +37,7 @@ Cited from general knowledge, excerpts, or summaries, and marked so on the page.
 
 **Needs a book, a library, or a purchase:**
 
-- [ ] ★ **Self, *Audio Power Amplifier Design*, 6th edition** — the author owns this, and Self's preamplifier book. Definition of Class B: done. Still to look up: what causes VAS distortion to rise 6 dB per octave, for *Voltage Amplification Stage*; and the advice on VAS types and input-pair degeneration. Several other pages list the book as unread.
+- [ ] **Self, *Audio Power Amplifier Design*, 6th edition** — the author owns this, and Self's preamplifier book. Done: the definition of Class B, and the cause of high-frequency VAS distortion (C<sub>bc</sub>, from the section heading). Still useful: whether Self blames the Early effect for the low-frequency part, and the advice on VAS types and input-pair degeneration. Several other pages list the book as unread.
 - [ ] **Walker and Albinson, AES and *Wireless World*, 1975** — current dumping, in *Alternative Architectures*. The balance condition there was derived for this book; check it, and the claim that the dumpers have no bias, against the article.
 - [ ] **Mills and Hawksford, *JAES*, 1989** — the case for current drive, in *Alternative Architectures*
 - [ ] **Standards not read** — IEC 60268-3, AES17, ANSI/CTA-490-B, and IEC 61672-1 are cited by scope only in *Audio Measurement Standards and Methodology*. CTA dates its standard 2020; DIN Media lists 2023. Confirm the AES17 meaning of dBFS, and what "IHF-A" means in the Onkyo and Carver manuals.
@@ -151,7 +151,7 @@ The two volumes should agree. `ee-notebook` has not been reviewed as a whole; th
 
 - [x] **Self's "Class B"** — the author supplied the definitions from the 6th edition. *Class B* now sets the two meanings side by side.
 - [x] **Self's doubled output devices** — Self measured 1.9 times less distortion. The Class AB circuit gives 1.4 to 2.6 times, depending on frequency (`simulations/class-ab/run.py pairs`). *Output Stage* now shows both.
-- [x] **VAS model against Self's measurements** — two causes were mixed. In SPICE (`simulations/class-ab/vas_test.py`) the Early effect is flat with frequency, and junction capacitance rises 6 dB per octave. Removing the first leaves Self's slope. *Voltage Amplification Stage* now explains this. Self's own explanation is still to be checked in the book.
+- [x] **VAS model against Self's measurements** — two causes were mixed. In SPICE (`simulations/class-ab/vas_test.py`) the Early effect is flat with frequency, and junction capacitance rises 6 dB per octave. Removing the first leaves Self's slope. *Voltage Amplification Stage* now explains this. Self's book names C<sub>bc</sub> as a source of the high-frequency part, which agrees.
 - [x] **Speaker relay advice** — Elliott's AN-017 and Project 33 read, as text supplied by the author. Both say that the released relay grounds the *loudspeaker*, as *Protection Circuits* draws it. One sentence in AN-017 puts the amplifier on the common terminal; Project 33 contradicts it.
 - [x] **±45 V means the rail under load** — kept, by the author's decision. *Bring-Up and Troubleshooting* now gives about ±52 V at idle, and says why.
 - [x] **Input impedance** — 22 kΩ throughout, by the author's decision. *The Ideal Amplifier* was recalculated.
