@@ -192,6 +192,35 @@ If the converter cannot follow the fastest peaks, it can follow the *envelope* i
 
 **Rail lifting** is the simplest version. A large capacitor charges from the supply during quiet moments and is then stacked on top of it for the peak. It suits car amplifiers, where only about 14 V is available. The boost lasts only as long as the charge, so it helps short peaks and not sustained tones.
 
+## Try It: Spend Less Voltage
+
+The blue line is the output, and the red lines are the supply. The shaded gap between them, multiplied by the current, is heat.
+
+{{< lab name="rails" models="rails" caption="Calculated live from the model behind the tables on this page. Time is slowed greatly." >}}
+**Included:** an ideal Class B stage into 8 Ω. Each half has its own rail, and the output can never pass it. *Margin* is how far below the low rail the change is made, or how far above the output a following rail stays. *The rail is late by* delays every change of the rail, up and down.
+
+**Left out:**
+
+- **The glitch at the changeover.** A sudden rail pushes current through the output device's own capacitance. This model shows clipping, and nothing smaller.
+- **Bias current**, which adds heat at idle, and less of it on a low rail.
+- **Losses in the supply.** The converter behind a following rail makes heat of its own.
+- **Sagging rails, reactive loads, and hysteresis.** The change is made at the same voltage in both directions.
+
+**Music-like** is a fixed mixture of 22 tones that repeats every tenth of a second. The main picture shows a quarter of it at a time. Its average is 10 dB below its peak. It is not a recording, and *Sine frequency* does not affect it.
+
+**The Carver setting** borrows three voltages from its schematic: 40 V, 74 V, and a changeover at 36.5 V, between its two calculated thresholds. It is not a model of the whole amplifier.
+{{< /lab >}}
+
+1. **[One rail, a quiet signal](#lab=rails&preset=b&peak=0.6).** At a 4 V peak, nearly all of the picture is shaded. The stage makes 13 W of heat to deliver 1 W.
+2. **[Two rails](#lab=rails&preset=g&peak=1.301).** At a 20 V peak, the low rail fits closely, and 77% of the heat is gone. Now raise *Output peak* by one volt. The heat doubles, from 11 W to 21 W, because the high rail has started to switch in.
+3. **[Two rails, with music](#lab=rails&preset=g&wave=1&peak=1.602).** At full output, the high rail is needed for only 11% of the time. The saving is 56%. A sine wave of the same peak saves 22%.
+4. **[A rail that follows](#lab=rails&preset=h&wave=1&peak=1.602).** The gap almost closes, and 83% is saved.
+5. **[A late rail](#lab=rails&preset=carver&freq=4.3&peak=1.753&delay=2).** At 20 kHz and full output, a rail 2 µs late clips the wave, with 2% of distortion. Lower *Sine frequency* to 5 kHz, and the fault disappears. A test at 1 kHz would never find it.
+6. **[A high rail that never arrives](#lab=rails&preset=carver&fault=1&peak=1.45).** At 50 W, nothing is wrong. Raise the output past 40 V, and it clips at 100 W.
+7. **[A high rail that never leaves](#lab=rails&preset=carver&fault=2&peak=1.1).** The output is perfect at every level. Only the heat gives it away: 64 W instead of 30 W, at 10 W of output.
+
+**At the bench**, the last two faults pass a quick listening test. The first needs a test above the changeover level, into a dummy load. The second needs a look at the rail itself with no signal, or a hand held *near* the heatsink.
+
 ## The Carver M-500t
 
 The Carver is *published* as more than 200 W per channel into 8 Ω, at only 10.5 kg. The output needs 56.6 V at its peak, so a rail beyond that is unavoidable. Its schematic shows two pairs: about ±40 V and ±74 V.
@@ -233,7 +262,7 @@ An ideal Class B stage at each power, first on ±74 V alone, then switching from
 | 10 W | 65 W | 30 W |
 | 50 W | 117 W | 40 W |
 | 80 W | 131 W | 34 W |
-| 100 W | 135 W | 72 W |
+| 100 W | 136 W | 72 W |
 | 200 W | 133 W | 97 W |
 
 Everything below about 80 W, which covers nearly all listening, runs at less than half the heat that a conventional stage on the same rails would produce. Over that range it behaves like a smaller amplifier, with a larger one in reserve.

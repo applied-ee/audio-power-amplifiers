@@ -99,6 +99,19 @@ def guarding():
     return out
 
 
+def rails():
+    """Class B, G, and H: each case is a wave, a supply, and what comes out."""
+    out = []
+    one, two, follow, carver = {"kind": "one"}, {"kind": "two"}, {"kind": "tracking", "low": 10, "margin": 5}, {"kind": "two", "low": 40, "high": 74, "margin": 3.5}
+    for wave, period, peak, how in (("sine", 1e-3, 4, one), ("sine", 1e-3, 28.3, two), ("sine", 1e-3, 40, follow), ("sine", 1e-3, 56.6, carver), ("sine", 5e-5, 56.6, dict(carver, delay=2e-6)),
+                                    ("sine", 5e-5, 40, dict(follow, delay=3.3e-6)), ("sine", 1e-3, 50, dict(two, fault="missing")), ("sine", 1e-3, 30, dict(carver, fault="stuck")),
+                                    ("music", 0.1, 40, two), ("music", 0.1, 40, follow), ("music", 0.1, 56.6, dict(carver, delay=2e-5))):
+        w = [peak * v for v in (am.musical(2048) if wave == "music" else am.SIN)]
+        rows = am.supply(w, period, **how)
+        out.append({"wave": wave, "period": period, "peak": peak, "how": how, "summary": [sig(v) for v in am.supply_summary(rows, w)], "rows": [[sig(v) for v in r] for r in rows[::64]]})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -111,7 +124,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

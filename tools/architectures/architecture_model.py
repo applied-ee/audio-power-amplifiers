@@ -123,6 +123,52 @@ def tracking(headroom, floor):
     return lambda v: max(floor, v + headroom)
 
 
+def musical(n=4096):
+    """A repeating 0.1 s stand-in for music: 22 tones, 40 Hz to 2 kHz, with a peak of 1. Not a recording."""
+    tones = [(round(4 * 1.205 ** j), 1.205 ** (-0.3 * j), 2 * math.pi * (0.618034 * j * j % 1)) for j in range(22)]
+    y = [sum(a * math.sin(2 * math.pi * k * t / n + q) for k, a, q in tones) for t in range(n)]
+    top = max(map(abs, y))
+    return [v / top for v in y]
+
+
+def supply(wave, period, kind, low=22.5, high=45.0, margin=2.5, delay=0.0, fault="none"):
+    """One repeating wave, volts, through an ideal Class B stage on a rail that moves.
+
+    kind: one (the high rail alone), two (switched `margin` below the low rail), or tracking
+    (`margin` above the output, never below `low` nor above `high`). The rail answers `delay`
+    seconds late, both rising and falling, and the output cannot pass it. fault: none, missing
+    (the high rail never arrives), or stuck (it never leaves). Each half has its own rail. Crossings are
+    placed between samples. Returns rows of (output, upper rail, lower rail as a positive number).
+    """
+    n, dt = len(wave), period / len(wave)
+
+    def rail(v):
+        if fault == "missing":
+            return [low] * n
+        if kind == "one" or fault == "stuck":
+            return [high] * n
+        back = delay / dt
+        whole, part = int(math.floor(back)), back - math.floor(back)
+        seen = [v[(k - whole) % n] * (1 - part) + v[(k - whole - 1) % n] * part for k in range(n)]
+        if kind == "two":
+            return [low if s < low - margin else high for s in seen]
+        return [min(high, max(low, s + margin)) for s in seen]
+
+    up, down = rail(wave), rail([-v for v in wave])
+    return [(min(v, a) if v > 0 else max(v, -b), a, b) for v, a, b in zip(wave, up, down)]
+
+
+def supply_summary(rows, wave, load=RL):
+    """Power out, W; heat, W; and what is not a copy of the wave, compared with the copy."""
+    n = len(rows)
+    out = sum(v * v for v, _, _ in rows) / load / n
+    heat = sum(((a if v > 0 else b) - abs(v)) * abs(v) / load for v, a, b in rows) / n
+    xx, xy = sum(w * w for w in wave), sum(w * r[0] for w, r in zip(wave, rows))
+    gain = xy / xx
+    left = sum((r[0] - gain * w) ** 2 for w, r in zip(wave, rows))
+    return out, heat, math.sqrt(left / xx) / gain
+
+
 RDS, FSW, TSW, FIXED_D, LW = 0.05, 400e3, 20e-9, 2.0, 0.03
 
 
@@ -211,6 +257,14 @@ def tables():
     print("\nCarver: sine at 8 ohms, heat on 74 V only, and on 40/74 switched at 36.5 V")
     for w in (1, 10, 50, 80, 100, 150, 200):
         print(w, r(peak(w), 1), r(heat_rails(w, lambda v: 74), 1), r(heat_rails(w, lambda v: 40 if v < 36.5 else 74), 1))
+    print("\nLate rails: sine at full output, delay us, distortion %")
+    for name, pk, kw in (("two 22.5/45", 40, {}), ("Carver 40/74", 56.6, dict(low=40, high=74, margin=3.5)), ("tracking +5, floor 10", 40, dict(low=10, margin=5))):
+        for f in (1e3, 20e3):
+            wave = [pk * s for s in SIN]
+            print(" ", name, f"{f/1e3:.0f} kHz", [(d, r(100 * supply_summary(supply(wave, 1 / f, "tracking" if "track" in name else "two", delay=d * 1e-6, **kw), wave)[2], 3)) for d in (0, 0.5, 1, 2, 5)])
+    m = musical()
+    print("music stand-in: average below peak, dB", r(-20 * math.log10(math.sqrt(sum(v * v for v in m) / len(m))), 1), "| 40 V peak, heat one/two/tracking:",
+          [r(supply_summary(supply([40 * v for v in m], 0.1, k, **kw), [40 * v for v in m])[1], 1) for k, kw in (("one", {}), ("two", {}), ("tracking", dict(low=10, margin=5)))])
     k = 1.8 / 11.8
     rs = 10e3 + 10e3 * 1.8e3 / 11.8e3
     pos, neg = 40 * 8.2 / 64.2, 40 * 9.1 / 65.1
