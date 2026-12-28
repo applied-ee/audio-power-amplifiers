@@ -425,5 +425,23 @@
     "term": "lead capacitor",
     "definition": "A small capacitor across the upper feedback resistor. It advances the returning signal at high frequency and restores some phase margin.",
     "anchor": "lead-capacitor"
+  },
+  {
+    "term": "DC servo",
+    "definition": "A slow control loop, usually an op-amp, that watches an amplifier's average output voltage and keeps it at zero.",
+    "anchor": "dc-servo",
+    "aliases": [
+      "DC servos"
+    ]
+  },
+  {
+    "term": "T-network",
+    "definition": "Three ordinary resistors connected so that they behave as one much larger resistor.",
+    "anchor": "t-network"
+  },
+  {
+    "term": "takeoff point",
+    "definition": "The place on the output wiring where the feedback connection is made. Errors that arise after it are not corrected.",
+    "anchor": "takeoff-point"
   }
 ]

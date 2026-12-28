@@ -23,7 +23,7 @@ Values are **published** (from each service manual) unless marked *calculated*.
 | Input for rated power | 1 V (MAIN IN) | 150 mV (CD Direct) | 2.0 V |
 | Implied voltage gain (*calculated*) | 24.5 (27.8 dB) | 169 (44.5 dB) | 20 (26 dB) |
 | Input device | Bipolar differential pair | Dual JFET, cascoded | JFET-input op-amp (NJM072) |
-| DC offset control | Trimmer | Op-amp servo | Not established |
+| DC offset control | Trimmer | Op-amp servo | No trimmer or servo found; op-amp input with a DC gain near 1 |
 | Output devices per channel | One complementary pair | One complementary pair | Two complementary pairs |
 | Idle test voltage | 10 mV (25 mA) | 7.5 mV | 6 mV ± 1 mV |
 | Protection | Discrete limiter and relay | TA7317P and relay | Discrete circuit and relay |

@@ -74,6 +74,15 @@ Read from the schematic, page 13. Left channel.
 - **Drivers** — Q115 (2SC2591) and Q117 (2SA1111), 68 Ω from each emitter to the output (Self's Type I), about 8.8 mA. Fed from the separate ±74 V supply through 10 Ω, so about 0.65 W each at idle.
 - **Base resistors** — 4.7 Ω for each output device, 56 Ω for each driver.
 
+## Feedback network
+
+Read from the schematic, page 13, and the parts list, page 8. Results are *calculated*.
+
+- **Left, non-inverting** — R113 (22 kΩ) and R107 (1.1 kΩ, value from the parts list only) with C103 (470 µF). Gain 21, or 20.4 after the input's 1 kΩ and 33 kΩ. The ratings imply 20.
+- **Right, inverting** — input through R102 (15 kΩ). T-network of R110 (22 kΩ), R104 (13 kΩ), and R106 (1 kΩ) with C104 (470 µF), equal to 321 kΩ. Gain 21.4.
+- **Resistor types** — R110 and R113 are metal film; nearly all the board's other small resistors are carbon.
+- **DC offset** — no trimmer or servo appears on the schematic. The capacitors keep the DC gain at 1 on the left. The op-amp's own small offset is probably relied on (*inferred*).
+
 ## Compensation
 
 Read from the schematic, page 13. Left channel. Purposes are *inferred*.
@@ -95,5 +104,4 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 - What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.
 - Do the rail switches operate where the schematic predicts, about +36 V and −38 V at the output (*calculated* with exact ±40 V rails, a little over 80 W into 8 Ω)? How much headroom is left at that point, and what distortion does the changeover add?
 - How does the control loop respond to a sudden demand?
-- How is DC offset controlled?
 - Which circuit changes, if any, are specific to the "t" version?

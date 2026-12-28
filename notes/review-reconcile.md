@@ -46,6 +46,7 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] **Driver turn-off model** — *Driver Stage* uses a constant transition frequency and no junction capacitance (`tools/driver/driver_model.py`). Repeat in SPICE, then sweep a real amplifier's supply current against frequency.
 - [ ] **Marantz 10 nF between the output bases** — *Driver Stage* infers that C720 helps turn-off, and that the 47 pF capacitors stabilize the compound pairs. Test in SPICE.
+- [ ] **Feedback resistor heating** — *Feedback Networks* assumes 100 ppm/°C and 150 °C/W. Replace them with a datasheet's figures.
 - [ ] **Compensation model** — `tools/compensation/compensation_model.py` assumes a 2 MHz output stage and the stray capacitances. Repeat in SPICE, and check the Onkyo's 1.3 MHz crossover, which leaves out strays.
 - [ ] **Purposes of the compensation parts** — *Frequency Compensation* infers why the Marantz and Carver have each network. Test by removing them one at a time in SPICE.
 - [ ] **Output stage model** — `tools/output-stage/output_model.py` agrees with Self's SPICE table within about a factor of two, but not with the measured benefit of doubled devices. Repeat in SPICE with a real VAS and drivers.
@@ -88,6 +89,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Resolved
 
+- [x] **Carver DC offset control** — the schematic shows no trimmer or servo. The lower-arm capacitors keep the DC gain near 1. Recorded in the reference notes and *Feedback Networks*.
 - [x] **Marantz bias wrongly called low** — *Class AB* judged its 10 mV by the 26 mV rule, which is for emitter followers. Corrected when *Output Stage* was written.
 - [x] **The Marantz as "the simplest form"** — the preface, style guide, and *Case Studies* now call it the older design and the baseline.
 - [x] **Marantz bleeders** — R002 and R003 are across the reservoirs, on the redrawn schematic.
