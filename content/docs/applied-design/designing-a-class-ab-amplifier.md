@@ -575,14 +575,14 @@ Each upper device gives off 67 W on average, with about 135 W while it conducts.
 
 | Left out | Effect in reality |
 |----------|-------------------|
-| Wiring inductance and ground resistance | Often the largest cause of distortion at high frequency |
+| Wiring inductance and ground resistance | Often the largest cause of distortion at high frequency. Five nanohenries in the wrong place gives 0.1% at 20 kHz ([Modeling and Simulation]({{< relref "modeling-and-simulation" >}})) |
 | The feedback capacitor's own distortion | A rise at low frequency |
 | Heating within each cycle | More distortion at low frequency |
-| Mismatch between devices | More 2nd harmonic, and several millivolts of offset |
+| Mismatch between devices | Offset that varies by several millivolts, and perhaps more 2nd harmonic |
 | Supply ripple and sag | Hum, and earlier clipping |
 | Oscillation above 10 MHz | The reason for the 2.2 Ω and 47 Ω base resistors |
 
-The device models add doubt of their own. Two published models of Q7 differ by nearly two to one in distortion at 100 W and 1 kHz. A real build that measures 0.005% there would be doing very well.
+The device models add doubt of their own. Two published models of Q7 differ by nearly two to one in distortion at 100 W and 1 kHz. The output transistors' models lose gain at 5 A faster than the datasheet allows, which adds up to a third. A real build that measures 0.005% there would be doing very well.
 
 ## Parts That Matter
 

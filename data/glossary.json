@@ -587,5 +587,33 @@
     "aliases": [
       "ESR"
     ]
+  },
+  {
+    "term": "operating point",
+    "definition": "The steady voltages and currents in a circuit with no signal.",
+    "anchor": "operating-point",
+    "aliases": [
+      "operating points"
+    ]
+  },
+  {
+    "term": "Monte Carlo analysis",
+    "definition": "Simulating a circuit many times with random part errors, to see how much real copies would vary.",
+    "anchor": "monte-carlo-analysis",
+    "aliases": []
+  },
+  {
+    "term": "netlist",
+    "definition": "A circuit written as text: a list of parts and the nodes each one joins.",
+    "anchor": "netlist",
+    "aliases": [
+      "netlists"
+    ]
+  },
+  {
+    "term": "Hann window",
+    "definition": "A smooth fade applied to both ends of a sample before a Fourier transform, to hide the jump where the ends meet.",
+    "anchor": "hann-window",
+    "aliases": []
   }
 ]
