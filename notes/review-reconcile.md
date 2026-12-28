@@ -46,6 +46,8 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] **Driver turn-off model** — *Driver Stage* uses a constant transition frequency and no junction capacitance (`tools/driver/driver_model.py`). Repeat in SPICE, then sweep a real amplifier's supply current against frequency.
 - [ ] **Marantz 10 nF between the output bases** — *Driver Stage* infers that C720 helps turn-off, and that the 47 pF capacitors stabilize the compound pairs. Test in SPICE.
+- [ ] **Output stage model** — `tools/output-stage/output_model.py` agrees with Self's SPICE table within about a factor of two, but not with the measured benefit of doubled devices. Repeat in SPICE with a real VAS and drivers.
+- [ ] **Onkyo bridging resistor** — *Output Stage* infers why R619 is there. Test in SPICE with and without it.
 - [ ] **Marantz redrawn schematic** — several chapters now rely on a community redraw. Compare it with the author's unit, or with the original pages 38 and 39. Measure the current in H703 and H704, whose marked voltages disagree.
 
 ## Sources to read
@@ -84,6 +86,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Resolved
 
+- [x] **Marantz bias wrongly called low** — *Class AB* judged its 10 mV by the 26 mV rule, which is for emitter followers. Corrected when *Output Stage* was written.
 - [x] **The Marantz as "the simplest form"** — the preface, style guide, and *Case Studies* now call it the older design and the baseline.
 - [x] **Marantz bleeders** — R002 and R003 are across the reservoirs, on the redrawn schematic.
 - [x] **Marantz VAS** — H711 and H712 make the full swing, as inferred, and H703 is a first gain stage.

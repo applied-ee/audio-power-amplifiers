@@ -55,6 +55,10 @@ Read from the schematic and the parts list, page 10. Results are *calculated*.
 - **Drivers** — Q605 (2SC2238) and Q607 (2SA968), joined by R603 (220 Ω), 5.5 mA, about 0.29 W each. C607 (0.1 µF) is the speed-up capacitor. The resistor has no connection to the output (Self's Type II).
 - **Base resistors** — 2.2 Ω for each output device.
 
+## Emitter resistors
+
+R619 (0.75 Ω) bridges the two 0.47 Ω resistors. A device conducting alone sees 0.47 Ω in parallel with 1.22 Ω, about 0.34 Ω (*calculated*). Less voltage is lost on peaks. That purpose is *inferred*.
+
 ## Input stage
 
 Read from the schematic, page 8 of the PDF. Results are *calculated*.

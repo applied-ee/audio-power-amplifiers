@@ -214,9 +214,11 @@ Each maker *publishes* a test voltage rather than a current:
 | Onkyo A-8170 | 7.5 mV across 0.47 Ω, with 0.75 Ω bridging the pair | About 36 mA in total |
 | Carver M-500t | 6 mV ± 1 mV | Not derived here |
 
-The Marantz and Onkyo sit well below the 26 mV rule. That is a common choice in commercial amplifiers. It runs cooler, leaves more room before thermal runaway, and relies on feedback to clean up a slightly low bias.
+The 26 mV rule applies to emitter followers, so only two of the three can be judged by it. The Onkyo sits well below it. That is a common choice in commercial amplifiers. It runs cooler, leaves more room before thermal runaway, and relies on feedback to clean up a slightly low bias.
 
-It is a reasonable choice when there is feedback to spare. The table above suggests a few tenths of a percent for an output stage at 25 mA. At 1 kHz, the idealized loop in [Negative Feedback]({{< relref "negative-feedback" >}}) would divide a 1 kHz error by about 500. The high harmonics of the crossover get much less help: at 20 kHz the factor is only 25.
+The Marantz is a different case. Its [compound output stage]({{< relref "output-stage" >}}) works best with only a few millivolts across the resistors, so its low setting is normal and not a compromise.
+
+A low setting is reasonable in a follower when there is feedback to spare. The table above suggests a few tenths of a percent for one at 25 mA. At 1 kHz, the idealized loop in [Negative Feedback]({{< relref "negative-feedback" >}}) would divide a 1 kHz error by about 500. The high harmonics of the crossover get much less help: at 20 kHz the factor is only 25.
 
 By conduction angle, the Marantz leaves Class A at a peak of roughly 50 mA, only 10 mW into 8 Ω. The Onkyo's 72 mA is about 20 mW.
 

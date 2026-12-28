@@ -121,7 +121,9 @@
     "definition": "Two transistors of opposite polarity connected to act as one high-gain device. Also called a complementary feedback pair.",
     "anchor": "sziklai-pair",
     "aliases": [
-      "complementary feedback pair"
+      "complementary feedback pair",
+      "compound pair",
+      "compound pairs"
     ]
   },
   {
@@ -387,5 +389,18 @@
     "term": "speed-up capacitor",
     "definition": "A capacitor across the resistor shared by the two drivers, which helps pull stored charge out of the output device that is turning off.",
     "anchor": "speed-up-capacitor"
+  },
+  {
+    "term": "emitter follower",
+    "definition": "A transistor stage whose output is taken from the emitter. It adds current but no voltage, and the output voltage corrects itself against the input.",
+    "anchor": "emitter-follower",
+    "aliases": [
+      "emitter followers"
+    ]
+  },
+  {
+    "term": "quasi-complementary",
+    "definition": "An output stage that uses the same type of output device for both halves, one connected as a follower and the other as a compound pair.",
+    "anchor": "quasi-complementary"
   }
 ]

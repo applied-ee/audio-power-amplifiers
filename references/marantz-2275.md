@@ -39,6 +39,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - **Local feedback** — R724 (47 kΩ) with C709 (150 pF) runs from the center point to the drive point of H711 and H712, fed through R720 (300 Ω).
 - **Feedback takeoff** — at the center point, before output coil L701.
 - **Bias** — ±0.6 V marked at the driver bases, so 1.2 V: one V<sub>BE</sub> plus the varistor diode H710. R742 is in the lower arm, so an open wiper lowers the bias. C719 (0.1 µF) bridges the network.
+- **Idle setting** — 10 mV is right for a compound stage. The model in `tools/output-stage/` puts the flattest gain near 3 to 4 mV, and 25 mA is comfortably enough. The 26 mV rule for followers does not apply.
 - **Drivers** — R734 and R735 (100 Ω) from each output base to its rail, 0.5 V marked, so 5 mA. C713 and C714 (47 pF) from base to collector. C720 (10 nF) joins the two output bases; purpose not explained.
 - **Zener supplies** — about 21 mA through each of R716 and R717 (1.5 kΩ).
 
