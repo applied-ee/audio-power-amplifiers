@@ -41,6 +41,9 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Input stage model** — steering, slew rate, distortion, and noise in *Input Stage* assume ideal devices, mirror, and VAS. Repeat in SPICE, then on a breadboard.
 - [ ] **Current source model** — *Current Sources and Mirrors* assumes a gain of 200 and an Early voltage of 100 V. Repeat in SPICE with real models, across temperature, and check the two-transistor source for oscillation.
 - [ ] **VAS model against Self's measurements** — the script in `tools/vas/` gives distortion that is almost flat with frequency for a simple VAS. Self measured a rise of 6 dB per octave. Repeat in SPICE with the exponential curve and a real input stage included.
+- [ ] **Bias network model** — *Bias Networks* uses round-number thermal values and averaged heat (`tools/bias/bias_model.py`). Repeat in SPICE with a thermal network, then log a real amplifier after a loud passage.
+- [ ] **Bias parts to look at in the real amplifiers** — where the Marantz drivers sit, whether the Onkyo's bias diodes are on the board or the heatsink, and where the Carver's thermistor is. *Bias Networks* infers the last two.
+- [ ] **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] **Marantz redrawn schematic** — several chapters now rely on a community redraw. Compare it with the author's unit, or with the original pages 38 and 39. Measure the current in H703 and H704, whose marked voltages disagree.
 
 ## Sources to read
@@ -70,7 +73,6 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Class names follow conduction angle** — so an optimally biased stage is Class AB here, although Self calls it Class B. Explained in *Class B*.
 - [ ] **G means switched rails and H means tracking or lifted rails** — usage varies between makers. Explained in *Class G and H*.
 - [ ] **±45 V means the rail under load** — *Power Supplies* shows that holding it needs about 52 V at idle. *Bring-Up and Troubleshooting* lists about ±45 V at idle for the running example. Either reword that table or note the simplification.
-- [ ] **The Marantz as "the simplest form"** — its schematic shows three voltage-gain stages and a push-pull VAS, so the Onkyo is closer to the textbook layout. *Case Studies*, the style guide, and the home page still call the Marantz the baseline. It remains one in age and parts, but not in topology.
 
 ## Open questions about the three amplifiers
 
@@ -80,6 +82,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Resolved
 
+- [x] **The Marantz as "the simplest form"** — the preface, style guide, and *Case Studies* now call it the older design and the baseline.
 - [x] **Marantz bleeders** — R002 and R003 are across the reservoirs, on the redrawn schematic.
 - [x] **Marantz VAS** — H711 and H712 make the full swing, as inferred, and H703 is a first gain stage.
 - [x] **Class AB heat at 100 W** — *Class AB* first gave 45 W because the model used the demanded output rather than the delivered one. Corrected to about 43 W and 70% efficiency.

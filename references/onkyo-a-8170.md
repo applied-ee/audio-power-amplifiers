@@ -36,6 +36,17 @@ Component values are read from the schematic; results are *calculated*.
 - **Feedback takeoff** — before output coil L601, so the coil, relay, and speaker switch are outside the loop.
 - **Idle current** — the 7.5 mV test voltage is across R615 (0.47 Ω), and R619 (0.75 Ω) bridges both emitter resistors. Together they imply about 36 mA in the output pair.
 
+## Bias network
+
+Read from the schematic, page 8 of the PDF, and page 4. Results are *calculated*.
+
+- **Voltage** — ±1.7 V marked at the first followers' bases, 3.4 V in all, for six junctions.
+- **Divider** — lower arm R553 (4.7 kΩ). Upper arm R529 (6.2 kΩ), a 4.7 kΩ trimmer, D513 (1SS133), and D515 (VD1222, drawn as more than one junction). C509 (0.022 µF) bridges the network.
+- **Trimmer number** — page 4 calls it R531 (R532 in the other channel). The schematic scan looks like R631.
+- **Diode share** — about 1.5 V across the diodes would put the trimmer near mid-travel (*inferred*).
+- **Trimmer hazard** — it is in the upper arm, so an open wiper raises the bias.
+- **Base voltage** — Q517's base is marked 1.08, which must be −1.08 V.
+
 ## Input stage
 
 Read from the schematic, page 8 of the PDF. Results are *calculated*.

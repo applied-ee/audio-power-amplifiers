@@ -132,7 +132,7 @@ Where it fits, reuse the book's running example so chapters build on each other:
 
 Present the general principle first, then the real amplifiers in this order:
 
-1. **Marantz 2275** — the baseline, showing the stage in its simplest form
+1. **Marantz 2275** — the baseline: the older design, and the starting point for comparison. Its circuit is not always the simplest
 2. **Onkyo A-8170** — the main case study, showing the stage refined
 3. **Carver M-500t** — only where it departs from convention
 

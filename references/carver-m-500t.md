@@ -56,6 +56,16 @@ Read from the schematic, page 14. Results are *calculated* or inferred.
 - **Regulating before the transformer** — the control loop acts on the primary, which is part of how a 200 W per channel amplifier can weigh 10.5 kg.
 - **A repair detail** — bulletin M-500t-1 calls for spacing two reservoir capacitors off the board because they vent from the bottom.
 
+## Bias network
+
+Read from the schematic, page 13. Left channel.
+
+- **Multiplier** — Q109 (2SC1567), +1.7 V marked at the upper end, so about 3.4 V if symmetrical, for three emitter followers on each side.
+- **Divider** — upper arm R139 (3.3 kΩ) in series with TH101 in parallel with R193 (560 Ω). Lower arm SVR101 (500 Ω) and R141 (560 Ω). C123 (1 µF) bridges the network.
+- **Trimmer** — in the lower arm, so an open wiper lowers the bias.
+- **Setting** — 6 mV ± 1 mV after more than 5 minutes (page 3).
+- **Open** — the thermistor's type, value, and position.
+
 ## Reported but not supported by the manual
 
 Secondhand descriptions of Carver amplifiers mention three supply tiers. This schematic shows two for the output stage.

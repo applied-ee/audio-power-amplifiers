@@ -99,7 +99,8 @@
     "anchor": "vbe-multiplier",
     "aliases": [
       "VBE multipliers",
-      "rubber diode"
+      "rubber diode",
+      "bias spreader"
     ]
   },
   {
@@ -359,6 +360,19 @@
     "aliases": [
       "bootstrapped",
       "bootstrap capacitor"
+    ]
+  },
+  {
+    "term": "thermal tracking",
+    "definition": "Making a bias voltage fall as the output devices warm, so that their idle current stays roughly constant.",
+    "anchor": "thermal-tracking"
+  },
+  {
+    "term": "thermistor",
+    "definition": "A resistor whose value changes strongly and predictably with temperature.",
+    "anchor": "thermistor",
+    "aliases": [
+      "thermistors"
     ]
   }
 ]

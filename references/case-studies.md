@@ -4,8 +4,8 @@ Planning notes for the three commercial amplifiers that carry this book. The aut
 
 ## Roles
 
-1. **[Marantz 2275](marantz-2275.md): the baseline.** Introduces each stage in its simplest form.
-2. **[Onkyo A-8170](onkyo-a-8170.md): the main case study.** The heart of the book. Shows the same stage refined, at similar power.
+1. **[Marantz 2275](marantz-2275.md): the baseline.** The older design, and the starting point for each comparison. Its circuit is not always the simplest: it has three voltage-gain stages and a push-pull VAS.
+2. **[Onkyo A-8170](onkyo-a-8170.md): the main case study.** The heart of the book. Closest to the textbook three-stage layout, with refined parts, at similar power.
 3. **[Carver M-500t](carver-m-500t.md): the departure.** Appears only where it breaks the rules.
 
 Theory still comes first: general principle, then the Marantz, then the Onkyo, then the Carver where it differs. A comparison that teaches nothing is left out. The endpoint is an original home-brew solid-state amplifier, not a copy of any of these.
@@ -27,7 +27,7 @@ Values are **published** (from each service manual) unless marked *calculated*.
 | Output devices per channel | One complementary pair | One complementary pair | Two complementary pairs |
 | Idle test voltage | 10 mV (25 mA) | 7.5 mV | 6 mV ± 1 mV |
 | Protection | Discrete limiter and relay | TA7317P and relay | Discrete circuit and relay |
-| Main rails | Not in this copy | +52.9 / −51.7 V | ±40 V and ±74 V, switched |
+| Main rails | ±48 V | +52.9 / −51.7 V | ±40 V and ±74 V, switched |
 | Transformer drive | Direct from mains | Direct from mains | Triac, with optically isolated feedback |
 
 Idle voltages are measured across different resistances and are not directly comparable. Ratings were made under each maker's own conditions.
@@ -48,7 +48,7 @@ Idle voltages are measured across different resistances and are not directly com
 
 Paper and simulation come first for all three. Practice on an inexpensive amplifier before opening any of them.
 
-1. **Marantz** — the likely first subject: the simplest circuit and the best-explained manual.
+1. **Marantz** — the likely first subject: the best-explained manual, and jacks that let the power amplifier be tested alone.
 2. **Onkyo** — in daily use, so it waits for experience.
 3. **Carver** — last. See the hazards in its notes.
 

@@ -38,6 +38,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - **VAS current** — 2.3 V across 100 Ω is 23 mA in each of H711 and H712, about 1.1 W each.
 - **Local feedback** — R724 (47 kΩ) with C709 (150 pF) runs from the center point to the drive point of H711 and H712, fed through R720 (300 Ω).
 - **Feedback takeoff** — at the center point, before output coil L701.
+- **Bias** — ±0.6 V marked at the driver bases, so 1.2 V: one V<sub>BE</sub> plus the varistor diode H710. R742 is in the lower arm, so an open wiper lowers the bias. C719 (0.1 µF) bridges the network.
 - **Zener supplies** — about 21 mA through each of R716 and R717 (1.5 kΩ).
 
 ## Worth teaching
@@ -50,5 +51,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 ## Open questions
 
 - H703's emitter is marked 14.9 V, which gives 1.8 mA through R715 (56 Ω). H704, its load, should set about 6 mA. The two should agree. Measure both on the amplifier.
+- Where are the drivers mounted? The manual couples the bias parts to the output heatsink, while a compound stage wants its sensor on the drivers.
+- What are the S3016R varistor's forward voltage and temperature coefficient?
 - Does the redrawn schematic match the author's unit? It warns that board values may differ.
 - What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare SOA and gain first. The polarity fits: on the redrawn schematic the SJ2518 is PNP and the SJ2517 is NPN, as are the MJ21193 and MJ21194.
