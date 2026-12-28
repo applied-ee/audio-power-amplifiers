@@ -573,5 +573,19 @@
     "aliases": [
       "soft-start"
     ]
+  },
+  {
+    "term": "derating",
+    "definition": "Using a part well below its maximum ratings, to gain life and margin.",
+    "anchor": "derating",
+    "aliases": []
+  },
+  {
+    "term": "equivalent series resistance",
+    "definition": "The small resistance inside a capacitor. It rises as an electrolytic capacitor ages.",
+    "anchor": "equivalent-series-resistance",
+    "aliases": [
+      "ESR"
+    ]
   }
 ]

@@ -86,6 +86,7 @@ Read from the 120 V schematic and the parts list, page 11.
 - **Rectifier** — four separate HER303F diodes, D951 to D954, with small capacitors and resistors across the secondary.
 - **Filtered supply** — R901 and R902 (30 Ω) with C901 and C902 (220 µF) feed the earlier stages. Corner 24 Hz (*calculated*).
 - **Regulated supply** — Q901 and Q902 with 22 V zeners, marked +22.3 V and −22.5 V.
+- **Reservoirs** — C954 and C955, 12,000 µF, 63 V (parts list, page 11), so 83% of their rating at 52.3 V.
 - **Mains side** — 6 A fuse, and a thermal fuse drawn inside the transformer's primary.
 
 ## Output devices
