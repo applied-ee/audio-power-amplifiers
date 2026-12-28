@@ -99,6 +99,8 @@ In order of risk. Nothing here is started before *Electrical Safety* and *Bring-
 
 ### The real amplifiers, unplugged and discharged
 
+The two starred items, and some of the others, are on a one-page sheet: [Bench Checklist](bench-checklist.md).
+
 - [ ] ★ **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] ★ **Marantz redrawn schematic** — several chapters rely on a community redraw. Compare it with the author's unit, or with the original pages 38 and 39.
 - [ ] **Output network details** — does the Carver really have no output coil, does the Onkyo have a resistor across L601, and is L601 0.8 µH? *Output Networks* relies on the manuals alone.
