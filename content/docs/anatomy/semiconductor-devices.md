@@ -205,7 +205,7 @@ The safe operating area (SOA) graph shows the real limit. For the 2SC3857 with s
 
 The MJL3281A makes the same point with guaranteed numbers. For one second it withstands 4 A at 50 V, but only 1 A at 100 V. **Twice the voltage, one quarter of the current.**
 
-MOSFETs are commonly described as free of second breakdown. The 2SK1058's published limits do follow a line of constant power out to its full voltage. Vertical types built for switching deserve more caution. Many modern ones suffer a similar hot-spot failure in linear use, and an SOA graph with no DC line is a warning.
+MOSFETs are commonly described as free of second breakdown. The 2SK1058's published limits do follow a line of constant power out to its full voltage. Vertical types built for switching deserve more caution. Many modern ones suffer a similar hot-spot failure in linear use. Below a certain gate voltage, a warmer part of the chip draws *more* current, and so grows warmer still. Infineon notes that newer types, with their higher transconductance, reach that safe crossover only at higher gate voltages (*published*). An SOA graph with no DC line is a warning.
 
 ## Circuit Topologies
 
@@ -379,6 +379,7 @@ MOSFET gates are easily punctured by static, and the 2SK1058's limit is only ±1
 - Sanken, [2SC3857 and 2SA1493 datasheets](https://www.ame.cz/2SC3857-2SA1493-Sanken-par-pro-NF-vykonove-zesilovace-a42650712.pdf)
 - onsemi, [MJL3281A and MJL1302A datasheet](https://www.onsemi.com/pdf/datasheet/mjl3281a-d.pdf)
 - Renesas, [2SK1056, 2SK1057, and 2SK1058 datasheet](https://www.renesas.com/en/document/dst/2sk1056-2sk1057-2sk1058-datasheet)
+- Infineon, [*Linear Mode Operation and Safe Operating Diagram of Power-MOSFETs*](https://www.infineon.com/dgdl/Infineon-ApplicationNote_Linear_Mode_Operation_Safe_Operation_Diagram_MOSFETs-AN-v01_00-EN.pdf?fileId=db3a30433e30e4bf013e3646e9381200), AP99007, 2017; and Fairchild (now onsemi), [AN-4161](https://onsemi.com/pub/collateral/an-4161.pdf), 2013, on hot spots in linear use
 - Exicon, ECX10N20 datasheet, revision 3.2
 - Intersil, [IRFP240 datasheet](https://cdn.shopify.com/s/files/1/2132/9029/files/datasheet_1_240.pdf)
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list

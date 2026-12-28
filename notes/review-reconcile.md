@@ -12,13 +12,7 @@ Follow-ups for the whole book: decisions to make, claims to verify, and sources 
 
 ## 1. Decisions for the author
 
-Each has a recommendation. Agreeing takes a word.
-
-- [ ] ★ **±45 V means the rail under load** — *Power Supplies* shows that holding it needs about 52 V at idle, but *Bring-Up and Troubleshooting* lists about ±45 V at idle for the running example. **Recommended:** keep ±45 V as the round number, and reword that table to say an unloaded supply reads higher, near 52 V.
-- [ ] ★ **Input impedance** — *The Ideal Amplifier* assumes 47 kΩ. The Class AB and Class D designs use 22 kΩ. **Recommended:** change *The Ideal Amplifier* to 22 kΩ. No other chapter depends on the 47 kΩ.
-- [ ] ★ **This book's measurement conditions** — chosen in *Audio Measurement Standards and Methodology*. **Recommended:** accept them, and review them after the first bench session.
-- [ ] **Class names follow conduction angle** — so an optimally biased stage is Class AB here, although Self calls it Class B. Explained in *Class B*. **Recommended:** keep.
-- [ ] **G means switched rails and H means tracking or lifted rails** — usage varies between makers. Explained in *Class G and H*. **Recommended:** keep.
+None open. All five were settled in December 2026; see *Resolved*.
 
 ## 2. Reading
 
@@ -28,8 +22,8 @@ Cited from general knowledge, excerpts, or summaries, and marked so on the page.
 
 **Free on the web:**
 
-- [ ] ★ **Vertical MOSFETs in linear use** — the hot-spot warning in *Semiconductor Devices* needs a maker's application note. So do the counterfeit advice and the comparison table there.
-- [ ] ★ **Speaker relay advice** — *Protection Circuits* cites Rod Elliott on arcs and grounded contacts from excerpts only. Read the pages, and find a Toshiba TA7317P datasheet.
+- [ ] **Vertical MOSFETs in linear use** — the hot-spot warning is now sourced (Infineon AP99007, Fairchild AN-4161). The counterfeit advice and the comparison table in *Semiconductor Devices* still need sources.
+- [ ] ★ **Speaker relay advice** — *Protection Circuits* cites Rod Elliott on arcs and grounded contacts from excerpts only. **His site refuses automated downloads, so the author must read this page and the other Elliott pages below in a browser.** The TA7317P is now cited from a listing; Toshiba's own datasheet is still to be found.
 - [ ] **Rectifier snubbers** — *Electromagnetic Compatibility* gives Mark Johnson's and Rod Elliott's views from search summaries only. Read both articles.
 - [ ] **Elliott's two supply articles** — *Power Supplies* cites them after only a partial read. Confirm the 1.8 current factor and the VA advice.
 - [ ] **Elliott's soft-start project and inrush article** — further reading in *Power Sequencing*. Check the bypass time, and the advice on thermistors.
@@ -70,9 +64,8 @@ The anatomy chapters use small ideal models written in Python. The Class AB circ
 
 ### With the existing Class AB circuit
 
-- [ ] ★ **Limiter in *Protection Circuits*** — the simple version there oscillates into a short circuit in simulation. The page now says so. Check whether the Carver's 0.01 µF capacitors in the same position have the cure or the fault.
-- [ ] ★ **Protection model** — `tools/protection/protection_model.py` assumes a 0.65 V turn-on, a 25 °C case, and a 1 V detector threshold. Repeat the limiter at temperature, and work out the Marantz network fully.
-- [ ] ★ **Architecture figures in SPICE** — all values in the architecture chapters come from an idealized script. Repeat at least the Class AB bias table and the Class D dead-time result with real device models.
+- [ ] **Architecture figures in SPICE** — the Class AB bias table is done (`simulations/class-ab/bias_table.py`), and its conclusions hold. Still to do: the Class D dead-time result with real device models.
+- [ ] ★ **Protection model** — `tools/protection/protection_model.py` assumes a 0.65 V turn-on, a 25 °C case, and a 1 V detector threshold. The limiter has now been repeated at temperature (`run.py limiter`). Still to do: a warm case, and the Marantz network in full.
 - [ ] ★ **VAS model against Self's measurements** — the script in `tools/vas/` gives distortion that is almost flat with frequency for a simple VAS. Self measured a rise of 6 dB per octave. Repeat with the exponential curve and a real input stage included.
 - [ ] **Output stage model** — `tools/output-stage/output_model.py` agrees with Self's SPICE table within about a factor of two, but not with the measured benefit of doubled devices. Repeat with a real VAS and drivers.
 - [ ] **Class AB reference design** — input-stage mismatch and one case of wiring inductance are done (`simulations/methods/`). Still to do: a supply that sags, mismatched output devices, and a protection board that senses limiting.
@@ -157,6 +150,11 @@ The two volumes should agree. `ee-notebook` has not been reviewed as a whole; th
 
 ## Resolved
 
+- [x] **±45 V means the rail under load** — kept, by the author's decision. *Bring-Up and Troubleshooting* now gives about ±52 V at idle, and says why.
+- [x] **Input impedance** — 22 kΩ throughout, by the author's decision. *The Ideal Amplifier* was recalculated.
+- [x] **This book's measurement conditions** — accepted by the author. Review them after the first bench session.
+- [x] **Class names follow conduction angle; G means switched rails, H means tracking or lifted rails** — both kept, by the author's decision.
+- [x] **Limiter in *Protection Circuits*** — the Carver's C125 and C127 are in neither of the two positions compared before. They run from collector to base, which was steady in every simulated case. The cure in the Class AB design works only with the output coil. Both pages now say so.
 - [x] **IRS2092 dead-time settings** — the datasheet says 25/40/65/105 ns, note AN-1138 prints 25/45/75/105. *Class D Subsystems* now gives both.
 - [x] **`ee-notebook`: Class D dead time** — it said distortion is worst at low levels. *Class D Switching* and *Pulse-Based Encoding* now describe the clean region below the ripple current, and the worst case just above it. Basis: International Rectifier AN-1071, pages 9 and 10, and `tools/class-d/subsystems_model.py`.
 - [x] **`ee-notebook`: emitter resistor drop** — it gave 50–200 mV at full current for 0.1–0.47 Ω. Corrected to 0.5–2.4 V at 5 A.

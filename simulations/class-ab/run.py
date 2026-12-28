@@ -278,6 +278,50 @@ def t_short():
         print(f"  {name}: peak {max(r[1] for r in w):.1f} and {max(r[2] for r in w):.1f} A; mean heat in one upper device {heat:.0f} W; peak VAS {max(r[4] for r in w) * 1e3:.0f} mA")
 
 
+_CAPS = {   # where the limiter's capacitor sits; the first pair are the lines in amplifier.cir
+    "none": ("C8  ls1 out 0.01p", "C9  ls2 out 0.01p"),
+    "base to output": ("C8  lb1 out 10n", "C9  lb2 out 10n"),
+    "collector to base": ("C8  lc1 lb1 10n", "C9  lc2 lb2 10n"),
+    "middle of slope resistor": ("C8  ls1 out 10n", "C9  ls2 out 10n"),
+}
+
+
+def limiter_swap(cap, coil=True, steep=False, hot=None):
+    c = _CAPS[cap]
+    s = [("C8  ls1 out 10n", c[0]), ("C9  ls2 out 10n", c[1])]
+    if not coil:
+        s.append(("L1  out spk 2u", "L1  out spk 1n"))
+    if steep:      # 4.7k in all, as in the Carver, in place of 6.6k
+        s += [("R28 lb1 ls1 3.3k", "R28 lb1 ls1 2.35k"), ("R35 ls1 lx1 3.3k", "R35 ls1 lx1 2.35k"),
+              ("R30 lb2 ls2 3.3k", "R30 lb2 ls2 2.35k"), ("R36 ls2 lx2 3.3k", "R36 ls2 lx2 2.35k")]
+    if hot is not None:
+        s += [("Q17 lc1 lb1 out KSC1845", f"Q17 lc1 lb1 out KSC1845 temp={hot}"), ("Q18 lc2 lb2 out KSA992", f"Q18 lc2 lb2 out KSA992 temp={hot}")]
+    return tuple(s)
+
+
+def surges(w):
+    """Peak current, level held for the middle of the conducting time, and surges above 9 A, in both halves."""
+    out = []
+    for k in (1, 2):
+        i = [r[k] for r in w if r[0] > 1e-3]
+        on = sorted(x for x in i if x > 1)
+        n = sum(1 for a, b in zip(i, i[1:]) if a < 9 <= b)
+        out.append((round(max(r[k] for r in w), 1), round(on[len(on) // 2], 1) if on else 0, n))
+    return out
+
+
+def t_limiter():
+    print("  into 0.1 ohm, each half: peak A, median A while conducting, surges above 9 A in one cycle")
+    jobs = [(c, k, st, None) for st in (False, True) for k in (True, False) for c in _CAPS] + [(c, True, False, h) for c in ("middle of slope resistor",) for h in (60, 90)]
+    def one(j):
+        try:
+            return j, surges(short(.1, limiter_swap(*j)))
+        except Exception as e:                      # a run that does not finish is reported, not hidden
+            return j, "did not finish: " + type(e).__name__
+    for (c, k, st, h), r in pool(one, jobs):
+        print(f"  {c}; coil {'2 uH' if k else 'none'}; slope {'4.7k' if st else '6.6k'}; limiter transistors at {h if h is not None else 'default'}:", r)
+
+
 def t_heat():
     """Power from the supply less power in the load, one channel, 1 kHz, 8 ohm."""
     def one(watts):

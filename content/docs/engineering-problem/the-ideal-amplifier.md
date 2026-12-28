@@ -111,13 +111,13 @@ The Onkyo's figure is high because in CD Direct only the volume control comes be
 
 Infinite input impedance means the amplifier senses the source's voltage and draws no current from it. A real input draws a little, and the source's own resistance then loses some of the signal.
 
-Take 47 kΩ as an assumed input impedance for the running example:
+The running example uses 22 kΩ, for a reason given in [Designing a Class AB Amplifier]({{< relref "designing-a-class-ab-amplifier" >}}):
 
 | Source resistance | Signal reaching the input | Loss |
 |-------------------|---------------------------|------|
-| 100 Ω | 99.8% | 0.02 dB |
-| 1 kΩ | 97.9% | 0.18 dB |
-| 10 kΩ | 82.5% | 1.68 dB |
+| 100 Ω | 99.5% | 0.04 dB |
+| 1 kΩ | 95.7% | 0.39 dB |
+| 10 kΩ | 68.8% | 3.25 dB |
 
 A small, constant loss is only a slight change in volume. The larger concern is a loss that varies. Cable and input capacitance lower the input impedance as frequency rises, so a high-resistance source loses treble first. An input impedance that varies with signal level is worse, because it bends the waveform before the amplifier has done anything.
 
@@ -162,13 +162,13 @@ None of these is zero, but all are small next to the load. Cable resistance and 
 
 ## Current Gain and Power Gain
 
-Voltage gain is only part of the job. With the assumed 47 kΩ input, the running example draws about 21 µA from the source and delivers 3.54 A to the load.
+Voltage gain is only part of the job. With its 22 kΩ input, the running example draws about 45 µA from the source and delivers 3.54 A to the load.
 
 | Quantity | Input | Output | Gain |
 |----------|-------|--------|------|
 | Voltage | 1 V RMS | 28.28 V RMS | 28.3 (29.0 dB) |
-| Current | 21.3 µA RMS | 3.54 A RMS | 166,000 (104.4 dB) |
-| Power | 21.3 µW | 100 W | 4.7 million (66.7 dB) |
+| Current | 45.5 µA RMS | 3.54 A RMS | 78,000 (97.8 dB) |
+| Power | 45.5 µW | 100 W | 2.2 million (63.4 dB) |
 
 In decibels, voltage and current gain are 20 times the base-10 logarithm of the ratio, while power gain is 10 times.
 

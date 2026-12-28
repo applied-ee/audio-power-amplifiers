@@ -12,6 +12,8 @@ python3 run.py            # everything, about a minute
 python3 run.py short      # one test
 ```
 
+`run.py limiter` compares four positions for the limiter's capacitor. `bias_table.py` repeats the bias table in *Class AB* with real device models.
+
 **Simulator:** ngspice 47. Set `NGSPICE` to its path if needed.
 
 **Models:** onsemi, downloaded December 2026. Seven are corrected by `run.py`, because the base-emitter voltage of several does not change with temperature or current as silicon does. The changes are in `FIX` and `model()`. The PZTA42 and PZTA92 use the MMBTA42 and MMBTA92 models. The diodes and the LED are rough approximations written for this file.

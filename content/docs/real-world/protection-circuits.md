@@ -127,7 +127,20 @@ A loudspeaker is [reactive]({{< relref "understanding-the-load" >}}), so its cur
 
 This is why limiters have a bad name among listeners. The fault is rarely the idea. It is an output stage too small for its loudspeaker, with the limiter covering for it.
 
-**A limiter can also oscillate.** Into a short circuit, the output coil makes the load inductive, and the slope resistor can then raise the limit at the wrong moment. [Designing a Class AB Amplifier]({{< relref "designing-a-class-ab-amplifier" >}}) shows this in simulation, and a small capacitor that cures it.
+**A limiter can also oscillate.** Into a short circuit, the output coil makes the load inductive, and the slope resistor can then raise the limit at the wrong moment. [Designing a Class AB Amplifier]({{< relref "designing-a-class-ab-amplifier" >}}) shows this happening. A small capacitor can cure it, but its position decides everything:
+
+| 10 nF capacitor | With a 2 µH output coil | With no coil |
+|-----------------|--------------------------|--------------|
+| None, as drawn above | Oscillates, 20 A peaks | Oscillates, 9 A peaks |
+| Base to output | **Worse: 35 A peaks** | **Worse: 34 A peaks** |
+| Middle of the slope resistor to output | Steady at 5.8 A | Oscillates, 9 A peaks |
+| **Collector to base** | **Steady at 5.8 A** | **Steady at 5.8 A** |
+
+*Simulated*, for that 100 W amplifier driven hard into 0.1 Ω. In the last arrangement, the first peak reaches about 9 A before the limiter settles.
+
+The obvious place, across the transistor's input, is the harmful one. It delays the limiter without calming it. A capacitor from collector to base slows the transistor smoothly, as [Miller compensation]({{< relref "frequency-compensation" >}}) does for a whole amplifier. Its price in the simulation is small: distortion at 100 W and 20 kHz rises from 0.0079% to 0.0088%.
+
+**Heat lowers the limit.** The transistor's 0.65 V falls as it warms. In the same simulation, 5.8 A became 5.1 A at 60 °C and 4.4 A at 90 °C. This is the safe direction, but a limiter mounted beside a hot heatsink may clip music that it passed when cold.
 
 ### After the Limit
 
@@ -202,7 +215,7 @@ The manual describes both guards in words (page 6, *published*):
 
 ### Onkyo: One Chip
 
-The Onkyo gives these jobs to a TA7317P. It is no longer made.
+The Onkyo gives these jobs to a TA7317P. It is no longer made. A datasheet listing gives its DC detection level as about ±1.1 V, and its relay current as 130 mA at most (*published*, second-hand).
 
 - **DC** — 22 kΩ from each channel meets 220 µF and 6.8 kΩ, a time constant of 0.9 s (*calculated*).
 - **Overcurrent** — Q615 and Q617 sense the output stage and report to the chip, which opens the relay. No drive-stealing limiter was found in the drawing. Its approach is to *disconnect*, not to *limit* (*inferred*).
@@ -210,7 +223,7 @@ The Onkyo gives these jobs to a TA7317P. It is no longer made.
 
 ### Carver: Four Guards in One Relay
 
-- **Limiter** — Q127 and Q129 use 0.22 Ω, 270 Ω, and 4.7 kΩ with a diode, like the drawing above. The limit is about 6 A at 0 V, and rises steeply (*calculated*).
+- **Limiter** — Q127 and Q129 use 0.22 Ω, 270 Ω, and 4.7 kΩ with a diode, like the drawing above. The limit is about 6 A at 0 V, and rises steeply (*calculated*). C125 and C127, 0.01 µF, run from each transistor's collector to its base. That is the arrangement that stayed steady above, with or without an output coil. It fits an amplifier in which no coil was found.
 - **Overload memory** — the limiter's current also appears to reach Q201, which would release the relay if limiting continues (*inferred*).
 - **DC** — Q202 watches one polarity, Q203 and Q204 the other, after 56 kΩ and 47 µF.
 - **Heat** — two thermal switches are drawn in series with the relay coil's supply. Either one opening releases the relay. It is as simple as protection can be.
@@ -267,6 +280,8 @@ A symptom suggests where to measure. It is not a diagnosis.
 - W. Marshall Leach Jr., [*The Protection Circuit*](https://leachlegacy.ece.gatech.edu/lowtim/prot.html), on V-I limiting, diodes, and fuses
 - Texas Instruments, [*Audio Amplifiers Utilizing SPiKe Protection*](https://www.ti.com/lit/pdf/snaa008), AN-898; [LM3886](https://www.ti.com/lit/ds/symlink/lm3886.pdf) and [TPA3255](https://www.ti.com/lit/ds/symlink/tpa3255.pdf) datasheets
 - Sanken, [2SC3857 datasheet](https://www.ame.cz/2SC3857-2SA1493-Sanken-par-pro-NF-vykonove-zesilovace-a42650712.pdf), for the safe area
+- DatasheetCafe, [TA7317P listing](https://www.datasheetcafe.com/ta7317p-datasheet-pdf/); Toshiba's own datasheet was not read
+- Limiter stability: `simulations/class-ab/run.py limiter`, ngspice 47
 - *Marantz Model 2275 Service Manual*, page 6; *Onkyo Service Manual, Model A-8170*, page 4 and schematic; *Carver M-500t Service Manual*, pages 13 and 14
 - Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - Rod Elliott, [relay note](https://sound-au.com/appnotes/an017.htm) and [loudspeaker protection project](https://sound-au.com/project33.htm); known here only from excerpts

@@ -129,8 +129,19 @@ It is known as Oliver's criterion. It is a starting point, because real transist
 This is the output stage alone, **without feedback**. Three things stand out:
 
 - **The first few milliamps do most of the work.** At 1 W, 10 mA cuts the distortion from 9% to 0.7%.
-- **More current is not better everywhere.** At 10 W, 500 mA is about five times worse than 118 mA.
+- **More current is not better everywhere.** At 10 W, 500 mA is about four to five times worse than 118 mA.
 - **More current is better at low level.** Up to about 4 W, the 500 mA stage is in Class A.
+
+**Do real transistors agree?** The table assumes ideal ones. The same test was repeated in SPICE with onsemi's MJL3281A and MJL1302A models, adjusted for temperature behavior (*simulated*):
+
+| Quiescent current | 10 mW | 100 mW | 1 W | 10 W | 100 W |
+|-------------------|-------|--------|-----|------|-------|
+| 10 mA | 0.72% | 0.99% | 0.68% | 0.34% | 0.13% |
+| 25 mA | 0.08% | 0.28% | 0.34% | 0.22% | 0.10% |
+| 118 mA | 0.002% | 0.01% | 0.07% | 0.04% | 0.08% |
+| 500 mA | Below 0.001% | 0.001% | 0.006% | 0.13% | 0.18% |
+
+At low current the two tables are nearly the same. At 118 mA and above, real transistors do worse at high power, by about two and a half times at 100 W. The order does not change. In both, the bases are driven perfectly, so the current they draw does no harm. In a real amplifier it does, as [Output Stage]({{< relref "output-stage" >}}) shows.
 
 So 118 mA is the best balance, not the best at every power. A designer who cares most about the first watt may choose more and accept the bump further up. Such amplifiers are sometimes sold as "Class A up to" some power.
 

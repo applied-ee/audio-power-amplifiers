@@ -517,6 +517,8 @@ The limiter was oscillating. The output coil makes a short circuit look like an 
 
 A 10 nF capacitor from the middle of the slope resistor to the output cured it. The current now holds at 6 A. A second capacitor that had been added across the limiter's input, to make it "more stable", was making matters worse, and was removed.
 
+This cure relies on the output coil. With the coil removed, the limiter oscillates again. A 10 nF capacitor from the limiter transistor's collector to its base is steady either way, and is what the Carver uses. [Protection Circuits]({{< relref "protection-circuits" >}}) compares them. This design keeps its coil, so either would serve.
+
 **No hand calculation in this book would have found this.** It was found because a fault was simulated, and not only a sine wave.
 
 ## The Final Design

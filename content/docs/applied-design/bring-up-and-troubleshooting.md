@@ -145,13 +145,15 @@ For the running example at full mains voltage, a healthy channel at idle looks l
 
 | Point | Expected |
 |-------|----------|
-| Positive and negative rails | About +45 V and −45 V |
+| Positive and negative rails | About +52 V and −52 V |
 | Output, before the relay | Within some tens of millivolts of zero |
 | Each conducting base-emitter junction | About 0.55–0.7 V |
 | Across the bias network | About 0.6 V for each junction it spans |
 | Across each emitter resistor | A few millivolts to a few tens of millivolts |
 
 An output stage with one driver and one output device per side has four junctions between the bias terminals, or about 2.4 V. The Onkyo's three emitter-follower stages have six, or about 3.6 V. Both are estimates at 0.6 V per junction.
+
+**The rails read higher than ±45 V, and that is healthy.** The book's ±45 V is what remains under full load. A supply that holds it there starts near 52 V at idle, as [Power Supplies]({{< relref "power-supplies" >}}) explains. In a commercial amplifier, the service manual's own figure is the one to use.
 
 If the output is far from zero, most of the other voltages in that channel will be wrong too. The feedback loop connects them all. [Fault Isolation](#fault-isolation) deals with that case.
 
@@ -161,7 +163,7 @@ Remove the lamp only when the rails are balanced, the output is near zero, and n
 
 $$I_q = \frac{V_{RE}}{R_E}$$
 
-For example, 10 mV across 0.47 Ω is about 21 mA. On ±45 V rails, that is about 1.9 W in the output pair at idle.
+For example, 10 mV across 0.47 Ω is about 21 mA. On rails of ±52 V at idle, that is about 2.2 W in the output pair.
 
 A safe order for a rebuilt channel:
 
