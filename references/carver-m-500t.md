@@ -38,6 +38,17 @@ From the schematic, page 14. All six must be discharged and measured separately.
 | Output | Two complementary pairs per channel (2SD845/2SB755) with 0.22 Ω emitter resistors |
 | Bridging | One channel inverts, so the pair can drive a single load |
 
+## Supply control loop
+
+Read from the schematic, page 14. Results are *calculated* or inferred.
+
+- **What it senses** — a chain of R508 (100 Ω), R516 (10 kΩ), SVR503 (50 kΩ trimmer), and R506 (56 kΩ) runs from the separate +74 V rail to the −40 V rail. Q502 copies the chain's current into R515 (10 kΩ), marked 10 V. About 1.06 mA flows, which puts the trimmer near 41 kΩ.
+- **What it compares** — Q503 and Q504 compare that voltage with a 10 V zener reference, ZD502. The error drives the optocoupler PC501.
+- **Loss of mains** — D508, D509, and Q501 appear to pull the reference down soon after the AC disappears, and C526 and C527 appear to bring it up slowly at the next start.
+- **No audio input to the loop was found**, although Carver's related patent (Canadian 1,162,484) describes one.
+- **Mains side** — 10 A fuse at 120 V, a thermal fuse in the primary, and triac TRI501 with L501, R501, and C501 beside it.
+- **Setting** — SVR503 is adjusted for 74 V (page 3).
+
 ## Worth teaching
 
 - **Heat** — most music sits well below full power, so running from the low rails wastes less voltage across the output devices.
@@ -51,6 +62,8 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 
 ## Open questions
 
+- How high do the rails go if the triac shorts or the loop opens? The 80 V capacitors leave little margin above 74 V.
+- How does the loop start, when the optocoupler's own supply comes from the rails it controls?
 - What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.
 - Do the rail switches operate where the schematic predicts, about +36 V and −38 V at the output (*calculated* with exact ±40 V rails, a little over 80 W into 8 Ω)? How much headroom is left at that point, and what distortion does the changeover add?
 - How does the control loop respond to a sudden demand?

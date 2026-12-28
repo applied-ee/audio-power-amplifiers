@@ -26,7 +26,7 @@ From the manual's circuit description (pages 5 and 6) and parts list (pages 26 a
 | Output | One complementary pair of socketed power transistors, SJ2518/SJ2517 |
 | DC offset | Trimmer, adjusted for zero at the speaker terminals |
 | Protection | Discrete limiter that removes drive to keep the output stage in its safe area; separate discrete circuit for the speaker relay, with a 3 to 5 second delay |
-| Supply | 2 × 13,000 µF reservoirs, 55 V rated |
+| Supply | 2 × 13,000 µF reservoirs, 55 V rated; bridge H005; 5 A mains fuse; a regulated supply set to 35 V. R002 and R003 (2.2 kΩ, 2 W) may be bleeders |
 
 The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is 25 mA (*calculated*).
 

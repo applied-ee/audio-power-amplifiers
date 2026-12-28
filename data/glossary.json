@@ -248,5 +248,30 @@
     "term": "shoot-through",
     "definition": "A fault in a switching output stage in which both devices conduct at once and short the supply. Dead time is used to prevent it.",
     "anchor": "shoot-through"
+  },
+  {
+    "term": "ripple",
+    "definition": "The small, repeating rise and fall left on a DC supply as its reservoir capacitors drain and are refilled. With a full-wave rectifier it repeats at twice the mains frequency.",
+    "anchor": "ripple",
+    "aliases": [
+      "supply ripple"
+    ]
+  },
+  {
+    "term": "inrush current",
+    "definition": "The brief surge drawn at switch-on, while empty capacitors charge and a transformer's core settles. It can be many times the normal current.",
+    "anchor": "inrush-current",
+    "aliases": [
+      "inrush"
+    ]
+  },
+  {
+    "term": "bleeder resistor",
+    "definition": "A resistor across a reservoir capacitor that drains its charge after switch-off. It can be slow or open, so the capacitor is always measured.",
+    "anchor": "bleeder-resistor",
+    "aliases": [
+      "bleeder",
+      "bleeders"
+    ]
   }
 ]

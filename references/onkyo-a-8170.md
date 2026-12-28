@@ -36,6 +36,16 @@ Component values are read from the schematic; results are *calculated*.
 - **Feedback takeoff** — before output coil L601, so the coil, relay, and speaker switch are outside the loop.
 - **Idle current** — the 7.5 mV test voltage is across R615 (0.47 Ω), and R619 (0.75 Ω) bridges both emitter resistors. Together they imply about 36 mA in the output pair.
 
+## Power supply
+
+Read from the 120 V schematic and the parts list, page 11.
+
+- **Center tap through diodes** — D955 and D956 (1N5402F) are connected back to back between the transformer's center tap and ground. The manual does not say why. A drop of about 0.6 V there would explain the marked rails, which are centered on +0.6 V (*inferred*).
+- **Rectifier** — four separate HER303F diodes, D951 to D954, with small capacitors and resistors across the secondary.
+- **Filtered supply** — R901 and R902 (30 Ω) with C901 and C902 (220 µF) feed the earlier stages. Corner 24 Hz (*calculated*).
+- **Regulated supply** — Q901 and Q902 with 22 V zeners, marked +22.3 V and −22.5 V.
+- **Mains side** — 6 A fuse, and a thermal fuse drawn inside the transformer's primary.
+
 ## Worth teaching
 
 - **"All discrete"** — the main audio path through the power amplifier is discrete. The DC servo and phono stage use op-amps, and protection uses an IC.
@@ -48,5 +58,6 @@ This volume covers everything from the volume control's output to the speaker te
 
 ## Open questions
 
+- What are the two center-tap diodes for? Measure the DC between the center tap and ground, at idle and with uneven load on the rails.
 - Why is the gain from the feedback resistors 1 dB above the gain implied by the ratings?
 - What is the loop gain, and which parts besides the 12 pF VAS capacitor shape it?

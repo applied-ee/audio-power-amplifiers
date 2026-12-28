@@ -31,6 +31,9 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Carver rail-switch level** — *Class G and H* calculates about +36 V and −38 V at the output, a little over 80 W into 8 Ω, from schematic values and exact ±40 V rails. Not checked on the author's unit. Do not attempt before the precautions in `references/carver-m-500t.md` are met.
 - [ ] **Architecture figures in SPICE** — all values in the architecture chapters come from an idealized script. Repeat at least the Class AB bias table and the Class D dead-time result with real device models.
 - [ ] **Class H converter losses** — *Class G and H* and *Comparing Architectures* count only the output stage, which flatters a tracking rail. Find or model a realistic converter efficiency.
+- [ ] **Power supply model** — sag, ripple, clean output, and inrush in *Power Supplies* come from `tools/power-supply/supply_model.py`. Repeat in SPICE with leakage inductance and real diodes, then compare with the Marantz.
+- [ ] **Onkyo center-tap diodes** — their purpose, and the link to the 1.2 V rail difference, are inferred in *Power Supplies*
+- [ ] **Marantz bleeders** — whether R002 and R003 are across the reservoirs. Needs the missing schematic.
 
 ## Sources to read
 
@@ -42,17 +45,20 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Walker and Albinson, AES and *Wireless World*, 1975** — current dumping, in *Alternative Architectures*. The balance condition there was derived for this book; check it, and the claim that the dumpers have no bias, against the article.
 - [ ] **Mills and Hawksford, *JAES*, 1989** — the case for current drive, in *Alternative Architectures*
 - [ ] **Analog Devices MT-034** — current-feedback bandwidth and slew rate, in *Alternative Architectures*. The link did not respond when tried.
+- [ ] **Elliott's two supply articles** — *Power Supplies* cites them after only a partial read. Confirm the 1.8 current factor and the VA advice.
 
 ## Claims without a source
 
 - [ ] **MOSFET temperature behavior** — lateral types steadying themselves above roughly 100 mA, in *Class AB*
 - [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
 - [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.
+- [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*, from general knowledge. The core comparison assumes 1.2 T and 0.2 T.
 
 ## Decisions to confirm
 
 - [ ] **Class names follow conduction angle** — so an optimally biased stage is Class AB here, although Self calls it Class B. Explained in *Class B*.
 - [ ] **G means switched rails and H means tracking or lifted rails** — usage varies between makers. Explained in *Class G and H*.
+- [ ] **±45 V means the rail under load** — *Power Supplies* shows that holding it needs about 52 V at idle. *Bring-Up and Troubleshooting* lists about ±45 V at idle for the running example. Either reword that table or note the simplification.
 
 ## Open questions about the three amplifiers
 
