@@ -181,7 +181,7 @@ In this idealized model:
 | 10 W | 2.0% |
 | 100 W | 0.9% |
 
-So the step appears above about 1.5 W, not at zero. A real circuit has a softer transition and other errors at low level. The model does show why ripple current is not simply waste, and why shorter dead time is worth a great deal: 5 ns in place of 20 ns would cut the error to a quarter.
+So the step appears above about 1.5 W, not at zero. An application note from International Rectifier describes the same distortion-free middle region. [Class D Subsystems]({{< relref "class-d-subsystems" >}}) follows each switching edge, and agrees. A real circuit has a softer transition and other errors at low level. The model does show why ripple current is not simply waste, and why shorter dead time is worth a great deal: 5 ns in place of 20 ns would cut the error to a quarter.
 
 ## The Filter
 

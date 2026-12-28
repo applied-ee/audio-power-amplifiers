@@ -448,5 +448,31 @@
     "term": "output coil",
     "definition": "A small air-core inductor between an amplifier and its loudspeaker terminals. It separates the feedback loop from the load at high frequencies.",
     "anchor": "output-coil"
+  },
+  {
+    "term": "gate driver",
+    "definition": "The circuit that supplies short, strong pulses of current to a MOSFET's gate, so that it turns on and off quickly.",
+    "anchor": "gate-driver",
+    "aliases": [
+      "gate drivers"
+    ]
+  },
+  {
+    "term": "level shifter",
+    "definition": "A circuit that passes a timing signal from one voltage level to another, such as up to the driver of a Class D stage's upper switch.",
+    "anchor": "level-shifter"
+  },
+  {
+    "term": "supply pumping",
+    "definition": "The rise of a supply rail when a half-bridge Class D stage returns charge to it. It is greatest at low bass frequencies.",
+    "anchor": "supply-pumping",
+    "aliases": [
+      "bus pumping"
+    ]
+  },
+  {
+    "term": "switching node",
+    "definition": "The point between the two switches of a Class D stage, which jumps from one rail to the other.",
+    "anchor": "switching-node"
   }
 ]

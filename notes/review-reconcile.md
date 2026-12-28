@@ -16,7 +16,8 @@ The two volumes should agree. Neither side of these has been changed yet.
   - `ee-notebook`, *Class D Switching* → *Dead Time Distortion*, says it is worst at low signal levels, like crossover distortion. *Pulse-Based Encoding* also compares it to crossover distortion.
   - This book, *Class D* → *Not Quite at Zero*, says it is absent below about 1.5 W in the running example, because the inductor's ripple current reverses every cycle and moves the switching node by itself. It is worst just above that point.
   - The basis here is an idealized model (`dead_time` in `tools/architectures/architecture_model.py`): 45 µH, 400 kHz, 20 ns, no device capacitance. A design with little ripple current would behave more like the `ee-notebook` description.
-  - **Proposed:** confirm against a published source or a SPICE run, then qualify the `ee-notebook` wording rather than reverse it.
+  - **Published support found:** International Rectifier AN-1071, page 10, describes a middle region, with output current below the ripple current, where "there is no distortion". `tools/class-d/subsystems_model.py` follows each edge and agrees with the averaged model (4.8% against 4.9% at 3 W, none at 1 W).
+  - **Ready to settle:** qualify the `ee-notebook` wording rather than reverse it. That volume has not been changed.
 - [ ] **Class AB emitter resistors: how much voltage do they drop?**
   - `ee-notebook`, *Class AB Output Stage* → *Emitter Resistors*, gives 0.1–0.47 Ω and says the drop at full current is 50–200 mV.
   - Those do not fit the running example. At its 5 A peak, 0.1 Ω drops 0.5 V and this book's 0.22 Ω drops 1.1 V.
@@ -33,6 +34,8 @@ The two volumes should agree. Neither side of these has been changed yet.
 ## Check on the bench or in simulation
 
 - [ ] **Carver rail-switch level** — *Class G and H* calculates about +36 V and −38 V at the output, a little over 80 W into 8 Ω, from schematic values and exact ±40 V rails. Not checked on the author's unit. Do not attempt before the precautions in `references/carver-m-500t.md` are met.
+- [ ] **Class D subsystems model** — leaves out device capacitance, diode drop, on-resistance, and finite edges, and the self-oscillating frequency formula is the ideal one. Pumping assumes a supply that absorbs nothing. Trace inductance, 20 pF drain-to-gate, and 0.5 mA driver current are assumed. Repeat dead time and gate drive in SPICE.
+- [ ] **AN-1071's 0.2% at 15 ns** — much lower than in proportion to its 2% at 40 ns. Effective dead time may explain it. The power level is not stated beside the figures.
 - [ ] **Architecture figures in SPICE** — all values in the architecture chapters come from an idealized script. Repeat at least the Class AB bias table and the Class D dead-time result with real device models.
 - [ ] **Class H converter losses** — *Class G and H* and *Comparing Architectures* count only the output stage, which flatters a tracking rail. Find or model a realistic converter efficiency.
 - [ ] **Power supply model** — sag, ripple, clean output, and inrush in *Power Supplies* come from `tools/power-supply/supply_model.py`. Repeat in SPICE with leakage inductance and real diodes, then compare with the Marantz.
