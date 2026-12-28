@@ -231,6 +231,8 @@ Now choose *Plucked notes*, still with too much input gain. The percentage hardl
 
 Drums can hide clipping for the same reason: the peak is short, and the strike itself covers it. That is why an amplifier can clip on drum peaks and go unnoticed. No bias has no such cover, because it does its damage as the sound fades.
 
+**The recording matters too.** In one informal trial of this lab, by one listener, the clipping faults went unnoticed on a dense rock song with a rough drum sound. They were heard on a sparse synthesizer tune. No bias was obvious on the rock song as well. For a listening test, choose something simple and clean: a solo voice, a piano, or a plain synthesizer line. Hearing nothing wrong does not prove that an amplifier is not clipping. The oscilloscope does that.
+
 - **Too much input gain** is the one that the volume control cannot cure. The wave was already flat when it reached the control. The cure is a lower output from the source, or the correct input: a line-level source connected to a phono input does this.
 - **[A low rail on one side](#lab=clipping&preset=rail&source=0)** flattens only one half of the wave. In the spectrum, even harmonics appear at 2, 4, and 6 kHz. With [equal rails](#lab=clipping&preset=loud&source=0), only the odd ones do.
 - **The [100 Hz tone](#lab=clipping&preset=input&source=1)** shows why clipping is described as a buzz. Dozens of its harmonics fall where hearing is most sensitive. The [1 kHz tone](#lab=clipping&preset=input&source=0) has only a few in that range, so it sounds brighter and more hollow instead.
