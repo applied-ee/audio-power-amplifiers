@@ -253,7 +253,7 @@ This table follows every switching edge for one cycle of 1 kHz, with no feedback
 
 It agrees with the simpler method used in *Class D*. Distortion is close to proportional to dead time, and worst just above the power at which the current stops reversing.
 
-Infineon's note gives 2% for 40 ns and 0.2% for 15 ns (*published*), without stating the power beside those figures. The first is like the table's. The second is lower than anything in proportion to it. One reason may be that note AN-1138 counts only the *effective* dead time: the driver's setting minus the time the switch takes to turn off. The IRS2092 offers settings of 25, 45, 75, and 105 ns (*published*).
+Infineon's note gives 2% for 40 ns and 0.2% for 15 ns (*published*), without stating the power beside those figures. The first is like the table's. The second is lower than anything in proportion to it. One reason may be that note AN-1138 counts only the *effective* dead time: the driver's setting minus the time the switch takes to turn off. The IRS2092's datasheet offers settings of 25, 40, 65, and 105 ns. The note prints 45 and 75 ns for the middle two (*both published*).
 
 The model leaves out device capacitance and diode voltage. Both soften the change between regions, and add small errors where the table says "None".
 

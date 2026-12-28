@@ -1,0 +1,22 @@
+{
+ "note": "SIMULATED by edge.py loss: 48 V rails, 40 ns, IRFB5620 model",
+ "amps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "switching_uJ": [
+  0.158,
+  3.942,
+  9.355,
+  15.212,
+  21.457,
+  28.117,
+  35.372
+ ],
+ "ron": 0.057
+}
