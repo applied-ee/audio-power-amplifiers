@@ -1,0 +1,61 @@
+# Review and Reconcile
+
+Follow-ups for the whole book: conflicts to settle, claims to verify, and sources to read. This is a working list, not part of the published site.
+
+**How to use it**
+
+- Tick an item when it is settled, add one line saying how, and move it to *Resolved*.
+- Fix the page and the list in the same commit.
+- Questions about one amplifier's circuit stay in its file under `references/`. They are linked below, not copied.
+
+## Conflicts with `ee-notebook`
+
+The two volumes should agree. Neither side of these has been changed yet.
+
+- [ ] **Class D dead time: where is the distortion worst?**
+  - `ee-notebook`, *Class D Switching* → *Dead Time Distortion*, says it is worst at low signal levels, like crossover distortion. *Pulse-Based Encoding* also compares it to crossover distortion.
+  - This book, *Class D* → *Not Quite at Zero*, says it is absent below about 1.5 W in the running example, because the inductor's ripple current reverses every cycle and moves the switching node by itself. It is worst just above that point.
+  - The basis here is an idealized model (`dead_time` in `tools/architectures/architecture_model.py`): 45 µH, 400 kHz, 20 ns, no device capacitance. A design with little ripple current would behave more like the `ee-notebook` description.
+  - **Proposed:** confirm against a published source or a SPICE run, then qualify the `ee-notebook` wording rather than reverse it.
+- [ ] **Class AB emitter resistors: how much voltage do they drop?**
+  - `ee-notebook`, *Class AB Output Stage* → *Emitter Resistors*, gives 0.1–0.47 Ω and says the drop at full current is 50–200 mV.
+  - Those do not fit the running example. At its 5 A peak, 0.1 Ω drops 0.5 V and this book's 0.22 Ω drops 1.1 V.
+  - **Proposed:** correct the figure in `ee-notebook`, or state the lower current it assumes.
+- [ ] **Class AB: is crossover distortion gone, or reduced?**
+  - `ee-notebook`, *Class AB Output Stage* → *What It Solves*, says it is gone.
+  - This book, *Class AB* → *How Much Current?*, shows a remainder at any practical bias, which feedback then reduces.
+  - **Proposed:** soften the `ee-notebook` wording.
+
+## Check on the bench or in simulation
+
+- [ ] **Carver rail-switch level** — *Class G and H* calculates about +36 V and −38 V at the output, a little over 80 W into 8 Ω, from schematic values and exact ±40 V rails. Not checked on the author's unit. Do not attempt before the precautions in `references/carver-m-500t.md` are met.
+- [ ] **Architecture figures in SPICE** — all values in the architecture chapters come from an idealized script. Repeat at least the Class AB bias table and the Class D dead-time result with real device models.
+- [ ] **Class H converter losses** — *Class G and H* and *Comparing Architectures* count only the output stage, which flatters a tracking rail. Find or model a realistic converter efficiency.
+
+## Sources to read
+
+Cited from general knowledge and marked "not yet reviewed" on the page. Read each one, then confirm or correct the claim.
+
+- [ ] **Oliver, *Hewlett-Packard Journal*, 1971** — the 26 mV bias rule in *Class AB*. Confirm the title and issue as well.
+- [ ] **Self, *Audio Power Amplifier Design*** — his use of "Class B" for an optimally biased stage, in *Class B* and *Class AB*
+- [ ] **Benjamin, *JAES*, 1994, and Howard, *Stereophile*, 2007** — EPDR, in *Understanding the Load*
+
+## Claims without a source
+
+- [ ] **MOSFET temperature behavior** — lateral types steadying themselves above roughly 100 mA, in *Class AB*
+- [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
+
+## Decisions to confirm
+
+- [ ] **Class names follow conduction angle** — so an optimally biased stage is Class AB here, although Self calls it Class B. Explained in *Class B*.
+- [ ] **G means switched rails and H means tracking or lifted rails** — usage varies between makers. Explained in *Class G and H*.
+
+## Open questions about the three amplifiers
+
+- [Marantz 2275](../references/marantz-2275.md#open-questions) — includes the missing schematic pages
+- [Onkyo A-8170](../references/onkyo-a-8170.md#open-questions) — includes the unexplained 1 dB gain difference in *Negative Feedback*
+- [Carver M-500t](../references/carver-m-500t.md#open-questions) — includes a safe first-power procedure
+
+## Resolved
+
+- [x] **Class AB heat at 100 W** — *Class AB* first gave 45 W because the model used the demanded output rather than the delivered one. Corrected to about 43 W and 70% efficiency.

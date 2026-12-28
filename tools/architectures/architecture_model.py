@@ -14,6 +14,8 @@ component values on its schematic. Nothing here is a measurement or a SPICE run.
     python3 architecture_model.py --pwm            pulse-width modulation
     python3 architecture_model.py --filter         Class D filter into several loads
     python3 architecture_model.py --rails          wasted voltage, Class B, G, and H
+    python3 architecture_model.py --compare        print the comparison chapter's numbers
+    python3 architecture_model.py --compare-heat   heat of every class on one graph
     python3 architecture_model.py --heat-a | --heat-b | --heat-ab | --heat-d | --heat-g
 """
 import math
@@ -68,9 +70,16 @@ class Follower:
     def out(self, v):
         return v - self.at(v, self.u)
 
+    def drawn(self, v):
+        """Total device current when the delivered output is v."""
+        x = v
+        for _ in range(8):                # drive needed to deliver v
+            x = v + self.at(x, self.u)
+        return self.at(x, self.i_n) + self.at(x, self.i_p)
+
     def heat(self, peak):
-        drawn = sum(RAIL * (self.at(peak * s, self.i_n) + self.at(peak * s, self.i_p)) for s in SIN) / N
-        return drawn - sum(self.out(peak * s) ** 2 for s in SIN) / N / RL
+        """Heat for a delivered sine wave of the given peak."""
+        return sum(RAIL * self.drawn(peak * s) - (peak * s) ** 2 / RL for s in SIN) / N
 
 
 def thd(curve, peak, top=40):
@@ -210,6 +219,40 @@ def tables():
     share_p = 470e3 / (470e3 + rs)
     print("turn-on + (output idles at -11.8 V)", r((pos + 11.8 * (1 - share_p)) / share_p / k, 1),
           " - (output idles at 0 V)", r(neg / share_p / k, 1), "sine W for 36.5 V", r(36.5 ** 2 / 16, 1))
+
+
+# --- Side by side: every biased linear stage gets the same 118 mA ---------
+
+def compare_set():
+    """Heat at one instant as a function of output voltage, for each class."""
+    f = Follower(VT / RE)
+    def biased(rail):
+        return lambda v: rail(v) * f.drawn(v) - v * v / RL
+    return [
+        ("Class A, single-ended", lambda v: 450 - v * v / RL),
+        ("Class A, push-pull", lambda v: 225 - v * v / RL),
+        ("Class AB", biased(fixed)),
+        ("Class G", biased(two_level(22.5, 45, 2.5))),
+        ("Class H", biased(tracking(5, 10))),
+        ("Class D", lambda v: (v / RL) ** 2 * (RDS + LW) + 2 * RAIL * v / RL * TSW * FSW + FIXED_D),
+    ]
+
+
+def sine_mean(at, w):
+    return sum(at(abs(peak(w) * s)) for s in SIN) / N
+
+
+def compare():
+    r = lambda x, n=1: round(x, n)
+    print("class: idle, 1 W, 10 W, 100 W, worst (at W), music 1.25 W, music 12.5 W, efficiency % at 1/12.5 music/100 W, heatsink C/W for 40 C")
+    for name, at in compare_set():
+        worst = max((sine_mean(at, w), w) for w in [0] + list(range(1, 101)))
+        m1, m2, full = music(at, 3.16), music(at, 10), sine_mean(at, 100)
+        print(f"{name:22s}", r(at(0)), r(sine_mean(at, 1)), r(sine_mean(at, 10)), r(full), (r(worst[0]), worst[1]), r(m1), r(m2),
+              "eff", r(100 / (1 + sine_mean(at, 1))), r(1249 / (12.49 + m2)), r(1e4 / (100 + full)), "Rth", r(40 / worst[0], 2),
+              "kWh/yr stereo, 3 h/day at 1.25 W", r(2 * (m1 + 1.25) * 3 * 365 / 1000))
+    print("open-loop THD %, push-pull Class A (2.5 A) at .01 .1 1 10 100 W", [r(thd(Follower(2.5).out, peak(w)), 4) for w in (.01, .1, 1, 10, 100)])
+    print("open-loop THD %, Class AB (118 mA)", [r(thd(Follower(VT / RE).out, peak(w)), 4) for w in (.01, .1, 1, 10, 100)])
 
 
 # --- Figures -------------------------------------------------------------
@@ -376,6 +419,23 @@ def heat(kind):
     frame(600, 360, "Heat against output power: " + ", ".join(n for n, _, _ in curves), b)
 
 
+def compare_heat():
+    x = lambda w: 70 + 370 * (math.log10(w) + 2) / 4
+    y = lambda h: 300 - 260 * math.log10(max(h, 1)) / math.log10(500)
+    colors = (RED, "#ea580c", BLUE, "#9333ea", GREEN, GREY)
+    b = ['<path d="' + "".join(f"M{x(w):.0f} 40V300" for w in (.01, .1, 1, 10, 100)) + "".join(f"M70 {y(h):.0f}H440" for h in (1, 3, 10, 30, 100, 300)) + '" stroke-width="0.6" opacity="0.3"/>']
+    shift = {"Class AB": 0, "Class G": 5}
+    for (name, at), c in zip(compare_set(), colors):
+        ws = [10 ** (-2 + 4 * k / 100) for k in range(101)]
+        hs = [sine_mean(at, w) for w in ws]
+        b.append(line([(x(w), y(h)) for w, h in zip(ws, hs)], c))
+        b.append(text(448, y(hs[-1]) + 4 + shift.get(name, 0), name, fill=c))
+    b += [text(62, y(h) + 4, f"{h} W", "end") for h in (1, 3, 10, 30, 100, 300)]
+    b += [text(x(w), 318, s, "middle") for w, s in ((.01, "10 mW"), (.1, "0.1 W"), (1, "1 W"), (10, "10 W"), (100, "100 W"))]
+    b += [text(70, 26, "Heat in the output stage"), text(255, 340, "Output power into 8 Ω, sine wave", "middle")]
+    frame(600, 355, "Heat against output power for six output stages on a logarithmic scale: Class A highest and flat, Class D lowest, the others between and rising with power", b)
+
+
 if __name__ == "__main__":
     arg = sys.argv[-1]
     if arg.startswith("--currents-"):
@@ -383,4 +443,4 @@ if __name__ == "__main__":
     elif arg.startswith("--heat-"):
         heat(arg[7:])
     else:
-        {"--gain": gain, "--pwm": pwm, "--filter": filt, "--rails": rails}.get(arg, tables)()
+        {"--gain": gain, "--pwm": pwm, "--filter": filt, "--rails": rails, "--compare": compare, "--compare-heat": compare_heat}.get(arg, tables)()

@@ -18,6 +18,7 @@ This is one volume in a set of engineering notebooks (alongside `ee-notebook`, `
 - Content lives in `content/docs/`
 - `.github/workflows/hugo.yml` deploys to GitHub Pages on push to `main`
 - Supporting work: `schematics/` (KiCad), `simulations/` (SPICE), `experiments/`, `measurements/` (`raw/` is never edited), `tools/` (analysis scripts), `references/`
+- Follow-ups: `notes/review-reconcile.md` tracks conflicts between volumes, claims to verify, and sources to read. Add to it when a chapter leaves something open
 
 ## Section Structure
 
