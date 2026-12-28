@@ -1,0 +1,17 @@
+* Current gain against collector current, at 5 V and 25 degrees
+* Replace the .model line with the model under test
+.model QT NPN(IS=1e-14 BF=200 VAF=100 IKF=0.1 ISE=1e-14 NE=1.6 XTB=1.5 EG=1.11 XTI=3 CJE=10p CJC=4p TF=0.5n RB=50)
+.options temp=25
+VC c 0 dc 5
+IE e 0 dc 1m
+Q1 c 0 e QT
+.control
+foreach i 0.1m 1m 10m 100m
+  alter IE dc = $i
+  op
+  let gain = @q1[ic]/@q1[ib]
+  print gain
+end
+quit
+.endc
+.end

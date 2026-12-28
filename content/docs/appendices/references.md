@@ -18,4 +18,4 @@ Primary sources come first where they are available: semiconductor application n
 | Paul Horowitz and Winfield Hill | *The Art of Electronics* |
 | Adel Sedra and Kenneth Smith et al. | *Microelectronic Circuits* |
 
-Sources for individual topics are added here as the chapters that use them are written.
+Each chapter ends with its own list of sources. It says which were read, and which are only suggested.

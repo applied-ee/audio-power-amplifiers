@@ -1,0 +1,14 @@
+* Base-emitter voltage at a steady current, against temperature
+* Replace the .model line with the model under test
+.model QT NPN(IS=1e-14 BF=200 VAF=100 IKF=0.1 ISE=1e-14 NE=1.6 XTB=1.5 EG=1.11 XTI=3 CJE=10p CJC=4p TF=0.5n RB=50)
+I1 0 c dc 1m
+Q1 c c 0 QT
+.control
+foreach t 25 50 75 100
+  set temp=$t
+  op
+  print v(c)
+end
+quit
+.endc
+.end

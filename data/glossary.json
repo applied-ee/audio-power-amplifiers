@@ -631,5 +631,11 @@
     "aliases": [
       "loopback"
     ]
+  },
+  {
+    "term": "crest factor",
+    "definition": "The peak value of a signal divided by its RMS value. It is 1.41, or 3 dB, for a sine wave, and often 10 to 20 dB for music.",
+    "anchor": "crest-factor",
+    "aliases": []
   }
 ]
