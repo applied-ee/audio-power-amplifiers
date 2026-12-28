@@ -212,12 +212,22 @@ Choose a fault, press *Listen*, and move *Volume control* up and down:
 
 | Fault | 90 V peak asked for | 40 V | 4 V | Turned down, it |
 |-------|---------------------|------|-----|-----------------|
-| [Too much input gain](#lab=clipping&preset=input&source=2), 12 dB over | 42% | 42% | 42% | **Stays the same** |
-| [Turned up too far](#lab=clipping&preset=loud&source=2), ±45 V rails | 18% | None | None | **Disappears** |
-| [One low rail](#lab=clipping&preset=rail&source=2), +20 V | 36% | 13% | None | **Disappears**, but later |
-| [No bias](#lab=clipping&preset=bias&source=2) | 16% | 4.1% | 34% | **Gets worse** |
+| [Too much input gain](#lab=clipping&preset=input), 12 dB over | 42% | 42% | 42% | **Stays the same** |
+| [Turned up too far](#lab=clipping&preset=loud), ±45 V rails | 20% | None | None | **Disappears** |
+| [One low rail](#lab=clipping&preset=rail), +20 V | 36% | 15% | None | **Disappears**, but later |
+| [No bias](#lab=clipping&preset=bias) | 19% | 2.3% | 22% | **Gets worse** |
 
-The values are calculated for the plucked notes. At 90 V, the unbiased stage is clipping as well.
+The values are calculated for the held chord. At 90 V, the unbiased stage is clipping as well.
+
+**The sound matters as much as the fault.** The chord makes clipping easy to hear, for two reasons. It never fades, so it is clipped all the time. Its three notes also mix, and create new tones that belong to none of them. Some fall below the lowest note, where nothing covers them.
+
+Now choose *Plucked notes*, still with too much input gain. The percentage hardly changes, but the fault is much harder to hear:
+
+- **It is brief.** Each note clips only for the first few tenths of a second, before it fades below the limit.
+- **It blends in.** The harmonics of a single note are in tune with it, so the note mostly sounds brighter.
+- **Part of the percentage is only loudness.** Clipping makes the loud parts quieter compared with the soft ones. That counts as an error, but it is not harsh.
+
+Drums can hide clipping for the same reason: the peak is short, and the strike itself covers it. No bias has no such cover, because it does its damage as the sound fades.
 
 - **Too much input gain** is the one that the volume control cannot cure. The wave was already flat when it reached the control. The cure is a lower output from the source, or the correct input: a line-level source connected to a phono input does this.
 - **[A low rail on one side](#lab=clipping&preset=rail&source=0)** flattens only one half of the wave. In the spectrum, even harmonics appear at 2, 4, and 6 kHz. With [equal rails](#lab=clipping&preset=loud&source=0), only the odd ones do.

@@ -18,7 +18,7 @@
       { id: "high", type: "range", label: "Positive rail", min: 10, max: RAIL, step: 1, value: RAIL, format: rail },
       { id: "low", type: "range", label: "Negative rail", min: 10, max: RAIL, step: 1, value: RAIL, format: function (v) { return "−" + rail(v); } },
       { id: "bias", type: "select", label: "Output stage bias", value: 1, options: [[1, "Healthy"], [0, "None"]] },
-    ].concat(Sound.controls({ source: 2 })),
+    ].concat(Sound.controls({ source: 4 })),
     presets: [
       { id: "clean", label: "Healthy", set: fault(28.28) },
       { id: "input", label: "Too much input gain", set: fault(28.28, { over: 12 }) },

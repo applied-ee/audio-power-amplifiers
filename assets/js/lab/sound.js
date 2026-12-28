@@ -25,9 +25,19 @@
     x.forEach(function (v) { top = Math.max(top, Math.abs(v)); });
     return x.map(function (v) { return v / top; });
   }
+  function chord() {                             // A major, held: whole cycles of every note fit in 4 seconds
+    var x = new Float32Array(4 * RATE), top = 0;
+    [220, 277.25, 329.75].forEach(function (f, k) {
+      [1, 0.25, 0.08].forEach(function (a, h) {
+        for (var n = 0; n < x.length; n++) x[n] += a * Math.sin((h + 1) * (2 * Math.PI * f * n / RATE + 1.3 * k));
+      });
+    });
+    x.forEach(function (v) { top = Math.max(top, Math.abs(v)); });
+    return x.map(function (v) { return v / top; });
+  }
   // For a tone, the average is taken over one finely divided cycle.
   var CYCLE = Float64Array.from({ length: 8192 }, function (_, n) { return Math.sin(2 * Math.PI * n / 8192); });
-  var sources = [{ make: function () { return [tone(1000)]; }, spread: CYCLE }, { make: function () { return [tone(100)]; }, spread: CYCLE }, { make: function () { return [notes()]; } }, { data: null }];
+  var sources = [{ make: function () { return [tone(1000)]; }, spread: CYCLE }, { make: function () { return [tone(100)]; }, spread: CYCLE }, { make: function () { return [notes()]; } }, { data: null }, { make: function () { return [chord()]; } }];
   function samples(k) {                          // a missing file falls back to the notes
     var s = sources[k].data || sources[k].make ? sources[k] : sources[2];
     if (!s.data) { s.data = s.make(); s.rate = RATE; }
@@ -42,7 +52,7 @@
   // --- Shared parts of a lab ----------------------------------------------------------
   function controls(o) {
     return [
-      { id: "source", type: "select", label: "Sound", value: o.source, options: [[2, "Plucked notes"], [0, "1 kHz tone"], [1, "100 Hz tone"], [3, "My own file"]] },
+      { id: "source", type: "select", label: "Sound", value: o.source, options: [[4, "Held chord"], [2, "Plucked notes"], [0, "1 kHz tone"], [1, "100 Hz tone"], [3, "My own file"]] },
       { id: "mode", type: "select", label: "Listen to", value: 1, options: [[0, "The input"], [1, "The amplifier"], [2, "The distortion alone"]] },
     ].concat(o.boost ? [{ id: "boost", type: "select", label: "Magnify the distortion", value: 1, options: [[1, "no"], [10, "10 times"], [100, "100 times"]] }] : [],
       [{ id: "volume", type: "range", label: "Listening volume", min: -50, max: -5, step: 1, value: -30, format: function (v) { return String(v).replace("-", "−") + " dB"; } }]);
@@ -152,7 +162,7 @@
   function draw(g, r, phase, p, turns, live) {
     var f = live.frame(r), C = g.c, narrow = g.w < 560, wide = narrow ? g.w : (g.w - 24) / 2, high = narrow ? 262 : 284;
     // Waveform, held still by starting at a rising zero crossing.
-    var x = f.clean, n0 = 1, span = [160, 1440, 720, 720][p.source];
+    var x = f.clean, n0 = 1, span = [160, 1440, 720, 720, 960][p.source];
     while (n0 < x.length - span - 1 && !(x[n0 - 1] <= 0 && x[n0] > 0)) n0++;
     if (n0 >= x.length - span - 1) n0 = 0;
     var a = x.subarray(n0, n0 + span + 1), many = p.mode === 0 ? 1 : p.boost || 1, size = r.actual ? r.match : 1, top = 1e-3;
