@@ -1,0 +1,111 @@
+* Class A reference design, one channel: 10 W into 8 ohm, gain 9.0, 1 A standing current
+* Used by "Designing a Class A Amplifier". Original design for this book. The voltage
+* stages are those of ../class-ab, with values changed for lower rails and lower gain.
+* Included by run.py, which adds supplies, source, load, and analysis.
+* Device models are the manufacturer's and are not in the repository: get_models.sh
+*
+* Nodes: in (source), out (before the coil), spk (loudspeaker), vp, vn (rails), 0
+
+.include models/ksc1845.lib
+.include models/ksa992.lib
+.include models/mmbta42lt1.lib    ; PZTA42, the same type in a larger package
+.include models/mmbta92.lib       ; PZTA92, the same
+.include models/mje340.lib
+.include models/mje15032.lib
+.include models/mje15033.lib
+.include models/mjl3281a.lib
+.include models/mjl1302a.lib
+.model DLED d(is=1e-19 n=1.75 rs=8)        ; red LED, about 1.7 V at 2 mA (approximation)
+.model DSIG d(is=2.5n n=1.75 rs=0.6 cjo=2p tt=4n bv=100) ; like 1N4148
+.model DPWR d(is=5n n=1.8 rs=0.05 cjo=40p tt=50n bv=400) ; like a 1 A fast diode
+
+* --- Input filter and bias
+C1  in   a    2.2u
+R1  a    b1   1k
+C2  b1   0    220p
+R2  a    0    {RIN}
+
+* --- Input pair, tail source, mirror
+Q1  c1 b1 e1 KSC1845
+Q2  c2 fb e2 KSC1845
+R3  e1 t 100
+R4  e2 t 100
+Q3  t  led e3 KSC1845
+R5  e3 vn {R5V}
+D1  led vn DLED
+R6  0 ledr 3.9k
+R7  ledr led 3.9k
+C3  ledr vn 47u
+Q4  c2 c2 e4 KSA992
+Q5  c1 c2 e5 KSA992
+R8  vpf e4 68
+R9  vpf e5 68
+
+* --- Filter for the small stages' positive supply
+R10 vp vpf 22
+C4  vpf 0 220u
+
+* --- Voltage stage: follower, amplifier, current limit, load
+Q6  0  c1 b7 KSA992
+R11 vpf b7 2.2k
+Q7  vas b7 e7 MMBTA92
+R12 vpf e7 47
+Q8  c1 e7 vpf KSA992
+Q9  vlo led e9 Qmmbta42lt1
+R13 e9 vn {R13V}
+C5  vas c1 {CC}
+
+* --- Bias spreader, on the heatsink. R37 stands for the emitter resistors: its
+*     voltage, like theirs, does not change with temperature.
+R37 vas sp {RFIX}
+Q10 sp bb vlo Qmje340 temp={TSINK}
+R14 sp bb 3.3k
+R15 bb  vlo {RBIAS}
+C6  vas vlo 1u
+
+* --- Drivers, on the heatsink
+R16 vas bd1 47
+R17 vlo bd2 47
+Q11 vp bd1 ed1 Qmje15032 temp={TDRV}
+Q12 vn bd2 ed2 Qmje15033 temp={TDRV}
+R18 ed1 ed2 100
+C7  ed1 ed2 1u
+
+* --- Output devices, one pair
+R19 ed1 bo1 2.2
+R21 ed2 bo3 2.2
+Q13 vp bo1 eo1 Qmjl3281a temp={TJ}
+Q14 vn bo3 eo3 Qmjl1302a temp={TJ}
+R23 eo1 out {RE}
+R25 eo3 out {RE}
+
+* --- Current limiter, about 4 A, and catch diodes. The rails are low enough that
+*     no voltage-dependent slope is needed.
+Q17 lc1 lb1 out KSC1845
+R27 eo1 lb1 220
+R28 lb1 out 220
+D3  vas lc1 DSIG
+Q18 lc2 lb2 out KSA992
+R29 eo3 lb2 220
+R30 lb2 out 220
+D5  lc2 vlo DSIG
+D6  out vp DPWR
+D7  vn out DPWR
+
+* --- Feedback. Vloop is zero, except when the loop gain is measured
+Vloop out fbt dc 0 ac {ACLOOP}
+R31 fbt fb 22k
+R32 fb  g1 2.74k
+C10 g1  0  220u
+
+* --- Output network
+R33 out z 10
+C11 z 0 0.1u
+L1  out spk 2u
+R34 out spk 10
+
+* --- Local supply decoupling
+C12 vp 0 220u
+C13 vn 0 220u
+C14 vp 0 0.1u
+C15 vn 0 0.1u

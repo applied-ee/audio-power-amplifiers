@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+NETLIST = os.path.join(HERE, "amplifier.cir")   # ../class-a uses these functions with its own
 NG = os.environ.get("NGSPICE", "ngspice")
 BASE = dict(RIN="22k", R5V="560", R13V="200", CC="100p", RBIAS="1581.9", RE="0.22", TSINK=45, TDRV=45, TJ=50, ACLOOP=0)
 IDLE_RAIL, FULL_RAIL = 51.7, 47.1            # volts, from tools/power-supply: 35 V, 300 VA
@@ -54,7 +55,7 @@ def ng(body, control, rail=IDLE_RAIL, load="RL spk 0 8", src="Vin in 0 dc 0 ac 0
     """Run one deck; returns printed values, and rows of any data written with wrdata."""
     par = dict(BASE, **p)
     with tempfile.TemporaryDirectory() as tmp:
-        amp = open(os.path.join(HERE, "amplifier.cir")).read()
+        amp = open(NETLIST).read()
         amp = re.sub(r"\.include models/(\w+)\.lib", lambda m: model(m.group(1), maker), amp)
         for a, b in swap:
             assert amp.count(a) == 1, a

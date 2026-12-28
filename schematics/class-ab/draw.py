@@ -154,4 +154,5 @@ def limiter():
     out(620, 325, "Upper half of the limiter with the slope resistor split and a 10 nanofarad capacitor from its middle to the output")
 
 
-{"front": front, "output": output, "limiter": limiter}[sys.argv[1]]()
+if __name__ == "__main__":
+    {"front": front, "output": output, "limiter": limiter}[sys.argv[1]]()
