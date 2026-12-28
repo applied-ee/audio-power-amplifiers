@@ -127,6 +127,8 @@ A loudspeaker is [reactive]({{< relref "understanding-the-load" >}}), so its cur
 
 This is why limiters have a bad name among listeners. The fault is rarely the idea. It is an output stage too small for its loudspeaker, with the limiter covering for it.
 
+**A limiter can also oscillate.** Into a short circuit, the output coil makes the load inductive, and the slope resistor can then raise the limit at the wrong moment. [Designing a Class AB Amplifier]({{< relref "designing-a-class-ab-amplifier" >}}) shows this in simulation, and a small capacitor that cures it.
+
 ### After the Limit
 
 A limiter holds the current. It does not remove the fault. Into a continued short circuit, the example's stage makes about 270 W of heat, five times its normal worst case. The heatsink gains 60 °C in some 45 seconds. Something slower has to finish the job.
