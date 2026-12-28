@@ -57,6 +57,13 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 
 A finned heatsink runs along each side of the chassis (photograph, printed page 36), probably one per channel (*inferred*). No thermal cutout found. Worst sine wave into 8 Ω about 56 W of heat per channel (*calculated*, ideal Class B, 47 V).
 
+## Protection
+
+From the service manual, page 6, and the redrawn schematic.
+
+- **Limiter** — H705 and H708 (upper), H706 and H707 (lower), sensing R740 (0.2 + 0.2 Ω) through 100 Ω and 150 Ω. About 5 A with the output at 0 V (*calculated*, 0.6 V turn-on). The effect of R729 to R731, H717, and H718 has not been worked out.
+- **Relay** — H805 for positive DC, H806 and H807 for negative; L801. Delay 3 to 5 s from C809 (220 µF) and R813 (240 kΩ). The manual says it also acts on overdrive at 7 Hz or less.
+
 ## Boards
 
 P700, one for each channel, is drawn in Figure 13 of the service manual. H701 and H702 are drawn back to back. The input connector J710 is at the lower left, and J703 to J706 are at the lower right.

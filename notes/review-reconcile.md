@@ -31,6 +31,7 @@ The two volumes should agree. One is open. The first four found came up by chanc
 - [ ] **Bias parts to look at in the real amplifiers** — where the Marantz drivers sit, whether the Onkyo's bias diodes are on the board or the heatsink, and where the Carver's thermistor is. *Bias Networks* infers the last two. The Onkyo's exploded view shows only the sensor transistors on the heatsink, which supports the diodes being on the board.
 - [ ] **Thermal model** — `tools/thermal/thermal_model.py` assumes a 1.0 °C/W heatsink, the heat capacities, and the split of junction-to-case resistance in time. Its fin formula comes from Bar-Cohen and Rohsenow (1984), which was not read directly. Measure a heatsink with a known heat, and warm-up times in the real amplifiers.
 - [ ] **Grounding model** — `tools/grounding/ground_model.py` uses ideal half waves, straight wires, and charging pulses from the supply model. Measure the added distortion with a rail wire at a known distance, and trace the ground wiring of all three amplifiers.
+- [ ] **Protection model** — `tools/protection/protection_model.py` assumes a 0.65 V turn-on, a 25 °C case, and a 1 V detector threshold. Repeat the limiter in SPICE at temperature, and work out the Marantz network fully.
 - [ ] **EMC model** — `tools/emc/emc_model.py` assumes 50 µH, 300 pF, a 40 V step, 50 pF to the heatsink, and a bare junction. Measure real rectifier ringing, and compare the Onkyo's snubber with the Carver's plain capacitors.
 - [ ] **PCB model** — `tools/pcb/pcb_model.py` uses the IPC-2221 fit, simple strip inductance formulas, and an assumed 1 pF between neighbors. Measure drop and heating on a real trace.
 - [ ] **Onkyo L301** — *Grounding and Signal Integrity* infers that it is a common-mode choke. Check the winding sense and inductance.
@@ -57,6 +58,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Mills and Hawksford, *JAES*, 1989** — the case for current drive, in *Alternative Architectures*
 - [ ] **Analog Devices MT-034** — current-feedback bandwidth and slew rate, in *Alternative Architectures*. The link did not respond when tried.
 - [ ] **Elliott's two supply articles** — *Power Supplies* cites them after only a partial read. Confirm the 1.8 current factor and the VA advice.
+- [ ] **Speaker relay advice** — *Protection Circuits* cites Rod Elliott on arcs and grounded contacts from excerpts only. Read the pages, and find a Toshiba TA7317P datasheet.
 - [ ] **Rectifier snubbers** — *Electromagnetic Compatibility* gives Mark Johnson's and Rod Elliott's views from search summaries only. Read both articles.
 
 ## Claims without a source

@@ -103,7 +103,18 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 
 ## Cooling
 
-The parts list (pages 10 and 11) has one heatsink 2M7 and two 2M8, two "Fittings (Thermal Relay)", and eight AC243 mica insulators, which matches eight output transistors (*inferred*). The thermal relays' circuit has not been traced. Weight 10.5 kg.
+The parts list (pages 10 and 11) has one heatsink 2M7 and two 2M8, two "Fittings (Thermal Relay)", and eight AC243 mica insulators, which matches eight output transistors (*inferred*). The two thermal switches are drawn in series with the speaker relay's coil supply (see Protection). Weight 10.5 kg.
+
+## Protection
+
+Read from the schematic, pages 13 and 14.
+
+- **Limiter** — left channel Q129 and Q127, 270 Ω from a 0.22 Ω emitter resistor, 4.7 kΩ and a diode (D107, D109) to ground. About 5.9 A in all with the output at 0 V (*calculated*, 0.65 V turn-on).
+- **Overload** — D105, D106, and the 18 kΩ resistors R185 and R184 lead to Q201, which appears to release the relay when limiting continues (*inferred*).
+- **DC** — R201 and R202 (56 kΩ) from the two channels, C201 (47 µF). Q202 for one polarity, Q203 and Q204 for the other.
+- **Heat** — two thermal switches in series between the +40 V side and the coil of RL101.
+- **Supply loss** — Q206 and C203, fed from terminal 25, appear to release the relay at switch-off (*inferred*).
+- **Relay** — two contacts, one for each channel. No grounding contact is drawn.
 
 ## Mains filter
 
@@ -122,7 +133,7 @@ Read from the foil-side drawings, pages 4 to 6.
 
 ## Open questions
 
-- Where are the thermal relays, and what do they switch?
+- Where on the heatsinks are the two thermal switches, and at what temperature do they open?
 - How high do the rails go if the triac shorts or the loop opens? The 80 V capacitors leave little margin above 74 V.
 - How does the loop start, when the optocoupler's own supply comes from the rails it controls?
 - What is a safe first-power procedure? The manual gives none. Forum advice favors a variac and a triac check first, but is unverified.

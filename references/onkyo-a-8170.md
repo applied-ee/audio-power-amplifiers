@@ -102,6 +102,14 @@ From Sanken's 2SC3857 and 2SA1493 datasheets (*published*): 200 V, 15 A, 150 W w
 
 This volume covers everything from the volume control's output to the speaker terminals, plus the main supply and protection. The phono stage, input selection, tone, and volume controls wait for a future preamp volume, which is a plan only.
 
+## Protection
+
+Read from the schematic and page 4.
+
+- **DC** — R701 and R702 (22 kΩ) from the two channels, C701 (220 µF), R703 (6.8 kΩ) into Q701 pin 2. Time constant 0.92 s (*calculated*).
+- **Overcurrent** — Q615 and Q617, through R631 (47 kΩ), into pin 3. Threshold not worked out; the resistor readings near Q615 need a better scan. No limiter that removes drive was found.
+- **Test** — page 4: with no load, ±200 mV DC at the CD input must release the relay.
+
 ## Interference suppression
 
 Read from the schematic. Purposes are *inferred*.

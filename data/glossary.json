@@ -551,5 +551,19 @@
     "aliases": [
       "ferrite beads"
     ]
+  },
+  {
+    "term": "V-I limiter",
+    "definition": "A protection circuit that limits output current according to the voltage across the output transistor. Also called a safe-area limiter.",
+    "anchor": "v-i-limiter",
+    "aliases": [
+      "V-I limiters"
+    ]
+  },
+  {
+    "term": "crowbar",
+    "definition": "A protection device that deliberately short-circuits a fault so that a fuse opens.",
+    "anchor": "crowbar",
+    "aliases": []
   }
 ]
