@@ -10,26 +10,7 @@ Follow-ups for the whole book: conflicts to settle, claims to verify, and source
 
 ## Conflicts with `ee-notebook`
 
-The two volumes should agree. Neither side of these has been changed yet.
-
-- [ ] **Class D dead time: where is the distortion worst?**
-  - `ee-notebook`, *Class D Switching* → *Dead Time Distortion*, says it is worst at low signal levels, like crossover distortion. *Pulse-Based Encoding* also compares it to crossover distortion.
-  - This book, *Class D* → *Not Quite at Zero*, says it is absent below about 1.5 W in the running example, because the inductor's ripple current reverses every cycle and moves the switching node by itself. It is worst just above that point.
-  - The basis here is an idealized model (`dead_time` in `tools/architectures/architecture_model.py`): 45 µH, 400 kHz, 20 ns, no device capacitance. A design with little ripple current would behave more like the `ee-notebook` description.
-  - **Published support found:** International Rectifier AN-1071, page 10, describes a middle region, with output current below the ripple current, where "there is no distortion". `tools/class-d/subsystems_model.py` follows each edge and agrees with the averaged model (4.8% against 4.9% at 3 W, none at 1 W).
-  - **Ready to settle:** qualify the `ee-notebook` wording rather than reverse it. That volume has not been changed.
-- [ ] **Class AB emitter resistors: how much voltage do they drop?**
-  - `ee-notebook`, *Class AB Output Stage* → *Emitter Resistors*, gives 0.1–0.47 Ω and says the drop at full current is 50–200 mV.
-  - Those do not fit the running example. At its 5 A peak, 0.1 Ω drops 0.5 V and this book's 0.22 Ω drops 1.1 V.
-  - **Proposed:** correct the figure in `ee-notebook`, or state the lower current it assumes.
-- [ ] **Class AB: is crossover distortion gone, or reduced?**
-  - `ee-notebook`, *Class AB Output Stage* → *What It Solves*, says it is gone.
-  - This book, *Class AB* → *How Much Current?*, shows a remainder at any practical bias, which feedback then reduces.
-  - **Proposed:** soften the `ee-notebook` wording.
-- [ ] **Is a JFET input more linear?**
-  - `ee-notebook`, *Refining Linear Amplifiers* → *Input JFET Devices*, says JFETs give lower distortion in the input stage.
-  - This book, *Input Stage* → *Is a JFET More Linear?*, agrees only against a plain bipolar pair. At equal transconductance, a bipolar pair with emitter resistors is a little better (*calculated*), and Self argues the same.
-  - **Proposed:** qualify the `ee-notebook` wording.
+The two volumes should agree. No conflicts are open. The four found so far came up by chance while writing this book. `ee-notebook` has not been reviewed as a whole; that is planned as separate work.
 
 ## Check on the bench or in simulation
 
@@ -94,6 +75,10 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Resolved
 
+- [x] **`ee-notebook`: Class D dead time** — it said distortion is worst at low levels. *Class D Switching* and *Pulse-Based Encoding* now describe the clean region below the ripple current, and the worst case just above it. Basis: International Rectifier AN-1071, pages 9 and 10, and `tools/class-d/subsystems_model.py`.
+- [x] **`ee-notebook`: emitter resistor drop** — it gave 50–200 mV at full current for 0.1–0.47 Ω. Corrected to 0.5–2.4 V at 5 A.
+- [x] **`ee-notebook`: crossover distortion "gone" in Class AB** — now "greatly reduced", there and on four other pages.
+- [x] **`ee-notebook`: JFET input linearity** — now limited to a comparison with a plain bipolar pair at the same tail current. Basis: this book's *Input Stage*, and Self.
 - [x] **Carver DC offset control** — the schematic shows no trimmer or servo. The lower-arm capacitors keep the DC gain near 1. Recorded in the reference notes and *Feedback Networks*.
 - [x] **Marantz bias wrongly called low** — *Class AB* judged its 10 mV by the 26 mV rule, which is for emitter followers. Corrected when *Output Stage* was written.
 - [x] **The Marantz as "the simplest form"** — the preface, style guide, and *Case Studies* now call it the older design and the baseline.
