@@ -34,6 +34,7 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Power supply model** — sag, ripple, clean output, and inrush in *Power Supplies* come from `tools/power-supply/supply_model.py`. Repeat in SPICE with leakage inductance and real diodes, then compare with the Marantz.
 - [ ] **Onkyo center-tap diodes** — their purpose, and the link to the 1.2 V rail difference, are inferred in *Power Supplies*
 - [ ] **Marantz bleeders** — whether R002 and R003 are across the reservoirs. Needs the missing schematic.
+- [ ] **Device curves** — values in *Semiconductor Devices* were read by eye from datasheet graphs. Repeat the drive, gain, and SOA figures with SPICE models, then on the bench with loose parts.
 
 ## Sources to read
 
@@ -49,7 +50,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 
 ## Claims without a source
 
-- [ ] **MOSFET temperature behavior** — lateral types steadying themselves above roughly 100 mA, in *Class AB*
+- [ ] **Vertical MOSFETs in linear use** — the hot-spot warning in *Semiconductor Devices* needs a maker's application note. So do the counterfeit advice and the comparison table there.
 - [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
 - [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.
 - [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*, from general knowledge. The core comparison assumes 1.2 T and 0.2 T.
@@ -69,3 +70,4 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 ## Resolved
 
 - [x] **Class AB heat at 100 W** — *Class AB* first gave 45 W because the model used the demanded output rather than the delivered one. Corrected to about 43 W and 70% efficiency.
+- [x] **MOSFET temperature behavior** — *Class AB* said lateral types steady themselves above roughly 100 mA. The 2SK1058 and ECX10N20 datasheet curves cross near 0.1 A, and the IRFP240's above 10 A. Sources added.

@@ -41,4 +41,4 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - What are the rail voltages?
 - The manual describes the output transistors' collectors as the center point. Is the output stage a compound (Sziklai) arrangement? Confirm on the schematic.
 - What loads the VAS?
-- What modern devices suit the original output and bias parts?
+- What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare polarity, SOA, and gain first.

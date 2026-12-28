@@ -273,5 +273,28 @@
       "bleeder",
       "bleeders"
     ]
+  },
+  {
+    "term": "transconductance",
+    "definition": "The change in a device's output current for each volt of change at its input. Measured in siemens; higher values hold the output more firmly.",
+    "anchor": "transconductance"
+  },
+  {
+    "term": "second breakdown",
+    "definition": "A bipolar transistor failure in which current gathers into one hot spot at high voltage. It can occur well below the rated power.",
+    "anchor": "second-breakdown",
+    "aliases": [
+      "secondary breakdown"
+    ]
+  },
+  {
+    "term": "beta droop",
+    "definition": "The fall in a bipolar transistor's current gain at high collector current. It makes the driver work hardest just when the output is largest.",
+    "anchor": "beta-droop"
+  },
+  {
+    "term": "transition frequency",
+    "definition": "The frequency at which a transistor's current gain has fallen to one. It indicates how quickly the device can respond.",
+    "anchor": "transition-frequency"
   }
 ]

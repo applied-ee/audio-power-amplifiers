@@ -46,6 +46,10 @@ Read from the 120 V schematic and the parts list, page 11.
 - **Regulated supply** — Q901 and Q902 with 22 V zeners, marked +22.3 V and −22.5 V.
 - **Mains side** — 6 A fuse, and a thermal fuse drawn inside the transformer's primary.
 
+## Output devices
+
+From Sanken's 2SC3857 and 2SA1493 datasheets (*published*): 200 V, 15 A, 150 W with the case at 25 °C, MT-200 package. Gain at least 50 at 5 A, in grades O, P, and Y. Typical f<sub>T</sub> 20 MHz for the NPN. Output capacitance 250 pF (NPN) and 400 pF (PNP). The DC safe-area limit at 90 V is about 0.9 A, read from the graph.
+
 ## Worth teaching
 
 - **"All discrete"** — the main audio path through the power amplifier is discrete. The DC servo and phono stage use op-amps, and protection uses an IC.

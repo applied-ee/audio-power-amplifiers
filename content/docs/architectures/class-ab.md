@@ -200,7 +200,7 @@ The current therefore wanders around its setting while music plays. Distortion m
 
 ### MOSFETs Change the Numbers
 
-Lateral power MOSFETs, a type made for audio, behave differently. Above roughly 100 mA their current *falls* with temperature, so they tend to steady themselves. The usual vertical switching types do the same only at much higher currents, often several amps, and need thermal tracking at normal bias levels just as bipolar devices do.
+Lateral power MOSFETs, a type made for audio, behave differently. Above roughly 100 mA their current *falls* with temperature, so they tend to steady themselves. The usual vertical switching types do the same only at much higher currents, above 10 A for the IRFP240, and need thermal tracking at normal bias levels just as bipolar devices do.
 
 MOSFETs also have much lower gain at small currents than bipolar transistors. They generally need more standing current for the same smoothness at the handover, and more loop gain to clean up what is left.
 
@@ -260,4 +260,5 @@ There are two ways out. One is to stop using the output devices as variable resi
 - *Marantz Service Manual, Model 2275*, idle adjustment and parts list
 - *Onkyo Service Manual, Integrated Stereo Amplifier Model A-8170*, 120 V schematic
 - *Carver M-500t Power Amplifier Service Manual*, idle adjustment
+- Renesas 2SK1058, Exicon ECX10N20, and Intersil IRFP240 datasheets, transfer curves; linked from [Semiconductor Devices]({{< relref "semiconductor-devices" >}})
 - Further reading, not yet reviewed for this page: Bernard M. Oliver, "Distortion in Complementary-Pair Class-B Amplifiers," *Hewlett-Packard Journal*, 1971; and Douglas Self, *Audio Power Amplifier Design*
