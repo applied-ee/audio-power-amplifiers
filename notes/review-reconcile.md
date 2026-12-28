@@ -40,6 +40,7 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Marantz bleeders** — whether R002 and R003 are across the reservoirs. Needs the missing schematic.
 - [ ] **Device curves** — values in *Semiconductor Devices* were read by eye from datasheet graphs. Repeat the drive, gain, and SOA figures with SPICE models, then on the bench with loose parts.
 - [ ] **Input stage model** — steering, slew rate, distortion, and noise in *Input Stage* assume ideal devices, mirror, and VAS. Repeat in SPICE, then on a breadboard.
+- [ ] **Current source model** — *Current Sources and Mirrors* assumes a gain of 200 and an Early voltage of 100 V. Repeat in SPICE with real models, across temperature, and check the two-transistor source for oscillation.
 
 ## Sources to read
 
@@ -60,6 +61,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.
 - [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*, from general knowledge. The core comparison assumes 1.2 T and 0.2 T.
 - [ ] **Input-stage repair advice** — the reverse base-emitter damage, the symptom table, and the 2SK389 counterfeit warning in *Input Stage* are general knowledge.
+- [ ] **Current source fault tables and reference comparison** — in *Current Sources and Mirrors*, reasoned from the circuit or general knowledge. The shorted-tail estimate for the Onkyo is calculated, not observed.
 
 ## Decisions to confirm
 

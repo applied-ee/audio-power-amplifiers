@@ -327,5 +327,26 @@
     "aliases": [
       "cascodes"
     ]
+  },
+  {
+    "term": "Early effect",
+    "definition": "The slight rise in a transistor's collector current as its collector voltage rises. A higher Early voltage means a smaller effect.",
+    "anchor": "early-effect",
+    "aliases": [
+      "Early voltage"
+    ]
+  },
+  {
+    "term": "active load",
+    "definition": "A current source used in place of a load resistor, so that a stage can reach a much higher gain.",
+    "anchor": "active-load"
+  },
+  {
+    "term": "current source",
+    "definition": "A circuit that holds a current steady while the voltage across it changes.",
+    "anchor": "current-source",
+    "aliases": [
+      "current sources"
+    ]
   }
 ]
