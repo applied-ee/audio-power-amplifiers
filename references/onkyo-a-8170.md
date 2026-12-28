@@ -102,6 +102,13 @@ From Sanken's 2SC3857 and 2SA1493 datasheets (*published*): 200 V, 15 A, 150 W w
 
 This volume covers everything from the volume control's output to the speaker terminals, plus the main supply and protection. The phono stage, input selection, tone, and volume controls wait for a future preamp volume, which is a plan only.
 
+## Interference suppression
+
+Read from the schematic. Purposes are *inferred*.
+
+- **Rectifier** — R951 (51 Ω) and C951 (0.1 µF) in series across the main secondary. C952 and C953 (0.1 µF), each with 0.22 Ω, from each end to the center tap.
+- **Power switch** — C991 (0.01 µF) across the contacts.
+
 ## Grounding
 
 Read from the schematic; which wire takes which path in the chassis has not been checked.

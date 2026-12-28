@@ -529,5 +529,27 @@
     "aliases": [
       "ground planes"
     ]
+  },
+  {
+    "term": "snubber",
+    "definition": "A resistor and capacitor in series, placed across a part that switches. It absorbs the energy that would otherwise ring or spark.",
+    "anchor": "snubber",
+    "aliases": [
+      "snubbers"
+    ]
+  },
+  {
+    "term": "common-mode current",
+    "definition": "Current that flows in the same direction on both wires of a pair and returns by another path, such as the chassis. It makes cables radiate.",
+    "anchor": "common-mode-current",
+    "aliases": []
+  },
+  {
+    "term": "ferrite bead",
+    "definition": "A small magnetic core around a wire. It acts as a resistor at radio frequencies and has little effect at audio frequencies.",
+    "anchor": "ferrite-bead",
+    "aliases": [
+      "ferrite beads"
+    ]
   }
 ]

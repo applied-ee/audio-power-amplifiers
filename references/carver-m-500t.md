@@ -105,6 +105,14 @@ Secondhand descriptions of Carver amplifiers mention three supply tiers. This sc
 
 The parts list (pages 10 and 11) has one heatsink 2M7 and two 2M8, two "Fittings (Thermal Relay)", and eight AC243 mica insulators, which matches eight output transistors (*inferred*). The thermal relays' circuit has not been traced. Weight 10.5 kg.
 
+## Mains filter
+
+Read from the schematic, page 14, and the parts list, page 9.
+
+- **Filter** — C502 (0.1 µF) across the line; C503 and C504 (0.0033 µF) from each side to the chassis. All are after the fuse and ahead of the power switch, so they are live whenever the plug is in.
+- **Triac** — L501 in series; R501 (18 Ω, ½ W) and C501 (0.1 µF) as a snubber.
+- **Rectifiers** — C514, C515, and C521 (0.01 µF, 630 V), with no series resistor.
+
 ## Boards
 
 Read from the foil-side drawings, pages 4 to 6.
