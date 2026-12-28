@@ -105,7 +105,10 @@
   {
     "term": "Miller compensation",
     "definition": "Stabilizing an amplifier with a small capacitor around its voltage gain stage, which makes gain fall smoothly as frequency rises.",
-    "anchor": "miller-compensation"
+    "anchor": "miller-compensation",
+    "aliases": [
+      "Miller capacitor"
+    ]
   },
   {
     "term": "Zobel network",
@@ -347,6 +350,15 @@
     "anchor": "current-source",
     "aliases": [
       "current sources"
+    ]
+  },
+  {
+    "term": "bootstrapping",
+    "definition": "Using a capacitor from the output to hold the voltage across a resistor steady, so that the resistor behaves like a current source at audio frequencies.",
+    "anchor": "bootstrapping",
+    "aliases": [
+      "bootstrapped",
+      "bootstrap capacitor"
     ]
   }
 ]

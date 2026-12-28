@@ -41,6 +41,8 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Device curves** — values in *Semiconductor Devices* were read by eye from datasheet graphs. Repeat the drive, gain, and SOA figures with SPICE models, then on the bench with loose parts.
 - [ ] **Input stage model** — steering, slew rate, distortion, and noise in *Input Stage* assume ideal devices, mirror, and VAS. Repeat in SPICE, then on a breadboard.
 - [ ] **Current source model** — *Current Sources and Mirrors* assumes a gain of 200 and an Early voltage of 100 V. Repeat in SPICE with real models, across temperature, and check the two-transistor source for oscillation.
+- [ ] **VAS model against Self's measurements** — the script in `tools/vas/` gives distortion that is almost flat with frequency for a simple VAS. Self measured a rise of 6 dB per octave. Repeat in SPICE with the exponential curve and a real input stage included.
+- [ ] **Marantz VAS** — *Voltage Amplification Stage* infers from voltage ratings that H711 and H712 make the full swing. Needs the missing schematic.
 
 ## Sources to read
 
@@ -62,6 +64,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*, from general knowledge. The core comparison assumes 1.2 T and 0.2 T.
 - [ ] **Input-stage repair advice** — the reverse base-emitter damage, the symptom table, and the 2SK389 counterfeit warning in *Input Stage* are general knowledge.
 - [ ] **Current source fault tables and reference comparison** — in *Current Sources and Mirrors*, reasoned from the circuit or general knowledge. The shorted-tail estimate for the Onkyo is calculated, not observed.
+- [ ] **VAS datasheets and advice** — the 2SA949, 2SA721, 2SA794, and 2SC1567 ratings in *Voltage Amplification Stage* come from distributor listings and search extracts, not the makers' datasheets. The bootstrap section, fault tables, and capacitor advice are general knowledge.
 
 ## Decisions to confirm
 

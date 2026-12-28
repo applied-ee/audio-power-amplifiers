@@ -208,7 +208,7 @@ Older and simpler designs use a single input transistor, with the feedback fed t
 
 ### The Marantz 2275
 
-A bipolar pair of 2SC1327, coupled to the signal through a 1 µF film capacitor. The output comes from one collector and goes straight to the VAS transistor. A 2 kΩ trimmer sets the offset at the speaker terminals to zero (*published*, circuit description and parts list).
+A bipolar pair of 2SC1327, coupled to the signal through a 1 µF film capacitor. The output comes from one collector and goes straight to the base of the next transistor, a 2SA721. A 2 kΩ trimmer sets the offset at the speaker terminals to zero (*published*, circuit description and parts list).
 
 This is the pair in its basic form. The schematic pages are missing from the available manual, so the tail and the collector load are not described here.
 

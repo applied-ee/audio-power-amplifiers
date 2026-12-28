@@ -20,9 +20,9 @@ From the manual's circuit description (pages 5 and 6) and parts list (pages 26 a
 | Stage | What is there |
 |-------|---------------|
 | Input | Bipolar differential pair (2SC1327, grade T or U), coupled through a 1 µF film capacitor (C701); output from the collector of H702 |
-| VAS | 2SA721 fed from one side of the pair |
+| Voltage gain | H703 (2SA721), fed from one side of the pair, then H711 and H712 (2SA794/2SC1567) through a network. Which of them is the VAS is not settled |
 | Bias | Adjustable transistor circuit with a varistor, thermally coupled to the output heatsink |
-| Pre-driver and driver | 2SA794/2SC1567, then 2SD382/2SB537 |
+| Driver | 2SD382/2SB537, fed by H711 and H712 |
 | Output | One complementary pair of socketed power transistors, SJ2518/SJ2517 |
 | DC offset | 2 kΩ trimmer (R741), adjusted for zero at the speaker terminals |
 | Protection | Discrete limiter that removes drive to keep the output stage in its safe area; separate discrete circuit for the speaker relay, with a 3 to 5 second delay |
@@ -40,6 +40,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 
 - What are the rail voltages?
 - The manual describes the output transistors' collectors as the center point. Is the output stage a compound (Sziklai) arrangement? Confirm on the schematic.
-- What loads the VAS?
+- Which transistors make the full voltage swing? Rated power needs 69 V peak to peak (*calculated*). A distributor lists the 2SA721 at 35 V, and the 2SA794 and 2SC1567 are 100 V types, so H711 and H712 are the likely VAS and H703 a first gain stage (*inferred*).
+- What loads that stage?
 - What supplies the input pair's tail current, and what loads its collectors?
 - What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare polarity, SOA, and gain first.
