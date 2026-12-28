@@ -22,4 +22,4 @@ Schematics, simulations, and measurement data that support these pages live alon
 - **[Bring-Up and Troubleshooting]({{< relref "bring-up-and-troubleshooting" >}})** — First power for a new build and first power after a repair are the same procedure. This page also gathers the failure modes from each subsystem into one diagnostic path.
 - **[Performance Characterization]({{< relref "performance-characterization" >}})** — Measuring a finished amplifier well enough that someone else could get the same answer.
 - **[Reverse Engineering Commercial Amplifiers]({{< relref "reverse-engineering-commercial-amplifiers" >}})** — Reading production schematics for the constraints and compromises that shaped them.
-- **[The Engineering Trade-offs]({{< relref "the-engineering-trade-offs" >}})** — Returning to the opening requirement with measured results in hand.
+- **[The Engineering Trade-offs]({{< relref "the-engineering-trade-offs" >}})** — Returning to the opening requirement with three designs in hand.
