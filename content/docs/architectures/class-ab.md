@@ -278,6 +278,8 @@ It cannot cancel all of it. The sensor measures the heatsink, not the junctions.
 
 The current therefore wanders around its setting while music plays. Distortion measured after an hour at idle is not quite the distortion that occurs in use.
 
+A lab in [Bias Networks]({{< relref "bias-networks" >}}#try-it-can-it-be-saved) runs this loop live, including the ways it fails.
+
 *Continues in [Bias Networks]({{< relref "bias-networks" >}}) and [Thermal Engineering]({{< relref "thermal-engineering" >}}).*
 
 ### MOSFETs Change the Numbers

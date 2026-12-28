@@ -152,7 +152,7 @@ $$S = \frac{2 \text{ mV/°C} \times V_{rail} \times R_{th(j-hs)}}{R_E + r_e}$$
 
 The last row matters most in repair. **A perfect sensor on a perfect heatsink cannot protect a transistor that is not properly attached to it.** The transistor overheats, while the heatsink and the sensor on it show almost nothing unusual.
 
-The first row looks safe and is not. S is worked out at 118 mA, where the output device's internal resistance still helps. As the current grows that help disappears, as the simulation below shows.
+The first row looks safe and is not. S is worked out at 118 mA, where the output device's internal resistance still helps. As the current grows, that help disappears and S rises. The table also counts only the output junctions, while the drivers often warm on the same heatsink. **An S below 1 at the start is therefore no guarantee**, as the lab below shows.
 
 ## Circuit Topologies
 
@@ -279,12 +279,42 @@ One channel of the running example, idling at 118 mA. After ten minutes it plays
 | The same, with half the correction | 286 mA | 281 mA | 113 mA |
 | Sensor on an output device, drivers on heatsink | 165 mA | 162 mA | 115 mA |
 
-- **Without tracking, the amplifier destroys itself.** The current keeps climbing after the music stops, although S was only 0.72 at the start.
+- **Without tracking, the amplifier destroys itself.** The current keeps climbing after the music stops, and the table above explains only part of it. Its S of 0.72 counts the output junctions alone. Two drivers warming on the same heatsink raise it to 1.13, so this stage was never stable, even at idle.
 - **With tracking it more than doubles, and then recovers.** The junctions are hotter than the sensor knows. The rise is survivable.
 - **Correcting for cool drivers is a mistake.** The sensor lowers the bias for four hot junctions when only two are hot. The current reads nearly perfect at the end of the loud passage, by accident: two errors cancel. One minute later the stage is underbiased, just when a quiet passage would reveal it. Recovery takes most of 20 minutes.
 - **The sensor's position is worth more than any refinement of the circuit.** On the device's case, the rise shrinks from about 170 mA to about 45 mA.
 
 The thermal values are plausible, not measured, so the pattern matters more than the numbers. A SPICE run with a thermal network is the next step.
+
+### Try It: Can It Be Saved?
+
+This is the same amplifier, running live. Everything can be changed while it runs. Its trimmer was set correctly when it was healthy and warm.
+
+{{< lab name="runaway" models="thermal" caption="Calculated live from the model behind the table above. One second shows one minute, unless changed." >}}
+**Included:** two output transistors, each with a junction and a case, on one heatsink that also carries the drivers. Heat moves between them, and the bias sensor follows the metal that it touches, a little late. The conditions are ±45 V, 0.22 Ω emitter resistors, and air at 25 °C.
+
+**Sensor contact** is the share of the metal's temperature rise that reaches the sensor. **Transistor mounting** is the thermal resistance between each case and the heatsink. Lower is better.
+
+**Left out:**
+
+- **Anything that would step in.** No fuse, relay, current limit, or sagging supply is modeled. A real amplifier may stop earlier.
+- **Differences between transistors.** Both share the same mounting fault. In practice one usually fails first.
+- **The music itself.** Its heat is averaged. Moderate and loud are 20 W and 40 W.
+- **The exact end.** The transistors are called destroyed when a junction reaches 200 °C, which is *assumed*. Many are rated for 150 °C, and damage can begin sooner.
+
+The drawing is not to scale. The times depend on the assumed heatsink, so another amplifier could take much longer, or much less.
+{{< /lab >}}
+
+1. **[Healthy](#lab=runaway&preset=ok).** Set *Music* to *Loud* for ten minutes, then back to *Silence*. The current more than doubles, dips below its setting, and recovers.
+2. **[The sensor has fallen off](#lab=runaway&preset=off).** Leave the music silent. The amplifier destroys itself in about 9 minutes, only by being switched on.
+3. **[The sensor is half loose](#lab=runaway&preset=half&pace=300).** S starts at a comfortable 0.72. The current creeps instead of racing: 246 mA after 5 minutes, 409 mA after 20. It fails after about 47.
+4. **[The same fault, hidden by the trimmer](#lab=runaway&preset=half&trim=-45&pace=300).** With the trimmer turned down by 45 mV, the current settles near its correct value, and the amplifier looks repaired. Now play *Loud* for 30 minutes, then choose *Silence*. The current falls at first, then climbs again. The amplifier destroys itself about 26 minutes after the music has stopped.
+5. **[The transistors are badly mounted](#lab=runaway&preset=dry&pace=10).** This is the fast one: about a minute and a half. The heatsink is still only warm at the end, so a hand on it gives no warning.
+6. **Save it.** Start the fallen sensor again, and act when the current passes 1 A. Turning the trimmer fully down works, and so do pushing the sensor back and switching off. Now wait until 1.4 A. The trimmer is no longer enough.
+
+> **Hazard:** On a real amplifier, only switching off is a safe answer. A transistor that fails from heat usually shorts, and can put the full supply voltage on the loudspeaker.
+
+**What this means at the bench.** A bias current that has drifted is a symptom. Turning the trimmer back can hide a loose sensor, and leave an amplifier that idles perfectly and fails after its first loud evening. Before adjusting, check the mounting of the sensor and of every output transistor. Afterward, watch the current until the heatsink stops warming, and again after a loud passage into a dummy load.
 
 ## Experimental Validation
 

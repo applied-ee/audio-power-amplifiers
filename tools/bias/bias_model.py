@@ -49,35 +49,68 @@ def spread(i, rc=0.0):
 ROUT = (spread(IVAS + 1e-6) - spread(IVAS - 1e-6)) / 2e-6
 
 
+class Stage:
+    """The output stage, its heatsink, and its bias sensor, one step at a time.
+
+    Temperatures are rises above the air. The trimmer was set to IQ with everything healthy
+    and warmed up. Faults can be passed to step() and changed while it runs:
+      music    signal heat, W, both devices      rcs    case to sink of each device, C/W
+      contact  1 for a sensor that follows the metal it is on, 0 for one hanging in the air
+      trim     V added by moving the trimmer     power  False when switched off
+    """
+
+    def __init__(self, kind="shared", rcs=RCS, cold=False):
+        p0 = RAIL * IQ
+        self.kind, self.rcs, self.t = kind, rcs, 0.0
+        self.sink0 = self.sink = 2 * p0 * RSA
+        self.case = self.sink0 + p0 * rcs
+        self.junc0 = self.junc = self.sink0 + p0 * (rcs + RJC)
+        self.sense0 = self.sense = self.case if kind == "device" else self.sink0
+        self.i = IQ
+        if cold:
+            self.sink = self.case = self.junc = self.sense = 0.0
+            self.i = solve(self.error())
+
+    def error(self, trim=0.0):
+        """Volts by which the spread exceeds what the junctions want at IQ."""
+        want = 2 * TC * (self.junc - self.junc0)             # two output junctions
+        if self.kind not in ("cool drivers", "half"):
+            want += 2 * TC * (self.sink - self.sink0)        # two drivers on the same heatsink
+        give = {"fixed": 0.0, "half": 2 * TC}.get(self.kind, 4 * TC) * (self.sense - self.sense0)
+        return want - give + trim
+
+    def step(self, dt, music=0.0, rcs=None, contact=1.0, trim=0.0, power=True):
+        rcs = self.rcs if rcs is None else rcs
+        # The idle share shrinks when the signal carries the current: to 0.35 at PLOUD, ASSUMED.
+        p = music / 2 + RAIL * self.i * (1 - 0.65 * min(1.0, music / PLOUD)) if power else 0.0
+        self.junc = self.case + p * RJC
+        target = contact * (self.case if self.kind == "device" else self.sink)
+        self.case += dt * (p - (self.case - self.sink) / rcs) / CC
+        self.sink += dt * (2 * (self.case - self.sink) / rcs - self.sink / RSA) / CS
+        self.sense += dt * (target - self.sense) / (5.0 if self.kind == "device" else CSENSE)
+        self.i = self.i + (solve(self.error(trim)) - self.i) * 0.5 if power else 0.0
+        self.t += dt
+
+    def loop(self, music=0.0, rcs=None, contact=1.0):
+        """S: the share of one extra degree that comes back around the whole loop, once settled."""
+        rcs = self.rcs if rcs is None else rcs
+        sink, case = 2 * RSA, 2 * RSA + rcs                  # rises per watt in each device
+        volts = 2 * TC * (case + RJC) + (0 if self.kind in ("cool drivers", "half") else 2 * TC * sink)
+        volts -= {"fixed": 0.0, "half": 2 * TC}.get(self.kind, 4 * TC) * contact * (case if self.kind == "device" else sink)
+        return RAIL * (1 - 0.65 * min(1.0, music / PLOUD)) * volts / (2 * (RE + VT / max(self.i, 1e-9)))
+
+
 def run(kind, minutes=40, dt=0.05, loud=(10, 20), rcs=RCS):
     """Start settled at idle, play loud, go quiet. Returns (minute, mA, sink rise, junction-sink)."""
-    p0 = RAIL * IQ
-    sink0 = 2 * p0 * RSA
-    case0, junc0 = sink0 + p0 * rcs, sink0 + p0 * (rcs + RJC)
-    sink, case, sense, i, out, t = sink0, case0, sink0, IQ, [], 0.0
-    if kind == "device":
-        sense = case0
-    sense0 = sense
+    s, out = Stage(kind, rcs), []
     for n in range(int(minutes * 60 / dt)):
         m = n * dt / 60
-        on = loud[0] <= m < loud[1]
-        p = PLOUD / 2 + RAIL * i * 0.35 if on else RAIL * i   # the idle share shrinks when the signal carries the current
-        junc = case + p * RJC
-        target = case if kind == "device" else sink
-        lag = 5.0 if kind == "device" else CSENSE
-        case += dt * (p - (case - sink) / rcs) / CC
-        sink += dt * (2 * (case - sink) / rcs - sink / RSA) / CS
-        sense += dt * (target - sense) / lag
-        want = 2 * TC * (junc - junc0)                       # two output junctions
-        if kind != "cool drivers" and kind != "half":
-            want += 2 * TC * (sink - sink0)                  # two drivers on the same heatsink
-        give = {"fixed": 0.0, "half": 2 * TC}.get(kind, 4 * TC) * (sense - sense0)
-        i += (solve(want - give) - i) * 0.5
-        if i > 20:
-            out.append((m, 20e3, sink, junc - sink))
+        s.step(dt, PLOUD if loud[0] <= m < loud[1] else 0.0)
+        if s.i > 20:
+            out.append((m, 20e3, s.sink, s.junc - s.sink))
             break
         if n % int(3 / dt) == 0:
-            out.append((m, i * 1e3, sink, junc - sink))
+            out.append((m, s.i * 1e3, s.sink, s.junc - s.sink))
     return out
 
 

@@ -4,7 +4,7 @@
     python3 make_vectors.py            write vectors.json
     python3 make_vectors.py --check    fail if vectors.json no longer matches the models
 
-The reference is CALCULATED, from architecture_model.py and distortion_model.py in tools/. Agreement shows
+The reference is CALCULATED, from the models in tools/. Agreement shows
 that the JavaScript repeats the Python. It does not show that either is a real amplifier.
 """
 import json
@@ -13,9 +13,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ("architectures", "distortion"):
+for folder in ("architectures", "bias", "distortion"):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
+import bias_model as bm                 # noqa: E402
 import distortion_model as dm           # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
@@ -58,6 +59,24 @@ def clipping():
     return out
 
 
+def warming():
+    """The output stage over minutes: each case is a list of (seconds, conditions)."""
+    loud, ok = {"music": 40}, {}
+    cases = [("shared", False, [(300, loud), (300, ok)]), ("shared", True, [(300, ok)]), ("device", False, [(180, loud), (120, ok)]),
+             ("shared", False, [(120, ok), (400, {"contact": 0.0})]), ("shared", False, [(70, {"rcs": 3.0})]),
+             ("shared", False, [(200, {"contact": 0.2, "music": 20}), (100, {"contact": 0.2, "trim": -0.1}), (60, {"power": False})])]
+    out = []
+    for kind, cold, parts in cases:
+        s, rows = bm.Stage(kind, cold=cold), []
+        for seconds, f in parts:
+            for n in range(int(seconds / 0.05)):
+                s.step(0.05, **f)
+                if n % 200 == 199:
+                    rows.append([sig(v) for v in (s.i, s.junc, s.case, s.sink, s.sense, s.loop(**{k: v for k, v in f.items() if k in ("music", "rcs", "contact")}))])
+        out.append({"kind": kind, "cold": cold, "parts": [list(q) for q in parts], "rows": rows})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -70,7 +89,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

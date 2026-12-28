@@ -18,6 +18,10 @@
 //     transport: false,                         for a lab with no cycle to play
 //     setup:    (api) => extra                  for a lab with parts of its own, such as sound;
 //                                               extra.changed(result, p) runs after compute
+//                                               extra.advance(seconds) runs before each frame while live,
+//                                               and the readouts follow it
+//                                               extra.preset(preset) runs when its button is pressed
+//                                               extra.restart(linked) runs on Reset, and for a link
 //   });
 // =============================================================================
 (function () {
@@ -165,7 +169,7 @@
     (def.presets || []).forEach(function (s) {
       var b = el("button", "lab-button", s.label, presets);
       b.type = "button";
-      b.addEventListener("click", function () { Object.assign(p, wanted(s)); changed(); });
+      b.addEventListener("click", function () { Object.assign(p, wanted(s)); if (extra && extra.preset) extra.preset(s); changed(); });
       buttons.push([b, s]);
     });
 
@@ -239,10 +243,14 @@
         }
       });
       buttons.forEach(function (b) { b[0].setAttribute("aria-pressed", same(wanted(b[1]))); });
-      var text = def.read(result, p);
-      Object.keys(cells).forEach(function (k) { cells[k].textContent = text[k]; });
+      write();
       canvas.setAttribute("aria-label", def.describe(result, p));
       if (extra && extra.changed) extra.changed(result, p);
+    }
+
+    function write() {
+      var text = def.read(result, p);
+      Object.keys(cells).forEach(function (k) { cells[k].textContent = text[k]; });
     }
 
     function size() {
@@ -256,13 +264,15 @@
 
     function tick(now) {
       asked = false;
-      if (playing && visible && last !== null) {
-        var next = phase + Math.min(0.1, (now - last) / 1000) * speed / (def.seconds || 6);
+      var moving = (playing || live) && visible, passed = last === null ? 0 : Math.min(0.1, (now - last) / 1000);
+      if (playing && visible && passed) {
+        var next = phase + passed * speed / (def.seconds || 6);
         turns += Math.floor(next); phase = next - Math.floor(next);
         scrub.value = phase;
       }
-      last = playing && visible ? now : null;
+      last = moving ? now : null;
       if (!result) recompute();
+      if (live && extra && extra.advance) { extra.advance(passed, p); write(); }
       size();
       g.ctx.clearRect(0, 0, g.w, g.h);
       def.draw(g, result, phase, p, turns, extra);
@@ -274,7 +284,8 @@
     scrub.addEventListener("input", function () { phase = Math.min(0.9999, +scrub.value); turns = 0; setPlaying(false); });
     pace.addEventListener("input", function () { speed = Math.pow(2, +pace.value); });
     reset.addEventListener("click", function () {
-      defaults(); phase = turns = 0; speed = 1; pace.value = scrub.value = 0; changed(); setPlaying(cyclic && !still.matches);
+      defaults(); if (extra && extra.restart) extra.restart(false);
+      phase = turns = 0; speed = 1; pace.value = scrub.value = 0; changed(); setPlaying(cyclic && !still.matches);
     });
 
     new ResizeObserver(paintSoon).observe(host);
@@ -310,6 +321,7 @@
           else p[c.id] = Math.min(c.max, Math.max(c.min, v));
         }); }
         if (cyclic && q.has("phase")) { phase = Math.min(0.9999, Math.max(0, parseFloat(q.get("phase")) || 0)); scrub.value = phase; turns = 0; setPlaying(false); }
+        if (extra && extra.restart) extra.restart(true);
         changed();
       },
     });
