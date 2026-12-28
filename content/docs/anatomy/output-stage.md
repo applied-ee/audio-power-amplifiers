@@ -164,7 +164,7 @@ Part numbers and resistor values are *published*; currents are *calculated*.
 | Lost voltage | Medium | Least | Large | Large |
 | Safe operating area | Limited by second breakdown | The same | Limited by heat | Needs checking for linear use |
 
-There is an old argument about which one sounds best. In a finished amplifier with ample feedback, the differences in this table shrink a great deal. Elliott, after comparing the first two in simulation, doubts that anyone could tell them apart in a proper blind test.
+There is an old argument about which one sounds best. In a finished amplifier with ample feedback, the differences in this table shrink a great deal. Elliott, after comparing the first two in simulation, sees "no reason to believe that there will be any audible difference".
 
 ## Simulation
 
