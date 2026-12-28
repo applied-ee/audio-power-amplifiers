@@ -224,7 +224,15 @@ Below that, the servo removes the signal as though it were an offset. At 2 Hz it
 
 ### Marantz 2275
 
-The Marantz manual describes the same purposes in words: overall feedback for stability and linearity, and a separate path for keeping the DC offset steady (*published*, page 5). A trimmer sets the offset to zero. Its loop cannot be calculated until the missing schematic pages are found.
+The Marantz manual describes the same purposes in words: overall feedback for stability and linearity, and a separate path for keeping the DC offset steady (*published*, page 5). A trimmer sets the offset to zero. A redrawn schematic, listed below, gives the values. With 100 kΩ from the output and 4.3 kΩ below it:
+
+$$G = 1 + \frac{100{,}000}{4{,}300} = 24.3$$
+
+The published ratings imply 24.5, so the two agree within 1%.
+
+Unlike the Onkyo, it has a capacitor below the lower resistor, 47 µF. That reduces the gain to about 1.4 at DC, so a small mismatch stays small and a trimmer is enough. The corner is 0.8 Hz, close to that of the Onkyo's servo. **Two different methods solve the same problem at the same frequency.**
+
+The feedback is taken before the output coil here too. A second, local feedback path surrounds the later stages.
 
 ### Carver M-500t
 
@@ -263,6 +271,7 @@ A designer controls all three. That makes feedback the point where the whole amp
 ## Sources
 
 - *Onkyo Service Manual, Integrated Stereo Amplifier Model A-8170*, page 2 and 120 V schematic
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Marantz Service Manual, Model 2275*, page 5
 - *Carver M-500t Power Amplifier Service Manual*, page 14
 - `ee-notebook`, *Feedback & Loop Intuition*

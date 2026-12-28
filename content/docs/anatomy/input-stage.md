@@ -210,7 +210,12 @@ Older and simpler designs use a single input transistor, with the feedback fed t
 
 A bipolar pair of 2SC1327, coupled to the signal through a 1 µF film capacitor. The output comes from one collector and goes straight to the base of the next transistor, a 2SA721. A 2 kΩ trimmer sets the offset at the speaker terminals to zero (*published*, circuit description and parts list).
 
-This is the pair in its basic form. The schematic pages are missing from the available manual, so the tail and the collector load are not described here.
+A redrawn schematic, listed below, shows the rest. The tail is a plain 15 kΩ resistor to a zener-regulated −15 V, and carries about 0.95 mA. The load is a 3.9 kΩ resistor. It is the pair in its basic form, and it illustrates two points made above (*calculated* from marked voltages):
+
+- **A resistor tail follows the signal.** A 1.41 V peak on both inputs changes the tail current by 94 µA, about 10%. The zener deals with rail ripple, but not with this.
+- **A load resistor sets the balance.** Only 0.7 V appears across 3.9 kΩ, so that side carries about 0.2 mA and the other the remaining 0.75 mA. An even split would need about 1.3 kΩ.
+
+An 80/20 split adds 2nd harmonic. It matters less here than in a two-stage design, because the Marantz has an extra gain stage behind the pair, and the pair has to deliver less signal. Its gain also comes out correctly: 100 kΩ and 4.3 kΩ set 24.3, against 24.5 from the published ratings. Both bases see 100 kΩ of DC resistance, as recommended under *Offset*.
 
 ### The Onkyo A-8170
 
@@ -390,6 +395,7 @@ The 2SK389 is discontinued, which makes it a target for counterfeits. The LSK389
 - Douglas Self, [*Distortion in Power Amplifiers*](http://www.douglas-self.com/ampins/dipa/dipa.htm), section 5.1, on input-pair distortion, balance, and emitter resistors
 - Toshiba, [2SK389 datasheet](https://datasheet4u.com/datasheet/ToshibaSemiconductor/2SK389-203735)
 - Linear Integrated Systems, [LSK389 datasheet](https://xdevs.com/doc/_Datasheets/LinearSystems/LSK389.pdf)
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Marantz Service Manual, Model 2275*, pages 5 and 26; *Onkyo Service Manual, Model A-8170*, schematic; *Carver M-500t Service Manual*, schematic
 - `ee-notebook`, *Multistage Amplifiers* and *Refining Linear Amplifiers*
 - Further reading, not yet reviewed for this page: Bob Cordell, *Designing Audio Power Amplifiers*, on input stages

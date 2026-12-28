@@ -237,10 +237,10 @@ One transformer feeds three rectifiers: ±40 V and ±74 V for the output stage, 
 
 | | Marantz 2275 | Onkyo A-8170 | Carver M-500t |
 |---|---|---|---|
-| Main rails | Not in this copy | +52.9 V and −51.7 V | ±40 V, ±74 V |
+| Main rails, no signal | ±48 V | +52.9 V and −51.7 V | ±40 V, ±74 V |
 | Reservoirs, each rail | 13,000 µF, 55 V | 12,000 µF, 63 V | 6800 µF, 50 V and 6800 µF, 80 V, plus 2200 µF, 80 V |
 | Mains fuse | 5 A | 6 A | 10 A |
-| Regulation of main rails | None shown in the text or parts list | None | Triac in the primary |
+| Regulation of main rails | None | None | Triac in the primary |
 
 The Onkyo has an unusual detail. Its center tap does not connect straight to ground, but through two diodes back to back. The manual does not explain them. They would keep small differences between the two rails' charging currents out of the ground wiring. They would also let the center tap rest one diode drop away from ground, which would explain why the marked rails differ by 1.2 V. Both are inferences.
 
@@ -399,7 +399,7 @@ Electrolytics dry out over decades, faster when hot. Loss of capacitance shows a
 | Reservoirs | Bleeder | From 74 V or 55 V to below 1 V (*calculated*) |
 |------------|---------|------------------------------|
 | Carver high rails, 6800 µF | 22 kΩ | Almost 11 minutes |
-| Marantz, 13,000 µF, if its two 2.2 kΩ, 2 W resistors are bleeders | 2.2 kΩ | About 2 minutes |
+| Marantz, 13,000 µF | 2.2 kΩ | About 2 minutes |
 
 The Carver holds about 60 J in six capacitors when fully charged, and they do not discharge together. Each is measured, every time.
 
@@ -415,6 +415,7 @@ High rails on such an amplifier are a reason to switch off at once. Low or missi
 
 ## References
 
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Marantz Service Manual, Model 2275*, page 6, audio adjustments, and parts list
 - *Onkyo Service Manual, Integrated Stereo Amplifier Model A-8170*, pages 4 and 11, and 120 V schematic
 - *Carver M-500t Power Amplifier Service Manual*, pages 2 and 3, schematic page 14, and service bulletin M-500t-1

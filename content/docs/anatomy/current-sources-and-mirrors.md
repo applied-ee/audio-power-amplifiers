@@ -237,7 +237,7 @@ Part values are *published* and the currents are *calculated* from the marked vo
 
 ### The Other Two
 
-The Marantz schematic pages are missing from the available manual, so its sources are not described here.
+The Marantz has one current source in each channel, as the load of its first voltage-gain stage. Two resistors across a zener-regulated −15 V supply set the base voltage, and 100 Ω in the emitter sets about 6 mA (*calculated*, from a redrawn schematic). The zener does the work of the LED. The input pair's tail is a plain resistor, and there is no mirror.
 
 The Carver uses a transistor to carry *information*. In its supply control, Q502 takes a current of about 1 mA set by the voltage between two rails, and passes it to a 10 kΩ resistor elsewhere. A voltage measured in one place becomes a current, travels to another voltage level, and becomes a voltage again. This is a common trick wherever a circuit spans high rails.
 
@@ -330,5 +330,6 @@ An LED in this position is a voltage reference that happens to light. Its color 
 - Douglas Self, [*Distortion in Power Amplifiers*](http://www.douglas-self.com/ampins/dipa/dipa.htm), section 5.1.2, on mirrors and their emitter resistors
 - Kingbright, [WP7113ID datasheet](https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf), for the temperature coefficient of a red LED
 - Toshiba, [2SC2229 datasheet](https://doc.platan.ru/pdf/datasheets/toshiba/2SC2229.pdf)
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Onkyo Service Manual, Model A-8170*, schematic; *Carver M-500t Service Manual*, schematic
 - `ee-notebook`, *DC Biasing*, *Temperature and Drift*, and *Integrated Analog Devices*

@@ -204,9 +204,25 @@ The standing current of 3.2 mA is enough for the same reason. The small capacito
 
 ### The Marantz 2275
 
-The manual says that the input pair feeds H703, a 2SA721, and that H703 feeds H711 and H712 through a network (*published*). It does not name a voltage amplification stage, and the schematic pages are missing from the available copy.
+The Marantz divides the voltage gain between two stages. This comes from a redrawn schematic, listed below, and agrees with the manual's description.
 
-The ratings give a clue. Rated power needs a swing of 69 V peak to peak (*calculated*). A parts listing gives the 2SA721 only 35 V, while H711 and H712, a 2SA794 and a 2SC1567, are 100 V types. This suggests that H703 is a first gain stage and that the full swing appears at H711 and H712, working as a complementary pair (*inferred*). The complete schematic is needed to settle it.
+{{< graphviz >}}
+digraph marantz {
+  bgcolor="transparent";
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#2563eb", fontcolor="#1e293b", fontname="Helvetica,Arial,sans-serif", fontsize=12, margin="0.18,0.08"];
+  edge [color="#2563eb", arrowsize=0.7];
+
+  "Input pair\n±15 V" -> "First gain stage\n±15 V" -> "Push-pull VAS\n±47 V" -> "Output stage\n±47 V";
+}
+{{< /graphviz >}}
+
+- **The first gain stage** is one small PNP transistor, a 2SA721, loaded by a current source. It works between ±15 V and never sees the main rails.
+- **The VAS** is a pair, a PNP 2SA794 near the positive rail and an NPN 2SC1567 near the negative one. Both receive the signal. When one conducts more, the other conducts less, and **each is the other's load**.
+
+This is a **push-pull** or complementary VAS. It can both push and pull more than its idle current, so it does not have the one-sided slew limit of a current-source load. Much of its 2nd harmonic cancels, as in any balanced pair.
+
+The idle current is generous, at about 23 mA for each transistor (*calculated* from 2.3 V across 100 Ω). That is 1.1 W apiece. These transistors run hot by design, which makes them and their solder joints worth an early look on a 50-year-old board.
 
 ### The Carver M-500t
 
@@ -344,7 +360,7 @@ A shorted output device can send rail voltage back through the driver to the VAS
 - Douglas Self, [*Distortion in Power Amplifiers*](http://www.douglas-self.com/ampins/dipa/dipa.htm), sections 5.2 and 5.4, on VAS distortion, its enhancements, and its loading
 - Toshiba, [2SA1015](https://doc.platan.ru/pdf/datasheets/toshiba/2SA1015.pdf) and [2SC2229](https://doc.platan.ru/pdf/datasheets/toshiba/2SC2229.pdf) datasheets
 - Toshiba, 2SA949 datasheet, ratings as listed by distributors
-- Panasonic, 2SA794 and 2SC1567 datasheets, and a [distributor's listing for the 2SA721](https://www.littlediode.com/components/2SA721.html); ratings as quoted in search results
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Onkyo Service Manual, Model A-8170*, schematic; *Marantz Service Manual, Model 2275*, page 5; *Carver M-500t Service Manual*, schematic
 - `ee-notebook`, *Refining Linear Amplifiers* and *Multistage Amplifiers*
 - Further reading, not yet reviewed for this page: Bob Cordell, *Designing Audio Power Amplifiers*, on the VAS

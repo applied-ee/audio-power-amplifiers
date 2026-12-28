@@ -231,7 +231,7 @@ MOSFETs are commonly described as free of second breakdown. The 2SK1058's publis
 | Output, each channel | SJ2518 and SJ2517 | 2SC3857 and 2SA1493 | Two pairs, 2SD845 and 2SB755 |
 | Package or mounting | Socketed | MT-200 | Not checked |
 
-All three use bipolar outputs. The Marantz numbers appear to be house numbers, and one search found no public datasheet. That is common in older equipment, and it makes finding a replacement a matter of evidence rather than lookup.
+All three use bipolar outputs. In the Marantz, a redrawn schematic shows the SJ2518 as PNP and the SJ2517 as NPN, with both collectors, and so both metal cases, at the output. The Marantz numbers appear to be house numbers, and one search found no public datasheet. That is common in older equipment, and it makes finding a replacement a matter of evidence rather than lookup.
 
 ### Complementary Pairs Are Not Mirror Images
 
@@ -381,6 +381,7 @@ MOSFET gates are easily punctured by static, and the 2SK1058's limit is only ±1
 - Renesas, [2SK1056, 2SK1057, and 2SK1058 datasheet](https://www.renesas.com/en/document/dst/2sk1056-2sk1057-2sk1058-datasheet)
 - Exicon, ECX10N20 datasheet, revision 3.2
 - Intersil, [IRFP240 datasheet](https://cdn.shopify.com/s/files/1/2132/9029/files/datasheet_1_240.pdf)
+- Mrki (Audiokarma), [Marantz 2275 schematic, redrawn](https://akdatabase.org/AKview/albums/userpics/10007/Marantz%202275%20Schematic%20HiRes%20ALL.pdf); not an official document, checked against the manual's parts list
 - *Marantz Service Manual, Model 2275*, parts list; *Onkyo Service Manual, Model A-8170*, schematic; *Carver M-500t Service Manual*, schematic
 - `ee-notebook`, *BJTs*, *MOSFETs*, and *PN Junction Fundamentals*
 - Further reading, not yet reviewed for this page: Bob Cordell, *Designing Audio Power Amplifiers*, and Douglas Self, *Audio Power Amplifier Design*, on output devices
