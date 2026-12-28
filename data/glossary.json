@@ -443,5 +443,10 @@
     "term": "takeoff point",
     "definition": "The place on the output wiring where the feedback connection is made. Errors that arise after it are not corrected.",
     "anchor": "takeoff-point"
+  },
+  {
+    "term": "output coil",
+    "definition": "A small air-core inductor between an amplifier and its loudspeaker terminals. It separates the feedback loop from the load at high frequencies.",
+    "anchor": "output-coil"
   }
 ]

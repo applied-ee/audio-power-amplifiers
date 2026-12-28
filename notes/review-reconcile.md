@@ -46,6 +46,8 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Onkyo bias trimmer** — *Bias Networks* recommends replacing it on suspicion, because an open wiper raises the bias. Confirm how its unused end is wired on the board.
 - [ ] **Driver turn-off model** — *Driver Stage* uses a constant transition frequency and no junction capacitance (`tools/driver/driver_model.py`). Repeat in SPICE, then sweep a real amplifier's supply current against frequency.
 - [ ] **Marantz 10 nF between the output bases** — *Driver Stage* infers that C720 helps turn-off, and that the 47 pF capacitors stabilize the compound pairs. Test in SPICE.
+- [ ] **Output network details** — inspect the amplifiers: does the Carver really have no output coil, does the Onkyo have a resistor across L601, and is L601 0.8 µH? *Output Networks* relies on the manuals alone.
+- [ ] **Output network model** — `tools/output-network/network_model.py` assumes 0.1 µH for the output stage's rising impedance. Repeat in SPICE, including the Zobel's effect on a single follower.
 - [ ] **Feedback resistor heating** — *Feedback Networks* assumes 100 ppm/°C and 150 °C/W. Replace them with a datasheet's figures.
 - [ ] **Compensation model** — `tools/compensation/compensation_model.py` assumes a 2 MHz output stage and the stray capacitances. Repeat in SPICE, and check the Onkyo's 1.3 MHz crossover, which leaves out strays.
 - [ ] **Purposes of the compensation parts** — *Frequency Compensation* infers why the Marantz and Carver have each network. Test by removing them one at a time in SPICE.

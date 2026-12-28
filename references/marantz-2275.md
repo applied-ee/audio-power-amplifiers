@@ -33,6 +33,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 ## Calculated from the redrawn schematic
 
 - **Gain** — R723 (100 kΩ) and R711 (4.3 kΩ) set 24.3, against 24.5 implied by the ratings. C702 (47 µF) in the lower arm reduces the DC gain to about 1.4, with a corner of 0.8 Hz.
+- **Output network** — L701 (2 µH, parts list page 26) with R738 (2.2 Ω, 2 W) across it. Zobel C710 (0.1 µF) and R739 (10 Ω, 2 W) before the coil, corner 160 kHz.
 - **Offset trimmer** — R741 between R708 and R707 (10 kΩ each) from ±15 V gives about ±1.4 V at the wiper. Through R710 (220 kΩ) it moves the output about ±0.6 V.
 - **Input bias** — R703 (100 kΩ) equals R723, so both bases see the same DC resistance.
 - **Tail current** — about 0.95 mA. R706 has 0.7 V across it, so H702 carries only about 0.2 mA of it. The pair is unbalanced, roughly 80/20.

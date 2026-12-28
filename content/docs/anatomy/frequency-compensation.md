@@ -265,7 +265,7 @@ A capacitive load works against the output stage's own resistance and adds one m
 | With 1 µF | 44° | 24% |
 | With 2 µF | 32° | 38% |
 
-The model's 0.29 Ω of output resistance is a low-frequency value. A real output stage's resistance rises with frequency, so real amplifiers do worse. That is the reason for the output coil, covered in [Output Networks]({{< relref "output-networks" >}}).
+The model's 0.29 Ω of output resistance is a low-frequency value. A real output stage's impedance rises with frequency, so real amplifiers do worse. [Output Networks]({{< relref "output-networks" >}}) adds that rise, and the same amplifier then oscillates with less than 0.4 µF. That is the reason for the output coil.
 
 ### A Slower Transistor
 

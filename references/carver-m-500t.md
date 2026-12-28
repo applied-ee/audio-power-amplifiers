@@ -83,6 +83,10 @@ Read from the schematic, page 13, and the parts list, page 8. Results are *calcu
 - **Resistor types** — R110 and R113 are metal film; nearly all the board's other small resistors are carbon.
 - **DC offset** — no trimmer or servo appears on the schematic. The capacitors keep the DC gain at 1 on the left. The op-amp's own small offset is probably relied on (*inferred*).
 
+## Output network
+
+Read from the schematic, page 14, and the parts lists. No output coil was found on either. Each channel has two Zobel networks of 10 Ω, 2 W (R188 to R191) and 0.047 µF (C139 to C142).
+
 ## Compensation
 
 Read from the schematic, page 13. Left channel. Purposes are *inferred*.
