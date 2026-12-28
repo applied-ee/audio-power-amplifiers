@@ -66,6 +66,14 @@ Read from the schematic, page 13. Left channel.
 - **Setting** — 6 mV ± 1 mV after more than 5 minutes (page 3).
 - **Open** — the thermistor's type, value, and position.
 
+## Driver stage
+
+Read from the schematic, page 13. Left channel.
+
+- **Pre-drivers** — 470 Ω from each emitter to the output, about 2.6 mA (*calculated* from the 1.2 V marking).
+- **Drivers** — Q115 (2SC2591) and Q117 (2SA1111), 68 Ω from each emitter to the output (Self's Type I), about 8.8 mA. Fed from the separate ±74 V supply through 10 Ω, so about 0.65 W each at idle.
+- **Base resistors** — 4.7 Ω for each output device, 56 Ω for each driver.
+
 ## Reported but not supported by the manual
 
 Secondhand descriptions of Carver amplifiers mention three supply tiers. This schematic shows two for the output stage.

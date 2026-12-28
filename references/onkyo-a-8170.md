@@ -47,6 +47,14 @@ Read from the schematic, page 8 of the PDF, and page 4. Results are *calculated*
 - **Trimmer hazard** — it is in the upper arm, so an open wiper raises the bias.
 - **Base voltage** — Q517's base is marked 1.08, which must be −1.08 V.
 
+## Driver stage
+
+Read from the schematic and the parts list, page 10. Results are *calculated*.
+
+- **Pre-drivers** — Q601 (2SC2229) and Q603 (2SA949), joined by R601 (2.2 kΩ), 1.0 mA. 47 pF from base to collector on each.
+- **Drivers** — Q605 (2SC2238) and Q607 (2SA968), joined by R603 (220 Ω), 5.5 mA, about 0.29 W each. C607 (0.1 µF) is the speed-up capacitor. The resistor has no connection to the output (Self's Type II).
+- **Base resistors** — 2.2 Ω for each output device.
+
 ## Input stage
 
 Read from the schematic, page 8 of the PDF. Results are *calculated*.

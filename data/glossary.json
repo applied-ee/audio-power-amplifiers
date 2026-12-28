@@ -374,5 +374,18 @@
     "aliases": [
       "thermistors"
     ]
+  },
+  {
+    "term": "pre-driver",
+    "definition": "A small emitter follower ahead of the driver transistor, which reduces the current taken from the voltage amplification stage.",
+    "anchor": "pre-driver",
+    "aliases": [
+      "pre-drivers"
+    ]
+  },
+  {
+    "term": "speed-up capacitor",
+    "definition": "A capacitor across the resistor shared by the two drivers, which helps pull stored charge out of the output device that is turning off.",
+    "anchor": "speed-up-capacitor"
   }
 ]

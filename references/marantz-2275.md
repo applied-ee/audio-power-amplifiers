@@ -39,6 +39,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - **Local feedback** — R724 (47 kΩ) with C709 (150 pF) runs from the center point to the drive point of H711 and H712, fed through R720 (300 Ω).
 - **Feedback takeoff** — at the center point, before output coil L701.
 - **Bias** — ±0.6 V marked at the driver bases, so 1.2 V: one V<sub>BE</sub> plus the varistor diode H710. R742 is in the lower arm, so an open wiper lowers the bias. C719 (0.1 µF) bridges the network.
+- **Drivers** — R734 and R735 (100 Ω) from each output base to its rail, 0.5 V marked, so 5 mA. C713 and C714 (47 pF) from base to collector. C720 (10 nF) joins the two output bases; purpose not explained.
 - **Zener supplies** — about 21 mA through each of R716 and R717 (1.5 kΩ).
 
 ## Worth teaching
@@ -54,4 +55,4 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - Where are the drivers mounted? The manual couples the bias parts to the output heatsink, while a compound stage wants its sensor on the drivers.
 - What are the S3016R varistor's forward voltage and temperature coefficient?
 - Does the redrawn schematic match the author's unit? It warns that board values may differ.
-- What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare SOA and gain first. The polarity fits: on the redrawn schematic the SJ2518 is PNP and the SJ2517 is NPN, as are the MJ21193 and MJ21194.
+- What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare SOA and gain first. Their guaranteed f<sub>T</sub> is 4 MHz (*published*); the originals' speed is unknown. The polarity fits: on the redrawn schematic the SJ2518 is PNP and the SJ2517 is NPN, as are the MJ21193 and MJ21194.
