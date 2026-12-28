@@ -178,6 +178,8 @@ The same output stage, with sound through it. **Turn the listening volume down f
 - **Heat, base current, frequency, and clipping**, as in the lab above.
 - **The reader's own equipment.** Headphones and loudspeakers add distortion too. Small ones may add more than the balanced setting does.
 
+**Another lab** in [Understanding Distortion]({{< relref "understanding-distortion" >}}#hear-the-difference) compares this fault with clipping.
+
 **Magnified distortion is an exaggeration, for study.** *Distortion in this sound* always gives the true amount.
 
 **A sound file stays on this device.** The browser reads it directly, and nothing is uploaded. Its loudest peak is set to the chosen voltage.

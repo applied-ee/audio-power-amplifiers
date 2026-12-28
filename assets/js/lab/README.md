@@ -23,7 +23,7 @@ What came from `vcs-anim.js`: the registry, the clock with scrubbing, theme colo
 
 ## Sound
 
-`models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.
+`models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. `sound.js` holds the player, the built-in sounds, and the drawings that sound labs share; the shortcode adds it whenever `worklet` is set. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.
 
 The build machine has no sound session, so a real `AudioContext` freezes there. Test the worklet with an `OfflineAudioContext`, and listen on another computer.
 

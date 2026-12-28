@@ -3,6 +3,7 @@
 {{- $page := .Page -}}
 {{- $files := slice "js/lab/core.js" -}}
 {{- range split (.Get "models") " " }}{{ $files = $files | append (printf "js/lab/models/%s.js" .) }}{{ end -}}
+{{- if .Get "worklet" }}{{ $files = $files | append "js/lab/sound.js" }}{{ end -}}
 {{- $files = $files | append (printf "js/lab/labs/%s.js" (.Get "name")) -}}
 {{- range $files -}}
   {{- if not ($page.Store.Get .) -}}

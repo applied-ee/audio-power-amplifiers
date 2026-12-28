@@ -75,11 +75,12 @@
   // What a level-matched comparison needs, from samples spread over a whole recording:
   // the best-fitting plain gain, and what is left after it, relative to the signal.
   function compare(samples, scale, t) {
-    var xx = 0, xy = 0, k, x;
-    for (k = 0; k < samples.length; k++) { x = samples[k] * scale; xx += x * x; xy += x * (x - loss(t, x)); }
-    var gain = xx > 0 ? xy / xx : 1, rr = 0;
-    for (k = 0; k < samples.length; k++) { x = samples[k] * scale; var e = x - loss(t, x) - gain * x; rr += e * e; }
-    return { gain: gain, ratio: gain > 0 && xx > 0 ? Math.sqrt(rr / xx) / gain : NaN };
+    // A least-squares line, y = offset + gain * x. The offset is DC, which is not sound.
+    var n = samples.length, sx = 0, sy = 0, sxx = 0, sxy = 0, k, x, y;
+    for (k = 0; k < n; k++) { x = samples[k] * scale; y = x - loss(t, x); sx += x; sy += y; sxx += x * x; sxy += x * y; }
+    var vx = sxx - sx * sx / n, gain = vx > 0 ? (sxy - sx * sy / n) / vx : 1, offset = (sy - gain * sx) / n, rr = 0;
+    for (k = 0; k < n; k++) { x = samples[k] * scale; var e = x - loss(t, x) - gain * x - offset; rr += e * e; }
+    return { gain: gain, offset: offset, ratio: gain > 0 && vx > 0 ? Math.sqrt(rr / vx) / gain : NaN };
   }
 
   // Power spectrum in dB, where 0 dB is a sine wave with a peak of ref. Length: a power of 2.

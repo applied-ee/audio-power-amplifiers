@@ -21,7 +21,7 @@
         var m = m0.slice();
         for (var k = 0; k < n; k++) {
           for (var j = 0; j < 3; j++) m[j] += ((c.mode === j ? 1 : 0) - m[j]) * 0.002;
-          var x = a[k] / c.volts, y = b[k] / c.volts / c.gain;          // matched in loudness
+          var x = a[k] / c.volts, y = (b[k] - c.offset) / c.volts / c.gain;   // matched in loudness
           var e = (y - x) * c.boost;                                    // the distortion, magnified
           var s = m[0] * x + m[1] * (x + e) + m[2] * e;
           out[i][k] = s > 1.4 ? 1.4 : s < -1.4 ? -1.4 : s;              // nothing gets louder than this

@@ -4,7 +4,7 @@
     python3 make_vectors.py            write vectors.json
     python3 make_vectors.py --check    fail if vectors.json no longer matches the models
 
-The reference is CALCULATED, from tools/architectures/architecture_model.py. Agreement shows
+The reference is CALCULATED, from architecture_model.py and distortion_model.py in tools/. Agreement shows
 that the JavaScript repeats the Python. It does not show that either is a real amplifier.
 """
 import json
@@ -13,8 +13,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "architectures"))
+for folder in ("architectures", "distortion"):
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
+import distortion_model as dm           # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
 STAGES = [(iq, 0.22, 8.0) for iq in (0, 0.01, 0.025, am.VT / 0.22, 0.5)] + [(0.1, 0.1, 4.0), (am.VT / 0.47, 0.47, 8.0)]
@@ -44,6 +46,18 @@ def follower():
     return out
 
 
+def clipping():
+    """Harmonics 1 to 40 of a clipped sine wave: equal rails, then one low rail."""
+    out = []
+    for low, high in ((-45, 45), (-20, 20), (-45, 20)):
+        curve = lambda x: max(low, min(high, dm.clip(45)(x)))
+        for over in (0.1, 0.5, 1, 3, 6):
+            peak = high * 10 ** (over / 20)
+            h = dm.harmonics(curve, peak, 40)
+            out.append({"low": low, "high": high, "over": over, "peak": sig(peak), "harmonics": [sig(v) for v in h], "thd60": sig(100 * dm.thd(curve, peak))})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -56,7 +70,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

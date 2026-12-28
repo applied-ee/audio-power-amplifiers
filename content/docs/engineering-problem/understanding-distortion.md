@@ -189,6 +189,40 @@ This amplifier could honestly be advertised as "100 W at less than 0.01%". At 1 
 
 One caution applies when reading a published graph like this. Many instruments report distortion **plus noise**. A fixed noise level also becomes a larger fraction of a small signal, and produces the same downward slope with no crossover distortion at all. The two are told apart by looking at the harmonics or the leftover waveform.
 
+### Hear the Difference
+
+Clipping and crossover distortion can sound alike, because both put sharp corners in the wave. The volume control tells them apart. **Turn the listening volume down first**, then press *Listen*.
+
+{{< lab name="clipping" models="follower signal shaper limits" worklet="shaper" caption="Calculated live, and heard through whatever is connected to this device." >}}
+**Included:** three places where a wave can be bent. The *input* stage comes before the volume control and has a limit of its own. The *output* stops at its rails. With the bias set to *None*, the output stage is the unbiased one from [Class AB]({{< relref "class-ab" >}}).
+
+**Matched loudness.** The two volume sliders do different jobs. *Volume control* belongs to the modeled amplifier and decides how hard it works. *Listening volume* sets how loud this device plays, and stays the same whatever the amplifier does. The drawing shows the actual output voltage.
+
+**Left out:**
+
+- **Feedback.** It would shrink the crossover distortion. It cannot prevent clipping.
+- **Soft corners and slow recovery.** Real clipping is often a little rounded, and some amplifiers stick to the rail for a moment.
+- **Rails that move.** Real rails sag under load and carry ripple. A real output also stops a volt or more short of its rail.
+- **A steady offset.** One low rail also puts DC on the output. It is removed here, because it is not sound.
+
+**A sound file stays on this device.** Nothing is uploaded.
+{{< /lab >}}
+
+Choose a fault, press *Listen*, and move *Volume control* up and down:
+
+| Fault | 90 V peak asked for | 40 V | 4 V | Turned down, it |
+|-------|---------------------|------|-----|-----------------|
+| [Too much input gain](#lab=clipping&preset=input&source=2), 12 dB over | 42% | 42% | 42% | **Stays the same** |
+| [Turned up too far](#lab=clipping&preset=loud&source=2), ±45 V rails | 18% | None | None | **Disappears** |
+| [One low rail](#lab=clipping&preset=rail&source=2), +20 V | 36% | 13% | None | **Disappears**, but later |
+| [No bias](#lab=clipping&preset=bias&source=2) | 16% | 4.1% | 34% | **Gets worse** |
+
+The values are calculated for the plucked notes. At 90 V, the unbiased stage is clipping as well.
+
+- **Too much input gain** is the one that the volume control cannot cure. The wave was already flat when it reached the control. The cure is a lower output from the source, or the correct input: a line-level source connected to a phono input does this.
+- **[A low rail on one side](#lab=clipping&preset=rail&source=0)** flattens only one half of the wave. In the spectrum, even harmonics appear at 2, 4, and 6 kHz. With [equal rails](#lab=clipping&preset=loud&source=0), only the odd ones do.
+- **On a real amplifier**, this test needs only a volume control and a pair of ears. It suggests where to look first, and the oscilloscope confirms it.
+
 ## Two Tones at Once
 
 Music is never a single sine wave. When two tones pass through a curve, they create harmonics of each and also **sums and differences** of the two. This is intermodulation distortion (IMD).
@@ -290,6 +324,7 @@ An oscilloscope shows clipping and serious crossover distortion, but not much be
 | One peak flattens early | One rail, or one half of the output stage, is weak | Rails, then drivers and output parts on that side |
 | High 2nd harmonic in one channel | Lost symmetry, often an imbalanced input pair | Spectrum of both channels; DC voltages around the input stage |
 | Distortion mostly at high frequencies | Reduced feedback or slew rate, or oscillation | The same level at 1 kHz and 10 kHz; look for fuzz on the trace |
+| The same harshness at every volume setting | An input stage overloaded before the volume control | The source's output level, and whether it is on the right input |
 | Everything distorts, at any level | A failed device, or an incorrect operating point | DC voltages, starting with the rails and output |
 | Distortion comes and goes | A dirty relay or switch contact, or a cracked joint | AC voltage across the closed contact under load |
 

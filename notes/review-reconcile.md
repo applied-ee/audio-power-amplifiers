@@ -157,13 +157,13 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 - [x] **Framework and tests** — `assets/js/lab/core.js`, `tests/labs/`, and a check before every deployment
 - [x] **1. Push-pull handover** — in *Class AB*. Bias, input, emitter resistors, load, currents, distortion, harmonics, and heat
 - [x] **2. Audible distortion** — in *Class AB*. Tones, plucked notes, or the reader's own file, matched in loudness, at 8 times oversampling. Checked in a browser with an offline audio context only, because the build machine has no sound session. The author has since heard it work. No bias was plainly audible as sound switching off and on; 10, 118, and 500 mA sounded the same, which fits distortion 35 to 87 dB below the notes. *Magnify the distortion* was extended because of this.
+- [x] **9. Clipping and harmonics** — in *Understanding Distortion*. Input overload, clipping at the rails, one low rail, and no bias. The lesson: turning the volume down leaves the first the same, removes the second and third, and makes the last worse
 
 **Planned, in the suggested order.** Several ideas share one model, so they are grouped.
 
 - [ ] **3 and 4. VBE multiplier and thermal runaway** — one lab, since the first is the cure for the second. From `tools/bias/bias_model.py` and `tools/thermal/thermal_model.py`. Needs a clock in seconds, not in cycles.
 - [ ] **5 and 6. Reactive loads and the safe operating area** — one lab: the same current and voltage, seen first as waves and then as a path on the safe area. Add the limiter, including the Marantz's. From `tools/loudspeaker-load/`, `tools/devices/`, and `tools/protection/`.
 - [ ] **10. Class G and H rails** — from `tools/architectures/architecture_model.py`. Leads to the Carver.
-- [ ] **9. Clipping and harmonics** — mostly existing parts: add rails that limit to the signal chain. From `tools/distortion/`.
 - [ ] **7 and 8. Miller compensation and the Zobel network** — one loop-stability lab, with a Bode plot beside the step response. From `tools/compensation/` and `tools/output-network/`.
 - [ ] **12 and 13. Supply ripple and power-on sequence** — one supply model over two time scales. From `tools/power-supply/` and `tools/sequencing/`.
 - [ ] **11. Class D** — from `tools/class-d/`. The switching and the audio differ by a factor of hundreds in time, so the drawing needs thought.

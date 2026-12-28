@@ -381,6 +381,15 @@
   color: var(--text-muted);
 }
 
+.lab-warn {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+
+  &:empty {
+    display: none;
+  }
+}
+
 .lab input[type="file"] {
   font: inherit;
   max-width: 100%;
