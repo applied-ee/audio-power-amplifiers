@@ -102,13 +102,21 @@ From Sanken's 2SC3857 and 2SA1493 datasheets (*published*): 200 V, 15 A, 150 W w
 
 This volume covers everything from the volume control's output to the speaker terminals, plus the main supply and protection. The phono stage, input selection, tone, and volume controls wait for a future preamp volume, which is a plan only.
 
+## Grounding
+
+Read from the schematic; which wire takes which path in the chassis has not been checked.
+
+- **Supply** — several separate ground lines leave the reservoir junction on NAPS-2988, two of them named E1 and E2.
+- **Decouplers** — C901 and C902 (220 µF) are not drawn on the line that serves C501, R503, and R507. They return by other lines.
+- **CD input** — L301 (NCH-1119) has one winding in the signal and one in the ground, each with 1 kΩ across it (R347, R345). Probably a common-mode choke (*inferred*).
+
 ## Cooling
 
 One heatsink (A12) with vertical fins is inside the case and carries both channels: Q609 to Q612 in a row, with a bias sensor (Q517, Q518) between each pair (exploded view, page 6). Page 4 asks for a 15 mm gap underneath, no breeze, and about 5 minutes before setting the bias. Worst sine wave into 8 Ω about 69 W of heat per channel (*calculated*, ideal Class B, 52 V).
 
 ## Open questions
 
-- What are the two center-tap diodes for? Measure the DC between the center tap and ground, at idle and with uneven load on the rails.
+- What are the two center-tap diodes for? One possibility is keeping small charging currents out of the ground, so that they pass only from rail to rail (*inferred*). Measure the DC between the center tap and ground, at idle and with uneven load on the rails.
 - Why is the gain from the feedback resistors 1 dB above the gain implied by the ratings?
 - Q511's base is marked 50.7 V with its emitter at 52.3 V, which is too much for one junction, while the mirror's other side is marked 51.5 V. Is 50.7 V a misprint for 51.7 V? Measure it on a working channel.
 - What is the forward voltage of an LTZ-R15 at 2 mA? The marked voltages imply about 1.7 V. No datasheet has been looked for.

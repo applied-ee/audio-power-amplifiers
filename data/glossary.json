@@ -495,5 +495,23 @@
     "aliases": [
       "thermal grease"
     ]
+  },
+  {
+    "term": "star ground",
+    "definition": "A grounding arrangement in which each circuit returns to one common point through its own wire.",
+    "anchor": "star-ground",
+    "aliases": [
+      "star point",
+      "star grounding"
+    ]
+  },
+  {
+    "term": "balanced connection",
+    "definition": "A signal connection that uses two signal wires and a separate shield. The receiver takes the difference between the wires, which rejects noise common to both.",
+    "anchor": "balanced-connection",
+    "aliases": [
+      "balanced connections",
+      "balanced input"
+    ]
   }
 ]
