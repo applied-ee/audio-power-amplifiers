@@ -74,6 +74,16 @@ Read from the schematic, page 13. Left channel.
 - **Drivers** — Q115 (2SC2591) and Q117 (2SA1111), 68 Ω from each emitter to the output (Self's Type I), about 8.8 mA. Fed from the separate ±74 V supply through 10 Ω, so about 0.65 W each at idle.
 - **Base resistors** — 4.7 Ω for each output device, 56 Ω for each driver.
 
+## Compensation
+
+Read from the schematic, page 13. Left channel. Purposes are *inferred*.
+
+- **VAS** — C107 and C109 (100 pF), each with 1 kΩ (R135, R137) in series, from base to collector of each half. C111 and C113 (0.068 µF) bypass the 220 Ω emitter resistors above about 10.6 kHz.
+- **Around the output stage** — C143 (22 pF) from the VAS output to the op-amp's inverting input.
+- **Lead** — C105 (56 pF) across the upper feedback resistor R113 (22 kΩ), corner about 130 kHz.
+- **VAS output to the rails** — C115 and C117 (22 pF).
+- **Op-amp** — R192 (30 kΩ) from its output to its inverting input.
+
 ## Reported but not supported by the manual
 
 Secondhand descriptions of Carver amplifiers mention three supply tiers. This schematic shows two for the output stage.

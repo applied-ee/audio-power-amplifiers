@@ -402,5 +402,28 @@
     "term": "quasi-complementary",
     "definition": "An output stage that uses the same type of output device for both halves, one connected as a follower and the other as a compound pair.",
     "anchor": "quasi-complementary"
+  },
+  {
+    "term": "dominant pole",
+    "definition": "The lowest frequency at which an amplifier's gain starts to fall, set low on purpose so that the gain is gone before other delays matter.",
+    "anchor": "dominant-pole",
+    "aliases": [
+      "dominant poles"
+    ]
+  },
+  {
+    "term": "pole splitting",
+    "definition": "The effect of a Miller capacitor on two poles: the lower moves down in frequency and the higher moves up.",
+    "anchor": "pole-splitting"
+  },
+  {
+    "term": "two-pole compensation",
+    "definition": "A compensation network that lets loop gain fall faster over part of the range, so that more of it remains at audio frequencies.",
+    "anchor": "two-pole-compensation"
+  },
+  {
+    "term": "lead capacitor",
+    "definition": "A small capacitor across the upper feedback resistor. It advances the returning signal at high frequency and restores some phase margin.",
+    "anchor": "lead-capacitor"
   }
 ]

@@ -55,6 +55,10 @@ Read from the schematic and the parts list, page 10. Results are *calculated*.
 - **Drivers** — Q605 (2SC2238) and Q607 (2SA968), joined by R603 (220 Ω), 5.5 mA, about 0.29 W each. C607 (0.1 µF) is the speed-up capacitor. The resistor has no connection to the output (Self's Type II).
 - **Base resistors** — 2.2 Ω for each output device.
 
+## Compensation
+
+C507 (12 pF) from the VAS cascode's output to the VAS base. Crossover about 1.3 MHz (*calculated*, with 18 mS and a gain of 190). C601 and C603 (47 pF each) also load the VAS output, so its 3.2 mA gives about 30 V/µs in one direction, not the 270 V/µs that 12 pF alone suggests. No lead capacitor across R509 was found.
+
 ## Emitter resistors
 
 R619 (0.75 Ω) bridges the two 0.47 Ω resistors. A device conducting alone sees 0.47 Ω in parallel with 1.22 Ω, about 0.34 Ω (*calculated*). Less voltage is lost on peaks. That purpose is *inferred*.

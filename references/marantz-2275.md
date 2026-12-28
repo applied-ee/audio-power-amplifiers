@@ -37,6 +37,7 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - **Tail current** — about 0.95 mA. R706 has 0.7 V across it, so H702 carries only about 0.2 mA of it. The pair is unbalanced, roughly 80/20.
 - **VAS current** — 2.3 V across 100 Ω is 23 mA in each of H711 and H712, about 1.1 W each.
 - **Local feedback** — R724 (47 kΩ) with C709 (150 pF) runs from the center point to the drive point of H711 and H712, fed through R720 (300 Ω).
+- **Compensation** — besides C709: C708 (5 pF) across R723, corner 320 kHz; C707 (220 pF) with R709 (1 kΩ) from H703's collector to the input pair's emitters; C706 (1 nF) with R704 (150 Ω) from H703's base to +15 V; C721 (500 pF) with R745 (560 Ω) from the VAS output to ground. C709 starts at the output, so that loop includes the output stage. Purposes are *inferred*.
 - **Feedback takeoff** — at the center point, before output coil L701.
 - **Bias** — ±0.6 V marked at the driver bases, so 1.2 V: one V<sub>BE</sub> plus the varistor diode H710. R742 is in the lower arm, so an open wiper lowers the bias. C719 (0.1 µF) bridges the network.
 - **Idle setting** — 10 mV is right for a compound stage. The model in `tools/output-stage/` puts the flattest gain near 3 to 4 mV, and 25 mA is comfortably enough. The 26 mV rule for followers does not apply.
