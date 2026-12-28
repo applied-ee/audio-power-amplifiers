@@ -163,7 +163,19 @@ A typical sign is supply current that climbs when a high-frequency sine wave is 
 
 An unbiased stage is rare in hi-fi, but it appears where efficiency or simplicity matters more than low distortion: small intercoms, sirens, motor drives, and some op-amp boosters.
 
-The name also causes confusion. Some authors, notably Douglas Self, use "Class B" for a stage biased to the point of smoothest handover, and keep "AB" for one biased beyond it. By conduction angle, both are Class AB, because each device conducts for slightly more than half a cycle. This book uses the conduction-angle meaning: **Class B has no useful standing current, and Class AB has some.**
+## Two Meanings of "Class B"
+
+The name causes confusion, because two definitions are in use. Douglas Self's is based on *distortion*. What Self calls "my definition of Class-B" is the one bias voltage at which the two output devices overlap most smoothly, and so make the least crossover distortion. With more bias than that, the stage becomes Class AB (*published*).
+
+This book's is based on *conduction angle*: **Class B has no useful standing current, and Class AB has some.**
+
+| Bias, in the running example | This book | Self |
+|------|-----------|------|
+| None | Class B | Below Class B: underbiased |
+| About 26 mV across each emitter resistor, 118 mA | Class AB, at its best setting | **Class B** |
+| Much more, such as 500 mA | Class AB, with too much bias | **Class AB** |
+
+So a stage that Self would call Class AB is one that this book would call *over*biased. Both books want the same setting. The bias table in [Class AB]({{< relref "class-ab" >}}) shows why: at 10 W and above, 500 mA gives more distortion than 118 mA. Only the names differ.
 
 ## When an Amplifier Becomes Class B by Accident
 
@@ -190,4 +202,4 @@ The gap is about 1.2 V wide, half for each device. If something held the two bas
 
 ## Sources
 
-- Terminology, not yet reviewed for this page: Douglas Self, *Audio Power Amplifier Design*
+- Douglas Self, *Audio Power Amplifier Design*, 6th edition, for the definitions of Class B and Class AB

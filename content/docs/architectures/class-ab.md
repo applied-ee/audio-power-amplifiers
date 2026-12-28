@@ -274,4 +274,5 @@ There are two ways out. One is to stop using the output devices as variable resi
 - *Onkyo Service Manual, Integrated Stereo Amplifier Model A-8170*, 120 V schematic
 - *Carver M-500t Power Amplifier Service Manual*, idle adjustment
 - Renesas 2SK1058, Exicon ECX10N20, and Intersil IRFP240 datasheets, transfer curves; linked from [Semiconductor Devices]({{< relref "semiconductor-devices" >}})
-- Further reading, not yet reviewed for this page: Bernard M. Oliver, "Distortion in Complementary-Pair Class-B Amplifiers," *Hewlett-Packard Journal*, 1971; and Douglas Self, *Audio Power Amplifier Design*
+- Further reading, not yet reviewed for this page: Bernard M. Oliver, "Distortion in Complementary-Pair Class-B Amplifiers," *Hewlett-Packard Journal*, 1971
+- Douglas Self, *Audio Power Amplifier Design*, 6th edition, for its different use of the names, explained in [Class B]({{< relref "class-b" >}})

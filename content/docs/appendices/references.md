@@ -12,7 +12,7 @@ Primary sources come first where they are available: semiconductor application n
 
 | Author | Book |
 |--------|------|
-| Douglas Self | *Audio Power Amplifier Design* |
+| Douglas Self | *Audio Power Amplifier Design*, 6th edition |
 | Bob Cordell | *Designing Audio Power Amplifiers* |
 | Morgan Jones | *Valve Amplifiers* |
 | Paul Horowitz and Winfield Hill | *The Art of Electronics* |

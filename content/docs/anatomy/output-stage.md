@@ -248,7 +248,16 @@ Self published SPICE results for the first three topologies with a ±40 V input.
 
 The first two rows use the flattest-gain bias, as Self did.
 
-One result does **not** agree. Self measured about 1.9 times less distortion with doubled output devices, and the model shows much less improvement. It drives the stage from a perfect voltage source, so it misses the strain that falling gain puts on the VAS. The measurement carries more weight.
+One result does **not** agree. Self measured about 1.9 times less distortion with doubled output devices, and the model shows much less improvement. It drives the stage from a perfect voltage source, so it misses the strain that falling gain puts on the stages before it.
+
+A complete amplifier should show that strain. The [Class AB design]({{< relref "designing-a-class-ab-amplifier" >}}) was simulated with one output pair and with two:
+
+| Distortion with one pair, divided by distortion with two | 1 kHz | 10 kHz | 20 kHz |
+|---|---|---|---|
+| 100 W into 8 Ω | 1.5 | 2.1 | 2.6 |
+| 80 W into 4 Ω | 1.4 | 2.3 | 2.3 |
+
+*Simulated*, with feedback, and 26 mV across every emitter resistor. **Self's measured 1.9 falls in the middle of these.** The benefit is real, and it comes mostly from the driver and VAS having less to do.
 
 ### What the Model Teaches
 

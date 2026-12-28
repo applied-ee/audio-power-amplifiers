@@ -322,6 +322,19 @@ def t_limiter():
         print(f"  {c}; coil {'2 uH' if k else 'none'}; slope {'4.7k' if st else '6.6k'}; limiter transistors at {h if h is not None else 'default'}:", r)
 
 
+def t_pairs():
+    """One output pair against two, at 26 mV across each emitter resistor. The limiter is
+    disconnected, since with one pair it would act at half the current."""
+    amp = open(NETLIST).read().split("\n")
+    off = lambda *names: tuple((x, "* " + x) for n in names for x in amp if x.startswith(n + " "))
+    sets = {"two pairs": off("Q17", "Q18"), "one pair": off("Q17", "Q18", "Q14", "Q16")}
+    bias = dict(zip(sets, pool(lambda k: set_bias(swap=sets[k]), sets)))
+    jobs = [(z, w, f, k) for z, w in ((8, 100), (4, 80)) for f in (1e3, 1e4, 2e4) for k in sets]
+    got = pool(lambda j: thd(math.sqrt(j[0] * j[1]) / 28.29, j[2], load=f"RL spk 0 {j[0]}", swap=sets[j[3]], RBIAS=bias[j[3]])[0], jobs)
+    for j, two, one in zip(jobs[::2], got[::2], got[1::2]):
+        print(f"  {j[0]} ohm, {j[1]} W, {j[2]:.0f} Hz: two pairs {two:.5f} %, one pair {one:.5f} %, ratio {one / two:.2f}")
+
+
 def t_heat():
     """Power from the supply less power in the load, one channel, 1 kHz, 8 ohm."""
     def one(watts):
