@@ -19,12 +19,12 @@ From the manual's circuit description (pages 5 and 6) and parts list (pages 26 a
 
 | Stage | What is there |
 |-------|---------------|
-| Input | Bipolar differential pair (2SC1327), coupled through a capacitor |
+| Input | Bipolar differential pair (2SC1327, grade T or U), coupled through a 1 µF film capacitor (C701); output from the collector of H702 |
 | VAS | 2SA721 fed from one side of the pair |
 | Bias | Adjustable transistor circuit with a varistor, thermally coupled to the output heatsink |
 | Pre-driver and driver | 2SA794/2SC1567, then 2SD382/2SB537 |
 | Output | One complementary pair of socketed power transistors, SJ2518/SJ2517 |
-| DC offset | Trimmer, adjusted for zero at the speaker terminals |
+| DC offset | 2 kΩ trimmer (R741), adjusted for zero at the speaker terminals |
 | Protection | Discrete limiter that removes drive to keep the output stage in its safe area; separate discrete circuit for the speaker relay, with a 3 to 5 second delay |
 | Supply | 2 × 13,000 µF reservoirs, 55 V rated; bridge H005; 5 A mains fuse; a regulated supply set to 35 V. R002 and R003 (2.2 kΩ, 2 W) may be bleeders |
 
@@ -41,4 +41,5 @@ The idle setting agrees with the parts list: 10 mV across R740 (0.2 + 0.2 Ω) is
 - What are the rail voltages?
 - The manual describes the output transistors' collectors as the center point. Is the output stage a compound (Sziklai) arrangement? Confirm on the schematic.
 - What loads the VAS?
+- What supplies the input pair's tail current, and what loads its collectors?
 - What modern devices suit the original output and bias parts? One search found no datasheet for the SJ2518 or SJ2517. Forum posts suggest the MJ21193 and MJ21194; unverified, so compare polarity, SOA, and gain first.

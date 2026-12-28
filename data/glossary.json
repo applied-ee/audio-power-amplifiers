@@ -296,5 +296,36 @@
     "term": "transition frequency",
     "definition": "The frequency at which a transistor's current gain has fallen to one. It indicates how quickly the device can respond.",
     "anchor": "transition-frequency"
+  },
+  {
+    "term": "tail current",
+    "definition": "The fixed total current shared by the two sides of a differential pair. It limits how fast the amplifier's output can move.",
+    "anchor": "tail-current"
+  },
+  {
+    "term": "current mirror",
+    "definition": "Two transistors arranged so that one side's current is copied to the other. Often the load of a differential pair.",
+    "anchor": "current-mirror"
+  },
+  {
+    "term": "emitter degeneration",
+    "definition": "A resistor in series with an emitter, which trades transconductance for a straighter response.",
+    "anchor": "emitter-degeneration"
+  },
+  {
+    "term": "common-mode rejection",
+    "definition": "How well a differential stage ignores a signal that is the same at both inputs.",
+    "anchor": "common-mode-rejection",
+    "aliases": [
+      "CMRR"
+    ]
+  },
+  {
+    "term": "cascode",
+    "definition": "A second transistor placed above another to hold its voltage steady, shielding it from high voltage and signal swing.",
+    "anchor": "cascode",
+    "aliases": [
+      "cascodes"
+    ]
   }
 ]

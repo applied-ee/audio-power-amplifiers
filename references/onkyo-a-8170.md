@@ -36,6 +36,15 @@ Component values are read from the schematic; results are *calculated*.
 - **Feedback takeoff** — before output coil L601, so the coil, relay, and speaker switch are outside the loop.
 - **Idle current** — the 7.5 mV test voltage is across R615 (0.47 Ω), and R619 (0.75 Ω) bridges both emitter resistors. Together they imply about 36 mA in the output pair.
 
+## Input stage
+
+Read from the schematic, page 8 of the PDF. Results are *calculated*.
+
+- **Tail** — Q509 with 430 Ω, about 4.2 mA. About 0.28 mA of it biases the cascodes through R517 (56 kΩ) and R515 (22 kΩ), leaving nearly 2 mA for each JFET.
+- **Cascodes** — Q503 and Q505 hold the drains at 5.8 V. Their bias follows the JFET sources. The 2SK389 is rated 50 V and the rail is marked 52.3 V.
+- **Input** — R501 (1 kΩ) and C501 (68 pF), with R503 (1 MΩ) to ground.
+- **Servo range** — ±4 V through R511, equal to R509, moves the output by ±4 V, or 21 mV at the input. The 2SK389's largest mismatch is 20 mV (*published*).
+
 ## Power supply
 
 Read from the 120 V schematic and the parts list, page 11.
@@ -64,4 +73,5 @@ This volume covers everything from the volume control's output to the speaker te
 
 - What are the two center-tap diodes for? Measure the DC between the center tap and ground, at idle and with uneven load on the rails.
 - Why is the gain from the feedback resistors 1 dB above the gain implied by the ratings?
+- Q511's base is marked 50.7 V with its emitter at 52.3 V, which is too much for one junction, while the mirror's other side is marked 51.5 V. Is 50.7 V a misprint for 51.7 V? Measure it on a working channel.
 - What is the loop gain, and which parts besides the 12 pF VAS capacitor shape it?

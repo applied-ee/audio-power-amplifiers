@@ -25,6 +25,10 @@ The two volumes should agree. Neither side of these has been changed yet.
   - `ee-notebook`, *Class AB Output Stage* → *What It Solves*, says it is gone.
   - This book, *Class AB* → *How Much Current?*, shows a remainder at any practical bias, which feedback then reduces.
   - **Proposed:** soften the `ee-notebook` wording.
+- [ ] **Is a JFET input more linear?**
+  - `ee-notebook`, *Refining Linear Amplifiers* → *Input JFET Devices*, says JFETs give lower distortion in the input stage.
+  - This book, *Input Stage* → *Is a JFET More Linear?*, agrees only against a plain bipolar pair. At equal transconductance, a bipolar pair with emitter resistors is a little better (*calculated*), and Self argues the same.
+  - **Proposed:** qualify the `ee-notebook` wording.
 
 ## Check on the bench or in simulation
 
@@ -35,6 +39,7 @@ The two volumes should agree. Neither side of these has been changed yet.
 - [ ] **Onkyo center-tap diodes** — their purpose, and the link to the 1.2 V rail difference, are inferred in *Power Supplies*
 - [ ] **Marantz bleeders** — whether R002 and R003 are across the reservoirs. Needs the missing schematic.
 - [ ] **Device curves** — values in *Semiconductor Devices* were read by eye from datasheet graphs. Repeat the drive, gain, and SOA figures with SPICE models, then on the bench with loose parts.
+- [ ] **Input stage model** — steering, slew rate, distortion, and noise in *Input Stage* assume ideal devices, mirror, and VAS. Repeat in SPICE, then on a breadboard.
 
 ## Sources to read
 
@@ -54,6 +59,7 @@ Cited from general knowledge and marked "not yet reviewed" on the page. Read eac
 - [ ] **Where each class is used** — the closing sections of *Class B* and *Class G and H*
 - [ ] **Tube amplifiers** — the damping factor of 4, distortion behavior, no-load damage, and fault table in *Alternative Architectures* are general knowledge. A tube maker's datasheet and a repair text would settle most of it.
 - [ ] **Reservoir replacement advice and the switch-mode section** — in *Power Supplies*, from general knowledge. The core comparison assumes 1.2 T and 0.2 T.
+- [ ] **Input-stage repair advice** — the reverse base-emitter damage, the symptom table, and the 2SK389 counterfeit warning in *Input Stage* are general knowledge.
 
 ## Decisions to confirm
 
