@@ -615,5 +615,21 @@
     "definition": "A smooth fade applied to both ends of a sample before a Fourier transform, to hide the jump where the ends meet.",
     "anchor": "hann-window",
     "aliases": []
+  },
+  {
+    "term": "measurement uncertainty",
+    "definition": "The range around a reading within which the true value is expected to lie.",
+    "anchor": "measurement-uncertainty",
+    "aliases": [
+      "measurement uncertainties"
+    ]
+  },
+  {
+    "term": "loopback test",
+    "definition": "Connecting a measuring system's output to its own input, to find the distortion and noise it adds by itself.",
+    "anchor": "loopback-test",
+    "aliases": [
+      "loopback"
+    ]
   }
 ]

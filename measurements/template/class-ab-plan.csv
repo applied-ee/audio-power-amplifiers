@@ -1,0 +1,25 @@
+# Test plan for the Class AB reference design, one channel. Copy this file; do not fill it in here.
+# "predicted" is SIMULATED (simulations/class-ab), typical devices, ideal wiring. No reading here is real.
+# Limits come from the design's requirements, or are blank. uncertainty_pct is the bench's own, expanded (k = 2).
+# Amplifier: ; serial: ; channel: ; date: ; mains V: ; air C: ; warm-up min: ; load ohm, measured: ; analyzer: ; loopback THD+N %:
+id,test,unit,predicted,low,high,uncertainty_pct,readings,file,notes
+1,Output DC offset warm,mV,-3,-25,25,,,,
+2,Across each 0.22 ohm warm,mV,26,20,35,,,,
+3,Heatsink at idle above air,C,13,,,,,,0.5 C/W assumed
+4,Gain at 1 kHz 1 W,V/V,28.29,,,,,,
+5,Response at 20 Hz re 1 kHz,dB,-0.13,-0.5,0.5,,,,
+6,Response at 20 kHz re 1 kHz,dB,-0.02,-0.5,0.5,,,,
+7,Noise input shorted 20 Hz-20 kHz,uV,27,,283,,,,limit is 100 dB below 100 W
+8,THD+N 1 W 1 kHz 20 kHz band,%,0.00097,,0.01,,,,mostly noise
+9,THD+N 10 W 1 kHz 20 kHz band,%,0.00055,,0.01,,,,
+10,THD 10 W 20 kHz 80 kHz band,%,0.0037,,0.01,,,,
+11,Output impedance 1 kHz,mohm,12.9,,,,,,1 A driven in
+12,Output impedance 20 kHz,mohm,257,,,,,,mostly the coil
+13,Heatsink at 12.5 W above air,C,24,,,,,,
+14,THD+N 100 W 1 kHz 20 kHz band,%,0.0021,,0.01,,,,
+15,THD 100 W 20 kHz 80 kHz band,%,0.0064,,0.01,,,,
+16,19+20 kHz product at 1 kHz,dB,-114,,,,,,below both tones together
+17,Power at 0.1 % THD 8 ohm,W,124,100,,,,,rails held at 47.1 V
+18,Heatsink at 50 W above air,C,31,,,,,,
+19,Repeat of test 2,mV,26,20,35,,,,
+20,Repeat of test 9,%,0.00055,,0.01,,,,

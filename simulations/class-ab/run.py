@@ -334,6 +334,57 @@ def t_trimmer():
         print(f"  {r}: {vre(RBIAS=r) / .22 * 1e3:.0f}")
 
 
+LEVELS = (0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 60, 100, 112, 118, 122, 126, 132)
+NOISE = 27e-6                                # volts at the output, 20 Hz to 20 kHz, from t_response
+
+
+def level():
+    """Distortion at 1 kHz against power, with and without the noise in a 20 kHz bandwidth."""
+    d = pool(lambda w: thd(math.sqrt(w * 8) / 28.29, 1e3)[0], LEVELS)
+    return [(w, x, math.hypot(x, 100 * NOISE / math.sqrt(8 * w))) for w, x in zip(LEVELS, d)]
+
+
+def t_level():
+    print("  W into 8 ohm at 1 kHz, THD %, THD+N % (20 kHz bandwidth); rails 47.1 V")
+    for r in level():
+        print("  ", *(f"{x:.5g}" for x in r))
+
+
+def t_band():
+    """The same amplifier through different measuring bandwidths."""
+    for f in (1e4, 2e4):
+        _, h = thd(1, f)
+        for b in (20e3, 80e3, 400e3):
+            n = [x for k, x in enumerate(h[1:], 2) if k * f <= b]
+            print(f"  {f / 1e3:.0f} kHz, 100 W, harmonics to {b / 1e3:.0f} kHz: {100 * math.sqrt(sum(x * x for x in n)) / h[0]:.5f} %")
+
+
+def t_zout():
+    """Output impedance, by driving 1 A of AC into the terminal."""
+    for where, node in (("at the loudspeaker terminal", "spk"), ("before the coil", "out")):
+        _, r = ng(QUICK, f"ac dec 20 20 20k\nwrdata OUT v({node})", load=f"RL spk 0 1meg\nIt 0 {node} dc 0 ac 1")
+        for f in (20, 1e3, 2e4):
+            x = min(r, key=lambda q: abs(math.log(q[0] / f)))
+            z = abs(complex(x[1], x[2]))
+            print(f"  {where}, {f:.0f} Hz: {z * 1e3:.2f} mohm, damping factor into 8 ohm {8 / z:.0f}")
+
+
+def t_imd():
+    """19 and 20 kHz, equal, with the same peak voltage as a 100 W sine."""
+    a = math.sqrt(2) / 2
+    _, rows = ng(FINE, "tran 25n 3m 0 25n\nwrdata OUT v(spk)", rail=FULL_RAIL, src=f"Vin in x sin(0 {a} 19000)\nVin2 x 0 sin(0 {a} 20000)")
+    w, k = [], 0
+    for m in range(16384):
+        x = 2e-3 + 1e-3 * m / 16384
+        while rows[k + 1][0] < x and k < len(rows) - 2:
+            k += 1
+        p, q = rows[k], rows[k + 1]
+        w.append(p[1] + (x - p[0]) / (q[0] - p[0]) * (q[1] - p[1]))
+    h = harmonics(settle(w), 60)
+    ref = h[18] + h[19]
+    print("  19 + 20 kHz, products in dB below both tones together, kHz:", {n: round(db(h[n - 1] / ref)) for n in (1, 2, 17, 18, 21, 22, 38, 39, 40)})
+
+
 # --- Figures -------------------------------------------------------------
 
 BLUE, RED, GREEN, GREY = "#2563eb", "#dc2626", "#16a34a", "#64748b"
@@ -375,6 +426,18 @@ def f_thd():
         b += [path(pts, c), text(pts[-1][0] + 8, pts[-1][1] + dy, lab, fill=c)]
     b.append(text(70, 24, "Distortion", extra=' font-weight="bold"'))
     frame(610, 278, "Simulated distortion against frequency at 1 and 100 watts", b)
+
+
+def f_level():
+    x = lambda w: 80 + (math.log10(w) + 2) / 4.3 * 420
+    y = lambda d: 40 + (-1 - math.log10(d)) / 3 * 220
+    r = [v for v in level() if v[1] < 1]
+    b = [f'<path d="M80 {y(d):.0f}H500" opacity="0.25"/>' + text(72, y(d) + 4, s, "end") for d, s in ((.1, "0.1%"), (.01, "0.01%"), (.001, "0.001%"), (.0001, "0.0001%"))]
+    b += [f'<path d="M{x(w):.0f} 40V260" opacity="0.12"/>' + text(x(w), 278, s, "middle") for w, s in ((.01, "10 mW"), (.1, "100 mW"), (1, "1 W"), (10, "10 W"), (100, "100 W"))]
+    b += [path([(x(w), max(40, y(d))) for w, d, _ in r if d > 1e-4], BLUE), path([(x(w), max(40, y(d))) for w, _, d in r], RED)]
+    b += [text(x(.05), y(.013), "THD+N: distortion and noise", fill=RED), text(x(3), y(.00018), "THD: distortion only", fill=BLUE), text(x(105), 30, "Clipping", "middle")]
+    b.append(text(80, 24, "1 kHz into 8 Ω", extra=' font-weight="bold"'))
+    frame(560, 288, "Predicted distortion and noise against power", b)
 
 
 def f_short():
