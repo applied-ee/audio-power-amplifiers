@@ -156,7 +156,7 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 
 - [x] **Framework and tests** — `assets/js/lab/core.js`, `tests/labs/`, and a check before every deployment
 - [x] **1. Push-pull handover** — in *Class AB*. Bias, input, emitter resistors, load, currents, distortion, harmonics, and heat
-- [x] **2. Audible distortion** — in *Class AB*. Tones, plucked notes, or the reader's own file, matched in loudness, at 8 times oversampling. Checked in a browser with an offline audio context only, because the build machine has no sound session. **Still to do: listen on a real computer and a phone.**
+- [x] **2. Audible distortion** — in *Class AB*. Tones, plucked notes, or the reader's own file, matched in loudness, at 8 times oversampling. Checked in a browser with an offline audio context only, because the build machine has no sound session. The author has since heard it work. No bias was plainly audible as sound switching off and on; 10, 118, and 500 mA sounded the same, which fits distortion 35 to 87 dB below the notes. *Magnify the distortion* was extended because of this.
 
 **Planned, in the suggested order.** Several ideas share one model, so they are grouped.
 

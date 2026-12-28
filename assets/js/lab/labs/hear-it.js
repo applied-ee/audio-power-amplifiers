@@ -59,6 +59,7 @@
       { id: "iq", label: "Quiescent current" },
       { id: "power", label: "Power of the loudest peak", hint: "As a sine wave of that peak, into 8 ohms" },
       { id: "dist", label: "Distortion in this sound", hint: "Everything except the signal, compared with the signal, over the whole sound" },
+      { id: "heard", label: "Distortion as played", hint: "After any magnification" },
       { id: "loss", label: "Level lost, then restored", hint: "The comparison is matched in loudness, so this is not heard" },
     ],
     height: function (w) { return w < 560 ? 560 : 300; },
@@ -71,11 +72,12 @@
       r.match = Math.max(0.1, c.gain);           // never restore more than 20 dB
       return r;
     },
-    read: function (r) {
-      var d = 100 * r.ratio;
+    read: function (r, p) {
+      var d = 100 * r.ratio, percent = function (x) { return x < 0.001 ? "below 0.001%" : x < 100 ? x.toPrecision(2) + "%" : "over 100%"; };
       return {
         iq: eng(r.iq, "A", 3, 1e-6), power: eng(r.volts * r.volts / 16, "W", 3),
-        dist: r.gain < 0.01 ? "almost no output" : (d < 0.001 ? "below 0.001%" : d.toPrecision(2) + "%") + (d > 0 ? ", " + String(Math.round(20 * Math.log10(r.ratio))).replace("-", "−") + " dB" : ""),
+        dist: r.gain < 0.01 ? "almost no output" : percent(d) + (d > 0 ? ", " + String(Math.round(20 * Math.log10(r.ratio))).replace("-", "−") + " dB" : ""),
+        heard: p.mode === 0 ? "none: this is the input" : p.mode === 2 ? "nothing else is played" : p.boost > 1 ? percent(d * p.boost) + ", exaggerated" : "as above",
         loss: (20 * Math.log10(Math.max(r.gain, 1e-4))).toFixed(1).replace("-", "−") + " dB",
       };
     },
@@ -163,12 +165,12 @@
       var x = f.clean, n0 = 1, span = [160, 1440, 720, 720][p.source];
       while (n0 < x.length - span - 1 && !(x[n0 - 1] <= 0 && x[n0] > 0)) n0++;
       if (n0 >= x.length - span - 1) n0 = 0;
-      var a = x.subarray(n0, n0 + span + 1), b = f.amp.subarray(n0, n0 + span + 1).map(function (v) { return v / r.match; }), top = 1e-3;
+      var a = x.subarray(n0, n0 + span + 1), many = p.mode === 0 ? 1 : p.boost, top = 1e-3;
+      var d = a.map(function (v, j) { return (f.amp[n0 + j] / r.match - v) * many; }), b = a.map(function (v, j) { return v + (p.mode === 1 ? d[j] : d[j] / many); });
       for (var k = 0; k < a.length; k++) top = Math.max(top, Math.abs(a[k]), Math.abs(b[k]));
-      var d = a.map(function (v, j) { return (b[j] - v) * p.boost; });
       var show = p.mode === 2 ? [{ y: d, color: C.red, name: "distortion" }] : [];
       g.plot({ x: 0, y: 0, w: wide, h: high }, { title: "Waveform", note: eng(span / r.src.rate, "s", 2) + " across, matched in level", lo: -1.15 * top, hi: 1.15 * top, unit: "V", from: 0, to: 1 - 1.5 / a.length, phase: -1,
-        series: [{ y: a, color: C.muted, dash: [5, 4], width: 1.4, name: "input" }, { y: b, color: C.green, name: "amplifier" }].concat(show) });
+        series: [{ y: a, color: C.muted, dash: [5, 4], width: 1.4, name: "input" }, { y: b, color: C.green, name: p.mode === 1 && many > 1 ? "amplifier, distortion ×" + many : "amplifier" }].concat(show) });
       spectra(g, narrow ? { x: 0, y: 292, w: wide, h: 262 } : { x: wide + 24, y: 0, w: wide, h: high }, r, f, p);
     },
   });
@@ -206,9 +208,9 @@
       }
       g.line(pts, { color: color, width: width });
     }
-    var amp = f.amp.map(function (v) { return v / r.match; });
-    if (p.mode === 2) trace(amp.map(function (v, k) { return (v - f.clean[k]) * p.boost; }), C.red, 1.6);
-    else trace(amp, C.green, 1.6);
+    var many = p.mode === 0 ? 1 : p.boost, d = f.amp.map(function (v, k) { return (v / r.match - f.clean[k]) * many; });
+    if (p.mode === 2) trace(d, C.red, 1.6);
+    else trace(d.map(function (v, k) { return v + f.clean[k]; }), C.green, 1.6);
     trace(f.clean, C.muted, 1.1);
     g.text("input", left + w - 5, top + 12, { size: 11, align: "right", color: C.muted });
     g.text(p.mode === 2 ? "distortion alone" : "amplifier", left + w - 38, top + 12, { size: 11, align: "right", color: p.mode === 2 ? C.red : C.green });

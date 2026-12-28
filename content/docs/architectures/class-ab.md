@@ -178,16 +178,28 @@ The same output stage, with sound through it. **Turn the listening volume down f
 - **Heat, base current, frequency, and clipping**, as in the lab above.
 - **The reader's own equipment.** Headphones and loudspeakers add distortion too. Small ones may add more than the balanced setting does.
 
+**Magnified distortion is an exaggeration, for study.** *Distortion in this sound* always gives the true amount.
+
 **A sound file stays on this device.** The browser reads it directly, and nothing is uploaded. Its loudest peak is set to the chosen voltage.
 {{< /lab >}}
 
-Things to listen for:
+**What to expect.** With no bias, the fault is obvious. Between the other three settings, there may be **no difference to hear**, and that is a real result. For the plucked notes at a 4 V peak:
 
-1. **[Plucked notes with no bias](#lab=hear-it&preset=none&source=2).** Each note starts rough and then breaks up as it fades, because the gap stays the same size while the note shrinks.
+| Bias | Distortion | Compared with the notes |
+|------|------------|--------------------------|
+| None | 34% | 9 dB quieter |
+| 10 mA | 1.8% | 35 dB quieter |
+| 118 mA | 0.08% | 62 dB quieter |
+| 500 mA | 0.005% | 87 dB quieter |
+
+Added sound that weak is easily covered by the notes themselves, by the room, or by the loudspeaker's own distortion. The first 10 mA probably do nearly all of the audible work (*inferred*). The rest of the improvement shows on instruments, with difficult sounds, and as room for faults and temperature changes. *Magnify the distortion* makes it possible to compare the settings by ear.
+
+1. **[Plucked notes with no bias](#lab=hear-it&preset=none&source=2).** The sound switches off and on. Nothing passes until the input is about 0.6 V from zero, so only the larger peaks get through. As each note fades, less and less of it does.
 2. **[The same, much louder](#lab=hear-it&preset=none&source=2&level=0).** At a 40 V peak the gap matters less. Crossover distortion hides from loud tests.
-3. **[Only 10 mA of bias](#lab=hear-it&preset=under&source=2).** Most of the roughness is gone.
-4. **[The distortion alone](#lab=hear-it&preset=under&source=2&mode=2&boost=10), ten times larger.** This is what the 10 mA stage adds to the music. The balanced setting needs more magnification still.
-5. **Any favorite recording.** Choose a file, start with no bias, and move the bias slider slowly up.
+3. **[10 mA, with the distortion magnified 10 times](#lab=hear-it&preset=under&source=2&boost=10).** Now press *Balanced* and *Overbiased* while it plays.
+4. **[The distortion alone, 10 times larger](#lab=hear-it&preset=under&source=2&mode=2&boost=10).** This is what the 10 mA stage adds to the music. The balanced setting is 27 dB quieter.
+5. **[Overbiased against balanced, at full level](#lab=hear-it&preset=over&source=2&level=0&mode=2&boost=100).** At a 40 V peak the order reverses, and 500 mA is the worse of the two.
+6. **Any favorite recording.** Choose a file, start with no bias, and move the bias slider slowly up. Note the voltage at which the roughness can no longer be heard, and compare it with the balanced setting, 1.26 V.
 
 **Do real transistors agree?** The first table above assumes ideal ones. The same test was repeated in SPICE with onsemi's MJL3281A and MJL1302A models, adjusted for temperature behavior (*simulated*):
 
