@@ -30,6 +30,8 @@ Most labs calculate a whole result when a control changes. `labs/runaway.js` ins
 
 A linear circuit needs no time step. `models/loop.js` writes the closed loop as one ratio of polynomials, finds its roots, and adds up the terms. The roots also decide whether the loop oscillates. Do not use the phase margin for that: a few settings break its rule, and the tests list them.
 
+A sequence that always ends can be worked out whole in `compute()`, even at 450,000 steps. `labs/power-on.js` does this, so its nine seconds can be scrubbed and its numbers are complete at once. Run live, as `labs/runaway.js` does, only when the reader has to change things along the way.
+
 ## Sound
 
 `models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. `sound.js` holds the player, the built-in sounds, and the drawings that sound labs share; the shortcode adds it whenever `worklet` is set. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.

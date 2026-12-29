@@ -353,6 +353,31 @@ The model leaves out:
 
 A SPICE version has not been made yet.
 
+### Try It: Load the Supply
+
+The reservoir is drawn as the water tower from the start of this page. Its level is the rail voltage, and the dashed line is what the output needs.
+
+{{< lab name="supply" models="supply" caption="Calculated live, for one split supply on 60 Hz mains. The drawing runs in slow motion: 50 ms takes 8 seconds." >}}
+**Included:** winding resistance, a fixed 0.8 V for each diode, and the resistance of the reservoirs. The output stage keeps 2 V for itself and clips cleanly. The load draws what the output really delivers, so a clipped output draws less.
+
+**Left out:** the same items as in the list above, and three more:
+
+- **The idle current**, so the rails do not sag at all in silence.
+- **The amplifier's rejection of ripple.** The lab shows ripple on the rail, not hum in the loudspeaker.
+- **Heating.** "Too much for long" means more than the winding's rated current. Brief peaks above it are normal.
+
+**Assumed:** a worn-out reservoir has a tenth of its capacitance and 0.3 Ω of internal resistance. Both channels play the same signal.
+{{< /lab >}}
+
+1. **[Ask for 100 W](#lab=supply&preset=ask).** The rail falls from 45 V to an average of 38.7 V, and the output clips at 94 W. Turn *Output wanted* down to 36 V, and it is clean again, at 81 W.
+2. **[Try to fix it with capacitance](#lab=supply&preset=ask&cap=4.672).** With 47,000 µF, ripple drops from 1.1 V to 0.4 V. The sag stays at 6.3 V, and the output still clips.
+3. **[Fix it with a transformer](#lab=supply&preset=big).** The higher voltage and lower resistance give a clean 100 W. The pulses are now taller and narrower: 9 A for 27% of the time. Now [play both channels](#lab=supply&preset=big&both=1). It is still clean, but the winding carries 6 A and is rated for 4.3 A.
+4. **[Play a low note on small reservoirs](#lab=supply&preset=small&freq=20).** At 20 Hz, one half cycle outlasts the reservoir. The rail swings by 15 V, following the music. At 1 kHz the swing was 4 V.
+5. **[Open one diode](#lab=supply&preset=diode).** The positive rail loses every second pulse, so its ripple doubles, and its frequency falls to 60 Hz. The negative rail is normal. At 25 W the output is still clean, so **the ripple gives this fault away long before the sound does.**
+6. **[Wear out one reservoir](#lab=supply&preset=old).** Ripple rises from 0.6 V to almost 6 V, still at 120 Hz. That difference in frequency separates a bad capacitor from a bad diode.
+
+**The lesson:** capacitance cures ripple. Only a better transformer cures sag.
+
 ## Experimental Validation
 
 Nothing has been measured yet. The model makes four predictions that can be checked on a conventional amplifier, first the Marantz and then the Onkyo:

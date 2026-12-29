@@ -14,7 +14,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "output-network", "protection"):
+for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "output-network", "power-supply", "protection", "sequencing"):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
 import bias_model as bm                 # noqa: E402
@@ -22,6 +22,8 @@ import distortion_model as dm           # noqa: E402
 import load_model as lm                 # noqa: E402
 import network_model as nm             # noqa: E402
 import protection_model as pm           # noqa: E402
+import sequencing_model as qm           # noqa: E402
+import supply_model as sm               # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
 STAGES = [(iq, 0.22, 8.0) for iq in (0, 0.01, 0.025, am.VT / 0.22, 0.5)] + [(0.1, 0.1, 4.0), (am.VT / 0.47, 0.47, 8.0)]
@@ -113,6 +115,28 @@ def rails():
     return out
 
 
+def feeding():
+    """The supply in steady state: a summary, and all rows at a few instants."""
+    trs, out = {"T160": sm.T160, "T300": sm.T300, "T300HI": sm.T300HI}, []
+    for tr, peak, freq, how in (("T160", 40, 1000, {}), ("T160", 40, 20, dict(cap=2.2e-3)), ("T300", 40, 100, dict(ohms=4)), ("T300HI", 40, 1000, dict(channels=2, mains=.9)),
+                                ("T300HI", 0, 1000, dict(mains=1.1)), ("T160", 20, 1000, dict(fault="diode")), ("T160", 40, 40, dict(fault="old"))):
+        rows = sm.window(trs[tr], peak, freq, **how)
+        out.append({"tr": tr, "peak": peak, "freq": freq, "how": how, "summary": [sig(v) for v in sm.window_summary(rows, trs[tr], how.get("ohms", 8))], "rows": [[sig(v) for v in r] for r in rows[::250]]})
+    return out
+
+
+def starting():
+    """Switch-on, switch-off, and off and on again."""
+    peak, zero, out = math.pi / 2, 0.0, []
+    for events, seconds, how in (([(0, True, peak), (1.2, False, zero)], 2.4, dict(delay=.5, load=.5)), ([(0, True, zero)], .8, dict(resistor=10, bypass=.1, cap=22e-3)),
+                                 ([(0, True, peak)], .8, dict(resistor=47, stuck=True, load=1.59, feedback=1e-3)),
+                                 ([(0, True, peak), (1, False, zero)], 2.4, dict(delay=.3, cue="own", hold=1e-3, load=1)), ([(0, True, 1.0), (.8, False, zero)], 2.6, dict(delay=.3, cue="rails", load=.3)),
+                                 ([(0, True, peak), (1, False, zero), (1.7, True, peak)], 2.4, dict(delay=.5, quick=False, load=1))):
+        q, rows = qm.play(events, seconds, **how)
+        out.append({"events": events, "seconds": seconds, "how": how, "end": [sig(v) for v in (q.first, q.second, q.joules, q.heard, q.loose)], "rows": [[v if v is None or isinstance(v, bool) else sig(v) for v in r] for r in rows]})
+    return out
+
+
 def looping():
     """The feedback loop: gain at a few frequencies, the margin, the step response if stable, and the oscillation if not."""
     nets = {"none": dict(coil=0, zob=None), "zobel": dict(coil=0), "full": {}, "bare": dict(rd=None), "marantz": dict(rd=2.2),
@@ -140,7 +164,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails(), "looping": looping()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails(), "looping": looping(), "feeding": feeding(), "starting": json.loads(json.dumps(starting()))}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

@@ -219,6 +219,31 @@ Bleeder resistors empty the reservoirs when nothing else does. They are slow. Do
 
 > **Hazard:** These times assume the bleeder is intact. The voltage is always measured before anything is touched. See [Electrical Safety]({{< relref "electrical-safety" >}}).
 
+### Try It: Press the Switch
+
+{{< lab name="power-on" models="supply" caption="Calculated live, for the running example. The nine seconds play at true speed. The two smaller graphs show the first fraction of a second." >}}
+**Included:** the rails charging through the soft-start resistor, a leftover 0.1 V on the feedback capacitor, the loudspeaker relay with its delay, and four ways for the relay to notice a switch-off.
+
+**Left out:**
+
+- **The core's own surge.** The lab states the flux that an ideal core would need. A real one saturates above about 1.8 T, and then draws a current that is not in the graph.
+- **What the output does without control.** It depends on the amplifier, so the hatched area says only "anywhere".
+- **Bleeders, a thump from the preamplifier, and the relay's own movement time.**
+
+**Assumed:** control is lost below 15 V. The mains detector takes 20 ms to notice. The relay coil draws 20 mA at 24 V and lets go at 6 V. Music is a steady current, and it also flows during the start.
+{{< /lab >}}
+
+1. **[Watch a good sequence](#lab=power-on&preset=good).** The rails are up in a fifth of a second, and the output settles within one. The relay closes at 3 s. At 5 s the switch goes off, and the relay opens 0.02 s later, while the rails are still high.
+2. **[Remove the soft start](#lab=power-on&preset=direct).** The surge rises from 10 A to 26 A. Then [switch on as the mains crosses zero](#lab=power-on&preset=direct&at=0). The capacitors now draw less, 21 A, but the core would need 2.8 T. **There is no good moment to switch on.**
+3. **[Bypass the resistor too soon](#lab=power-on&preset=good&bypass=0.05).** At 0.05 s there are two surges of 10 A in place of one. The tables above assume no music, so their second peaks are a little lower than the lab's.
+4. **[Close the relay too early](#lab=power-on&preset=early).** At 0.3 s the output is still 0.55 V away from zero, and the loudspeaker receives it as a thump. Now move *Loudspeaker delay* up to 1 s: only 11 mV is left.
+5. **["Upgrade" the feedback capacitor](#lab=power-on&preset=good&feedback=1000).** With 1000 µF, even a 3 s delay lets 68 mV through.
+6. **["Upgrade" the relay's capacitor](#lab=power-on&preset=late).** On 1000 µF, the relay holds for 0.9 s after switch-off. For the last 0.36 s the loudspeaker is connected to an amplifier without control. Change *Music* to *None*, and the fault disappears, because the rails last longer. **A silent test would miss it.**
+7. **[Flick the switch](#lab=power-on&preset=flick).** Here the delay capacitor drains slowly. After one second off it is still charged, so the relay closes at once, and 2.7 V reaches the loudspeaker. Tick *Delay resets at switch-off* to cure it.
+8. **[Let the bypass relay fail](#lab=power-on&preset=stuck).** At full power the soft-start resistor makes 19 W for as long as the music lasts. With no music it makes a quarter of a watt, and nothing seems wrong.
+
+**The lesson:** switching on is a matter of waiting long enough. Switching off is a race against the rails.
+
 ## In the Three Amplifiers
 
 | | Marantz 2275 | Onkyo A-8170 | Carver M-500t |

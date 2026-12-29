@@ -43,6 +43,89 @@ def start(r_primary, seconds=1.5, load=IDLE, bypass=None, cap=C):
     return ts, vs, ip, q
 
 
+WAKE, LEFT = 15.0, 0.1           # assumed: least rail for control, and the wrong charge left on the feedback capacitor
+RF, RG = 22e3, 22e3 / 27.28
+COIL, COIL_AMPS, RELEASE = 24.0, 0.02, 6.0
+SENSE, RESET = 0.02, 0.05        # assumed: time to notice that the mains has gone, and to empty the delay capacitor
+
+
+class Sequence:
+    """The whole sequence, stepped through time, with a mains switch that can be used at any moment.
+
+    The output has a leftover offset while the amplifier is in control, and is None while the rails
+    are below WAKE, because nothing here says where it goes then. The settings are:
+      resistor, bypass, stuck   soft start: ohms, seconds, and a bypass relay that never closes
+      cap, load, feedback       each reservoir, amps from each rail, the feedback capacitor
+      delay                     seconds until the loudspeaker relay may close, from an empty delay capacitor
+      quick                     the delay capacitor is emptied at switch-off; otherwise it drains as slowly as it filled
+      cue                       what opens the relay: "ac", its "own" supply running out, or the main "rails"
+      hold                      the capacitor in that supply
+    """
+    def __init__(self, tr=TR, **k):
+        self.tr, self.ratio = tr, tr.peak / math.sqrt(2) / MAINS
+        self.k = dict(dict(resistor=0.0, bypass=0.2, stuck=False, cap=C, load=IDLE, feedback=220e-6, delay=3.0, quick=True, cue="ac", hold=47e-6), **k)
+        self.v = self.error = self.timer = self.coil = self.amps = 0.0
+        self.first = self.second = self.joules = self.heard = self.loose = 0.0
+        self.angle, self.since, self.on, self.awake, self.closed, self.out = 0.0, 0.0, False, False, False, None
+
+    def switch(self, on, angle=math.pi / 2):
+        self.on, self.angle, self.since = on, angle, 0.0
+        if on:
+            self.first = self.second = self.joules = 0.0
+
+    def step(self, dt):
+        k, i, rp = self.k, 0.0, 0.0
+        limited = k["resistor"] > 0 and (k["stuck"] or self.since < k["bypass"])
+        if self.on:
+            rp = k["resistor"] if limited else 0.0
+            src = self.tr.peak * abs(math.sin(2 * math.pi * F * self.since + self.angle)) - s.DIODE
+            i = max(0.0, (src - self.v) / (self.tr.r + s.ESR + 2 * self.ratio ** 2 * rp))
+        self.v = max(0.0, self.v + (i - (k["load"] if self.v > 5 else 0)) * dt / k["cap"])
+        self.amps = 2 * self.ratio * i
+        self.joules += self.amps ** 2 * rp * dt
+        if limited or k["resistor"] == 0:
+            self.first = max(self.first, self.amps)
+        else:
+            self.second = max(self.second, self.amps)
+        # The amplifier: a leftover error on the feedback capacitor, multiplied and fading
+        if self.v < WAKE:
+            self.awake = False
+        elif not self.awake:
+            self.awake, self.error = True, LEFT
+        self.error *= math.exp(-dt / (RG * k["feedback"]))
+        self.out = self.error * RF / RG if self.awake else None
+        # The loudspeaker relay: allowed to close at half charge, then held until its coil lets go
+        tau = k["delay"] / math.log(2)
+        self.timer += (1 - self.timer) * dt / tau if self.on else -self.timer * dt / (RESET if k["quick"] else tau)
+        if k["cue"] == "rails":
+            self.coil = COIL * self.v / RAIL
+        elif self.on:
+            self.coil = COIL
+        elif k["cue"] == "own":
+            self.coil = max(0.0, self.coil - COIL_AMPS / k["hold"] * dt)
+        elif self.since >= SENSE:
+            self.coil = 0.0
+        self.closed = self.coil > RELEASE and (self.closed or self.timer >= 0.5)
+        if self.closed and self.awake:
+            self.heard = max(self.heard, self.out)
+        elif self.closed:
+            self.loose += dt
+        self.since += dt
+
+
+def play(events, seconds, tr=TR, every=0.05, **k):
+    """events: (time, on, mains angle). Returns the sequence and rows of time, rail, offset, timer, coil, relay."""
+    q, rows, events = Sequence(tr, **k), [], list(events)
+    gap = round(every / DT)
+    for n in range(round(seconds / DT)):
+        while events and n >= round(events[0][0] / DT):
+            q.switch(*events.pop(0)[1:])
+        q.step(DT)
+        if (n + 1) % gap == 0:
+            rows.append(((n + 1) * DT, q.v, q.out, q.timer, q.coil, q.closed))
+    return q, rows
+
+
 def when(ts, vs, level):
     return next((t for t, v in zip(ts, vs) if v >= level), None)
 

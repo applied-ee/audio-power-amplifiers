@@ -87,6 +87,42 @@ def clean_power(tr, f, cap=C, channels=1, settle=0.3):
     return lo * lo / (2 * RL)
 
 
+SHOWN = 5000                       # steps kept by window(): 50 ms, three mains cycles
+
+
+def window(tr, peak, f, ohms=RL, channels=1, cap=C, mains=1.0, fault=None, seconds=0.6):
+    """Both rails and the output in steady state. f has to be a multiple of 20 Hz, so that 50 ms repeats.
+
+    The output is held DROPOUT below its rail, and the load draws what the output really delivers.
+    A fault affects the positive rail only: "diode" is one open rectifier diode, so that every second
+    pulse is missing; "old" is a reservoir with a tenth of its capacitance and 0.3 ohm (assumed).
+    Returns rows of: wanted, output, positive rail, negative rail, their charging currents.
+    """
+    caps, esr = [cap * (0.1 if fault == "old" else 1), cap], [0.3 if fault == "old" else ESR, ESR]
+    v = [tr.peak * mains - DIODE] * 2
+    rail, rows, steps = list(v), [], round(seconds / DT)
+    for n in range(steps):
+        s = math.sin(2 * math.pi * F * (n % SHOWN) * DT)
+        want = peak * math.sin(2 * math.pi * f * (n % SHOWN) * DT)
+        out = max(-max(0.0, rail[1] - DROPOUT), min(max(0.0, rail[0] - DROPOUT), want))
+        il, ic = (max(0.0, out) * channels / ohms, max(0.0, -out) * channels / ohms), [0.0, 0.0]
+        for j in (0, 1):
+            src = tr.peak * mains * (max(0.0, s) if j == 0 and fault == "diode" else abs(s)) - DIODE
+            ic[j] = max(0.0, (src - v[j] + esr[j] * il[j]) / (tr.r + esr[j]))
+            v[j] += (ic[j] - il[j]) * DT / caps[j]
+            rail[j] = v[j] + esr[j] * (ic[j] - il[j])
+        if n >= steps - SHOWN:
+            rows.append((want, out, rail[0], rail[1], ic[0], ic[1]))
+    return rows
+
+
+def window_summary(rows, tr, ohms=RL, mains=1.0):
+    """For the positive rail: average, lowest, ripple, peak pulse, share of time charging. Then winding amps RMS, output watts, share of time clipped."""
+    n, up, ic = len(rows), [r[2] for r in rows], [r[4] for r in rows]
+    return (sum(up) / n, min(up), max(up) - min(up), max(ic), sum(i > 0 for i in ic) / n, math.sqrt(sum(r[4] ** 2 + r[5] ** 2 for r in rows) / 2 / n),
+            sum(r[1] ** 2 for r in rows) / ohms / n, sum(abs(r[0] - r[1]) > 1e-9 for r in rows) / n)
+
+
 def inrush(tr, extra_primary=0.0):
     """Empty capacitors, switched on at the peak of the mains. Core effects excluded."""
     a = tr.peak / math.sqrt(2) / 120
