@@ -34,6 +34,8 @@ A sequence that always ends can be worked out whole in `compute()`, even at 450,
 
 When two processes differ hugely in speed, draw the slow one whole and magnify a few places in it. `labs/class-d.js` divides the cycle into 12 parts. In each, the magnifier holds one place and plays it in slow motion. It never pretends to play both at true relative speed.
 
+Fault-finding uses `models/faults.js`, a small nonlinear DC solver, and `models/jobs.js`, the list of faults. To add a job, add it to the list and run `tests/labs/make_fault_reference.py`, which needs ngspice. The tests fail if the new fault cannot be told from every other with the meter, or if its reported symptom does not fit the voltages.
+
 ## Sound
 
 `models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. `sound.js` holds the player, the built-in sounds, and the drawings that sound labs share; the shortcode adds it whenever `worklet` is set. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.

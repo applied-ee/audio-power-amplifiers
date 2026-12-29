@@ -377,6 +377,21 @@
   }
 }
 
+.lab-symptom {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+}
+
+.lab-row[hidden] {
+  display: none;
+}
+
+.lab .lab-log {
+  margin: 0.5rem 0 0;
+  padding-left: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .lab-note {
   color: var(--text-muted);
 }

@@ -170,7 +170,7 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 
 **Further ideas:**
 
-- [ ] **Find the fault** — a hidden fault in a working model: a lost bias, an open emitter resistor, a leaky limiter. The reader takes readings and names the part. This suits the book's repair thread best of all.
+- [x] **Find the fault** — in *Bring-Up and Troubleshooting*. Twenty jobs on the Class AB reference design. Every reading is solved from the netlist, which ngspice solves too (`tests/labs/make_fault_reference.py`). A test checks that each fault can be told from every other single fault with the meter. Found while building it: a diode test cannot say which of two parallel output transistors is shorted, but the emitter resistors can; and with the output stuck low, Q9 saturates and pulls the LED down to 1.1 V, which looks like a second fault. **Still to do:** the V-I limiter, and so a leaky limiter transistor; oscilloscope readings; and a check of a few jobs on a real amplifier
 - [ ] **Feedback around the push-pull stage** — shows how feedback shrinks crossover distortion, and why the high harmonics are left. Needs a stage that varies with frequency.
 - [ ] **Blind listening test** — the sound lab plays *A*, *B*, and an unknown *X*, and counts correct answers. It would show each reader how much distortion can be heard on their own equipment.
 - [ ] **Compare with the bench** — boxes for the reader's own readings, or a CSV file from `measurements/`, drawn over the model. Always labelled *measured* and *calculated*.

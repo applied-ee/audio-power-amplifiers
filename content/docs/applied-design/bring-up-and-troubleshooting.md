@@ -244,6 +244,39 @@ The fault lies at the first stage that is given the right instruction and fails 
 
 Lower the risk by working with the lamp in place, no load connected, and short power-on times.
 
+### Try It: Find the Fault
+
+This is the voltage half and output half of [Designing a Class AB Amplifier]({{< relref "designing-a-class-ab-amplifier" >}}). In each job, one part has failed. The blue rings are test points. Tap one to move a meter lead there, or choose it from the lists. Then name the part. In the list of readings, the red lead comes first.
+
+{{< lab name="fault" models="faults jobs" caption="Calculated live. Each reading is solved from the whole circuit with one part broken. No answer is stored as a reading." >}}
+**Included:** 16 transistors, the LED, and the resistors, solved together at DC. The meter loads the circuit with 10 MΩ. Its diode test drives about 1 mA through whatever lies between the leads, including parts in parallel, so in-circuit readings mislead here as they do on a bench. The same circuits were solved in ngspice, and agree.
+
+**Left out:**
+
+- **Damage that spreads.** One part fails and the rest survive. In a real amplifier, a shorted output transistor often takes others with it.
+- **Heat, sound, and signals.** The readings are DC only. Each reported symptom was written by hand.
+- **The V-I limiter and the catch diodes.** Capacitors are open circuits, apart from C10 when it fails. The small base resistors of Q13 to Q16 are in the calculation, but not drawn.
+
+**Assumed:** the rails come through 10 Ω each, as in [Limiting the Rails as Well](#limiting-the-rails-as-well), from ±51.7 V. The protection circuit loads the output with 47 kΩ. Transistors have round, typical values, all at one temperature.
+{{< /lab >}}
+
+**A guided start.** Job 1 is an output stuck near a rail, so the four questions above apply.
+
+1. **[How wrong is the output?](#lab=fault&job=1&red=1&black=0)** It sits at −50.4 V. The loop should be pulling it up.
+2. **[Does the input stage respond?](#lab=fault&job=1&red=9&black=11)** R3 has 285 mV across it, three times the normal value. Q1 has taken all of the tail current. That is the correct way to push.
+3. **[Does Q6 follow?](#lab=fault&job=1&red=18&black=14)** Its base and emitter are 0.68 V apart, so it conducts. It has pulled Q7's base down to about zero volts.
+4. **[Does Q7 follow?](#lab=fault&job=1&red=19&black=18)** There are 50.9 V from its emitter to its base. A working junction never allows more than about 0.7 V in that direction.
+
+Q7 is the first stage that is given the right instruction and fails to follow it. Choose it, and press *Replace it*.
+
+**A trap to try.** In [Job 3](#lab=fault&job=3&mode=1&red=2&black=28), the lamp stays bright, and a diode test finds a short from the positive rail to Q13's emitter. [Q14 reads the same](#lab=fault&job=3&mode=1&red=2&black=29), because the two are joined through less than half an ohm. The voltage across each emitter resistor, with the power on, tells them apart. Such a test on a real amplifier needs the 10 Ω rail resistors, and lasts a second or two.
+
+The other jobs have no guide. *Another job* picks one at random.
+
+> **Hazard:** The lab cannot shock anyone, and the amplifier can. On a real one, the leads are clipped in place with the power off, as described in step 4.
+
+**The lesson:** a good reading divides the circuit. A list of parts replaced by guesswork does not.
+
 ## Symptoms and Starting Points
 
 These gather the common failure modes in one place. A symptom suggests where to measure. It is not a diagnosis.

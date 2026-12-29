@@ -293,11 +293,12 @@
     dark.addEventListener("change", function () { g.c = palette(); paintSoon(); });
 
     if (def.setup) extra = def.setup({
-      params: p, worklet: host.getAttribute("data-worklet"),
+      params: p, canvas: canvas, worklet: host.getAttribute("data-worklet"),
       row: function () { return transport; },
       button: function (label, row) { var b = el("button", "lab-button", label, row); b.type = "button"; return b; },
       result: function () { if (!result) recompute(); return result; },
       changed: changed, keeping: keeping, repaint: paintSoon,
+      write: function () { if (result) write(); },            // refresh the numbers, without the model
       live: function (on) { live = on; paintSoon(); },       // redraw every frame while something runs
     });
 
