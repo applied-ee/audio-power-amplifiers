@@ -14,12 +14,13 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "protection"):
+for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "output-network", "protection"):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
 import bias_model as bm                 # noqa: E402
 import distortion_model as dm           # noqa: E402
 import load_model as lm                 # noqa: E402
+import network_model as nm             # noqa: E402
 import protection_model as pm           # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
@@ -112,6 +113,21 @@ def rails():
     return out
 
 
+def looping():
+    """The feedback loop: gain at a few frequencies, the margin, the step response if stable, and the oscillation if not."""
+    nets = {"none": dict(coil=0, zob=None), "zobel": dict(coil=0), "full": {}, "bare": dict(rd=None), "marantz": dict(rd=2.2),
+            "onkyo": dict(coil=.8e-6, rd=None, zob=(8, .047e-6), after=True), "carver": dict(coil=0, zob=(5, .094e-6))}
+    out = []
+    for net, c, r, cl, pole in (("none", 89, 8, 0, 2), ("none", 5, 8, 0, 2), ("none", 0, 8, 0, 2), ("none", 89, 8, .47, 2), ("zobel", 89, 8, .47, 2), ("zobel", 89, 0, 1, 2), ("full", 22, 8, 0, 2), ("full", 89, 8, 2, 1),
+                                ("full", "two", 8, 0, 2), ("full", "two", 4, .1, .5), ("bare", 89, 0, .1, 2), ("bare", 89, 8, 2, 2), ("marantz", 89, 8, .47, 2), ("onkyo", 89, 0, .1, 2), ("carver", 89, 8, .1, 2)):
+        k = dict(nets[net], r=r, c=cl * 1e-6, p_out=pole * 1e6, comp=dict(tee=nm.cm.TEE) if c == "two" else dict(cc=c * 1e-12))
+        gains, grow = [nm.loop(f, **k) for f in (1e3, 2e4, 3e5, 1e6, 7e6)], nm.growing(**k)
+        out.append({"net": net, "comp": "two" if c == "two" else "miller" if c else "none", "cc": 89 if c == "two" else c, "r": r, "c": cl, "pole": pole,
+                    "gain": [[sig(g.real), sig(g.imag)] for g in gains], "margin": [sig(v) for v in nm.margin(**k)],
+                    "growing": [sig(v, 8) for v in grow] if grow else None, "step": None if grow else [sig(v) for v in nm.step([t * 1e-6 for t in (.5, 1, 2, 4, 8, 16)], n=12000, **k)]})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -124,7 +140,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails()}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails(), "looping": looping()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

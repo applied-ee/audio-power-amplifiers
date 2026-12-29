@@ -211,6 +211,33 @@ The voltage *at the loudspeaker* swings far past its target, although the loop k
 
 A probe on the amplifier side of the coil settles the question. **If the waveform there is clean, the loop is stable.**
 
+### Try It: Keep the Load Out of the Loop
+
+This is the lab from [Frequency Compensation]({{< relref "frequency-compensation#try-it-choose-the-capacitor" >}}), now used for awkward loads. The thick bar under the dot is the phase margin. If it points down, the loop oscillates.
+
+{{< lab name="loop" models="loop" caption="Calculated live, for the running example. Small signals only." >}}
+**Included:** the feedback loop with its compensation, the output network, and a resistor and capacitor as the load. The result is exact for this circuit. There is no time step.
+
+**Left out:**
+
+- **Clipping and slewing.** The model is linear, so an oscillation grows forever. In a real amplifier it grows until the rails or the slew rate stop it, or something burns.
+- **A follower oscillating alone.** This is the Zobel network's most important job, so the lab makes the Zobel look less useful than it is.
+- **A real loudspeaker**, and the inductance of its cable.
+
+**The Marantz's, Onkyo's, and Carver's parts** are their output networks on *this* amplifier. Their own loops are different, so the results say nothing about whether those amplifiers are stable. The Onkyo's 0.8 µH is inferred.
+
+**Assumed:** the output stage's speed, its 0.1 µH, and the stray capacitances.
+{{< /lab >}}
+
+1. **[No network, no capacitor](#lab=loop&net=0&span=30).** All is well. Move *Load capacitor* slowly up. The step begins to ring, and at about 0.33 µF the loop starts to oscillate.
+2. **[Look at the oscillation](#lab=loop&preset=cable).** At 0.47 µF the margin is −10°, and the output turns at 670 kHz.
+3. **[Fit the complete network](#lab=loop&preset=saved).** The same capacitor, and the margin is back to 76°. Sweep the capacitor over its whole range. The margin hardly moves.
+4. **[Fit the Zobel alone](#lab=loop&net=1&c=-6.33&span=30).** It is barely enough at 0.47 µF, and not enough at 1 µF. In this model, the coil does the isolating.
+5. **[Forget the resistor across the coil](#lab=loop&net=2&r=0&c=-7&span=60).** The load is 0.1 µF and nothing else, as with a long cable and no loudspeaker. The coil and the capacitor resonate, and the loop oscillates at 350 kHz. It grows so slowly, doubling every 150 µs, that the start looks like harmless ringing. With no coil at all, this load is stable.
+6. **[Ringing outside the loop](#lab=loop&net=3&c=-5.7&span=30).** With 2 µF, the loudspeaker side overshoots by 69%, while the amplifier side overshoots by only 3%. The loop is healthy. Now choose *The Marantz's parts*. Its 2.2 Ω resistor cuts the 69% to 44%.
+
+**The lesson:** the network does not make the loop better. It stops the load from making it worse.
+
 ## Experimental Validation
 
 Nothing has been measured yet. On a working amplifier:

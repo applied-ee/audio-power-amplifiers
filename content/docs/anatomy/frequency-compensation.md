@@ -280,6 +280,36 @@ A replacement output device can be slower than the original. Here only the outpu
 
 A conservative design forgives a slow part. An ambitious one may not.
 
+### Try It: Choose the Capacitor
+
+The circuit shows what is fitted. The left side shows the loop gain, and the phase in hand. The dot marks where the loop gain is 1, and **the thick bar below it is the phase margin**. The right side shows the output after a small, sudden step. Gray dashes are the book's design, for comparison.
+
+{{< lab name="loop" models="loop" caption="Calculated live, for the running example. Small signals only." >}}
+**Included:** the input stage's gain, the VAS as a two-node circuit, one pole in the output stage, the output network, and the load. The result is exact for this circuit. There is no time step.
+
+**Left out:**
+
+- **Clipping and slewing.** The model is linear, so an oscillation grows forever. In a real amplifier it grows until the rails or the slew rate stop it, or something burns.
+- **The input stage's own delay**, base stoppers, and wiring. These make a real loop less stable than this one.
+- **A follower oscillating alone.** The Zobel network's most important job is therefore not shown.
+
+**Assumed:** the output stage's speed, its 0.1 µH, and the stray capacitances.
+{{< /lab >}}
+
+The tables above leave out the output network and the output stage's inductance. The lab includes both, so its margins are a few degrees lower.
+
+1. **[Make the capacitor smaller](#lab=loop&preset=book).** Move *Miller capacitor* slowly down from 89 pF. The whole gain curve moves to the right, and *Correction left at 20 kHz* rises. Each halving buys 6 dB. By 22 pF the margin is 41°, and the output overshoots by 28%.
+2. **[Go too far](#lab=loop&preset=small).** At 10 pF the loop is still stable, with 13° in hand, but it rings badly. Below about 7 pF it oscillates.
+3. **[Take the capacitor out](#lab=loop&preset=raw).** The bar now points down: the margin is −78°. The output grows, turning at 3.4 MHz and doubling every 0.07 µs.
+4. **[Fit slower output transistors](#lab=loop&preset=book).** Put the capacitor back, then move *Output stage speed* down to 0.5 MHz. The margin falls from 74° to 50°. This is what a wrong replacement part can do.
+5. **[Try two-pole compensation](#lab=loop&comp=1).** At 20 kHz there is 15 dB more correction from almost the same crossover. The phase curve dips deeply on the way there. Now [slow the output stage](#lab=loop&comp=1&pole=-0.3) as well: the margin is only 35°, and the overshoot is 43%.
+
+**The lesson:** correction at 20 kHz and phase margin come out of the same purse.
+
+**A trap to notice:** with 22 pF, the overshoot is 28% at the amplifier and none at the loudspeaker. The output coil has smoothed it away. **A stability test must probe the amplifier side of the coil.**
+
+*The same lab continues in [Output Networks]({{< relref "output-networks#try-it-keep-the-load-out-of-the-loop" >}}), with awkward loads.*
+
 ## Experimental Validation
 
 Nothing has been measured yet. These tests suit a working amplifier with a dummy load:

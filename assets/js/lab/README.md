@@ -26,6 +26,10 @@ What came from `vcs-anim.js`: the registry, the clock with scrubbing, theme colo
 
 Most labs calculate a whole result when a control changes. `labs/runaway.js` instead moves a model forward in time, so a fault can be added or repaired midway. Set `transport: false`, call `api.live(true)`, and step the model in `extra.advance(seconds)`. Step with a fixed interval, the same as in the Python model, so that the result does not depend on the speed of the display.
 
+## Circuits that can be solved exactly
+
+A linear circuit needs no time step. `models/loop.js` writes the closed loop as one ratio of polynomials, finds its roots, and adds up the terms. The roots also decide whether the loop oscillates. Do not use the phase margin for that: a few settings break its rule, and the tests list them.
+
 ## Sound
 
 `models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. `sound.js` holds the player, the built-in sounds, and the drawings that sound labs share; the shortcode adds it whenever `worklet` is set. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.

@@ -164,7 +164,7 @@ The aim is a textbook in which a reader can study the theory, run the model, loo
 
 **Planned, in the suggested order.** Several ideas share one model, so they are grouped.
 
-- [ ] **7 and 8. Miller compensation and the Zobel network** — one loop-stability lab, with a Bode plot beside the step response. From `tools/compensation/` and `tools/output-network/`.
+- [x] **7 and 8. Miller compensation and the Zobel network** — one lab, in *Frequency Compensation* and *Output Networks*. The closed loop is solved exactly, and its oscillations match a Newton search on the Python model. Found while building it: with 22 pF, the output coil hides a 28% overshoot from a probe at the loudspeaker terminals. Also, the numerical step response in `network_model.py` needs a finer grid when the loop is close to oscillation. Not modeled: slewing, clipping, and a follower oscillating alone. **Worth checking in SPICE:** the complete network with a real output stage, whose impedance is only assumed here
 - [ ] **12 and 13. Supply ripple and power-on sequence** — one supply model over two time scales. From `tools/power-supply/` and `tools/sequencing/`.
 - [ ] **11. Class D** — from `tools/class-d/`. The switching and the audio differ by a factor of hundreds in time, so the drawing needs thought.
 

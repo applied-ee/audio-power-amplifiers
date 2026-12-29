@@ -42,10 +42,11 @@ def parts(f, coil=2e-6, rd=10.0, zob=(10.0, 0.1e-6), after=False, **k):
     return par(zz, zc + zl), zl / (zc + zl)
 
 
-def loop(f, **k):
+def loop(f, p_out=cm.P_OUT, comp=None, **k):
+    """comp holds the compensation, such as dict(cc=47e-12) or dict(tee=cm.TEE)."""
     s = 2j * math.pi * f
     z, _ = parts(f, **k)
-    base = cm.loop(f, p_out=cm.P_OUT) / (cm.R_LOAD / (cm.R_LOAD + cm.R_OUT))
+    base = cm.loop(f, p_out=p_out, **(comp or {})) / (cm.R_LOAD / (cm.R_LOAD + cm.R_OUT))
     return base * z / (z + R0 + s * L0)
 
 
@@ -61,13 +62,47 @@ def margin(**k):
     return worst, at
 
 
-def out(f, **k):
-    t = loop(f, **k)
+def out(f, p_out=cm.P_OUT, comp=None, **k):
+    t = loop(f, p_out, comp, **k)
     return t / (1 + t) * parts(f, **k)[1]
 
 
-def step(times, **k):
-    n, lo, hi = 2600, 500.0, 2e7
+def turns(**k):
+    """How many times 1 + loop gain circles zero: the number of growing poles (Nyquist)."""
+    total, prev, f = 0.0, None, 1e-1
+    while f < 1e10:
+        v = 1 + loop(f, **k)
+        total += cmath.phase(v / prev) if prev else 0
+        prev, f = v, f * 1.002
+    return round(-total / math.pi)
+
+
+def growing(**k):
+    """The growing pole, by Newton's method on 1 + loop gain = 0: (frequency in Hz, rate in 1/s), or None."""
+    if turns(**k) < 1:
+        return None
+    for j in range(60):
+        for tilt in (0.02, 0.1, 0.3, 0.7):
+            f = 5e4 * 1.1 ** j * (1 - 1j * tilt)         # s = 2j pi f, so a negative imaginary part grows
+            try:
+                for _ in range(60):
+                    h = f * 1e-6
+                    v = 1 + loop(f, **k)
+                    d = v * 2 * h / (loop(f + h, **k) - loop(f - h, **k))
+                    f -= d
+                    if abs(d) < 1e-12 * abs(f):
+                        break
+                s = 2j * math.pi * f
+                if abs(1 + loop(f, **k)) < 1e-7 and s.real > 0 and s.imag > 0:
+                    return s.imag / 2 / math.pi, s.real
+            except (ZeroDivisionError, OverflowError):
+                pass
+    raise ValueError("a growing pole exists but was not found")
+
+
+def step(times, n=2600, **k):
+    """By numerical inversion. A loop close to oscillation needs a larger n, because its peak is so narrow."""
+    lo, hi = 500.0, 2e7
     fs = [lo * (hi / lo) ** (j / n) for j in range(n + 1)]
     re = [out(f, **k).real for f in fs]
     r = []
@@ -97,6 +132,9 @@ def numbers():
     for name, k in (("8//2uF both", dict(c=2e-6)), ("8//2uF no R", dict(c=2e-6, rd=None)), ("8//2uF 2.2 ohm", dict(c=2e-6, rd=2.2)), ("2uF alone both", dict(r=0, c=2e-6)), ("2uF alone no R", dict(r=0, c=2e-6, rd=None)), ("1uF alone both", dict(r=0, c=1e-6))):
         pk = max((db(out(1e4 * 1.02 ** j, **k)), 1e4 * 1.02 ** j / 1e3) for j in range(250))
         print("  ", name, "overshoot %", r(100 * (max(step(ts, **k)) - 1), 0), "peak dB, kHz", [r(x) for x in pk])
+    for name, k in (("no compensation", dict(comp=dict(cc=0))), ("no network, 0.47 uF", dict(BARE, c=.47e-6)), ("no network, 2 uF", dict(BARE, c=2e-6)), ("coil without R, 0.1 uF alone", dict(rd=None, r=0, c=.1e-6)), ("both, 2 uF", dict(c=2e-6))):
+        g = growing(**k)
+        print("  ", name, "oscillates at kHz, doubling every us" if g else "is stable", (r(g[0] / 1e3), r(math.log(2) / g[1] * 1e6, 2)) if g else "")
     print("Zobel watts, 10 ohm 0.1 uF, 28.3 V:", {f: r(800 / (10 ** 2 + (1 / (2 * math.pi * f * .1e-6)) ** 2) * 10, 2) for f in (1e3, 2e4, 5e4, 1e5)}, "| 10 V at 500 kHz", r(100 / (100 + (1 / (2 * math.pi * 5e5 * .1e-6)) ** 2) * 10))
     for n, v, rz, c in (("Marantz", 24.5, 10, .1e-6), ("Onkyo", 25.3, 8, .047e-6), ("Carver each", 40, 10, .047e-6)):
         x = 1 / (2 * math.pi * 2e4 * c)
