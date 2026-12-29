@@ -26,11 +26,11 @@ BLUE, RED, GREEN = "#2563eb", "#dc2626", "#16a34a"
 
 # --- Switched half-bridge ------------------------------------------------
 
-def advance(i, v, node, dt):
+def advance(i, v, node, dt, load=RL):
     """RK4 for the output filter and load with a constant node voltage."""
     n = max(1, int(dt / 100e-9) + 1)
     h = dt / n
-    f = lambda i, v: ((node - v) / L, (i - v / RL) / C)
+    f = lambda i, v: ((node - v) / L, (i - v / load) / C)
     for _ in range(n):
         a = f(i, v)
         b = f(i + h / 2 * a[0], v + h / 2 * a[1])
@@ -71,6 +71,72 @@ def thd(watts, dead, f0=1000.0, top=19):
         w = 2 * math.pi * f0 * n
         h.append(abs(sum(cmath.exp(-1j * w * b) - cmath.exp(-1j * w * a) for a, b in pulses)) / n)
     return 100 * math.sqrt(sum(x * x for x in h[1:])) / h[0]
+
+
+def bridge(peak, f0=1000.0, fsw=FSW, dead=20e-9, load=RL, res=None, extra=0):
+    """The half-bridge edge by edge, for one cycle of audio after a run-in. thd() above, made general.
+
+    Both rails can move. With res farads on each, a switch that returns current lifts its rail,
+    and the supply holds the rail at RAIL but cannot take charge back. The modulator does not
+    know the rail, as in a stage without feedback. A rail is updated once per switching cycle.
+    fsw has to be a multiple of f0. Returns one row for each switching cycle:
+    rise, fall, node up, node down, i and v at the rise, positive rail, negative rail.
+    """
+    t_sw, cycles = 1 / fsw, round(fsw / f0)
+    warm = round(200e-6 * fsw) + (cycles // 2 if res else 0)
+    m, w = peak / RAIL, 2 * math.pi * f0
+
+    def edge(k, sign):
+        t = (k + .5) * t_sw
+        for _ in range(8):
+            t = (k + .5) * t_sw + sign * (1 + m * math.sin(w * t)) / 2 * t_sw / 2
+        return t
+    i = v = 0.0
+    up_rail, low_rail, rows, rise = RAIL, RAIL, [], edge(-warm, -1)
+    for k in range(-warm, cycles + extra):
+        fall, after = edge(k, 1), edge(k + 1, -1)
+        row = [rise, fall, 0, 0, i, v, up_rail, low_rail]
+        taken = [0.0, 0.0]                             # charge out of the node while high, and while low
+
+        def run(high, dt):
+            nonlocal i, v
+            node = up_rail if high else -low_rail
+            i2, v2 = advance(i, v, node, dt, load)
+            taken[0 if high else 1] += C * (v2 - v) + (node * dt - L * (i2 - i)) / load
+            i, v = i2, v2
+        early = i < 0
+        row[2] = rise if early else rise + dead
+        run(early, dead)
+        run(True, fall - rise - dead)
+        late = i <= 0
+        row[3] = fall + dead if late else fall
+        run(late, dead)
+        run(False, after - fall - dead)
+        if res:
+            up_rail, low_rail = max(RAIL, up_rail - taken[0] / res), max(RAIL, low_rail + taken[1] / res)
+        if k >= 0:
+            rows.append(row)
+        rise = after
+    return rows
+
+
+def node_harmonics(rows, f0, top=19):
+    """Peak volts of each audio harmonic at the switching node, from every step in its voltage."""
+    out, before = [], rows[-1][7]
+    steps = []
+    for r in rows:
+        steps += [(r[0], before - r[7]), (r[2], r[6] + r[7]), (r[3], -r[6] - r[7])]
+        before = r[7]
+    for n in range(1, top + 1):
+        w = 2 * math.pi * f0 * n
+        out.append(abs(sum(dv * cmath.exp(-1j * w * t) for t, dv in steps)) / w * 2 * f0)
+    return out
+
+
+def stage_heat(vpk, load=RL, fsw=FSW):
+    """The heat of "Where the Losses Go" in the Class D chapter, for any load and switching frequency."""
+    i = vpk / load
+    return i * i / 2 * (0.05 + 0.03) + RAIL * 2 * i / math.pi * 2 * 20e-9 * fsw + 2.0
 
 
 # --- Supply pumping ------------------------------------------------------

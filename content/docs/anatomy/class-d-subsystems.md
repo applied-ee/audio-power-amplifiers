@@ -293,6 +293,32 @@ The model leaves out device capacitance and diode voltage. Both soften the chang
 
 With 1,000 µF, a 20 Hz tone can lift a 45 V rail by **14 V**. The switches then see over 100 V, and a protection circuit may shut the amplifier down. The fault appears only with deep bass, and is slightly worse at half power than at full power.
 
+### Try It: Dead Time and Pumping
+
+The lab from [Class D]({{< relref "class-d#try-it-magnify-the-switching" >}}) again. The picture of the output stage shows which switch or diode carries the current, and the red curve shows distortion against power.
+
+{{< lab name="class-d" models="switching" caption="Calculated live, for the running example without feedback. The magnifier runs hundreds of thousands of times slower than the amplifier." >}}
+**Included:** every switching edge, the dead time after it, the filter's exact response, and rails that can be pumped. The heat comes from the formula in [Class D]({{< relref "class-d#where-the-losses-go" >}}).
+
+**Left out:**
+
+- **Feedback.** This is the raw stage. A finished amplifier has far less distortion.
+- **What happens if the switches overlap.** With no dead time the lab looks perfect. A real stage would short its rails and be destroyed.
+- **The resistance and capacitance of the switches, and the time they take.** Edges are instant.
+- **A real loudspeaker.** The load is a resistor.
+
+**Assumed:** the clock is fixed, and the supply can charge a rail but never discharge it. The 2 W of fixed loss does not change with the switching frequency. In a real stage it would.
+{{< /lab >}}
+
+1. **[Set a long dead time](#lab=class-d&preset=dead).** With 40 ns, and 3 W asked for, distortion is 9.8% and only 2.2 W arrives. Pause near the top of the wave: the current no longer reverses, so the node waits for the upper switch, and the pulse is short.
+2. **[Turn it down a little](#lab=class-d&preset=dead&peak=4).** At 4 V peak, the current reverses in every cycle, and the distortion is gone. The curve has a cliff between the two.
+3. **[Turn it up instead](#lab=class-d&preset=dead&peak=40).** At full power the same error is only 1.7%, because the signal is larger.
+4. **[Switch faster](#lab=class-d&preset=dead&fsw=800).** Distortion rises to 15%. The lost slice is the same, but it is lost twice as often, and the ripple current that hides it is halved. At [200 kHz](#lab=class-d&preset=dead&fsw=200) it is gone, but 1.6 V of switching is left in the output.
+5. **[Pump the supply](#lab=class-d&preset=pump).** A 20 Hz tone lifts 1,000 µF rails from 45 V to 59 V. The direction label shows why: with current going out, the lower switch sends it *back* into the negative rail. Without feedback the moving rails also distort the bass, by 5%.
+6. **[Fit larger reservoirs](#lab=class-d&preset=pump&res=3).** With 10,000 µF, the rise is 1.4 V. At [100 Hz](#lab=class-d&preset=pump&f0=100), even 1,000 µF rises by less than 3 V. **The fault needs deep bass to appear.**
+
+**The lesson:** dead time does its worst at a few watts, and pumping does its worst at 20 Hz. A test with a loud 1 kHz tone misses both.
+
 ## Experimental Validation
 
 Nothing has been measured yet. On a working amplifier:

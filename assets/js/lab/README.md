@@ -32,6 +32,8 @@ A linear circuit needs no time step. `models/loop.js` writes the closed loop as 
 
 A sequence that always ends can be worked out whole in `compute()`, even at 450,000 steps. `labs/power-on.js` does this, so its nine seconds can be scrubbed and its numbers are complete at once. Run live, as `labs/runaway.js` does, only when the reader has to change things along the way.
 
+When two processes differ hugely in speed, draw the slow one whole and magnify a few places in it. `labs/class-d.js` divides the cycle into 12 parts. In each, the magnifier holds one place and plays it in slow motion. It never pretends to play both at true relative speed.
+
 ## Sound
 
 `models/shaper.js` runs sound through any stage without memory. The `lab` shortcode's `worklet="shaper"` joins it to `worklets/shaper.js`, so the page and the audio thread run the same code. `sound.js` holds the player, the built-in sounds, and the drawings that sound labs share; the shortcode adds it whenever `worklet` is set. A lab with sound must start only on a click, start quietly, limit its peak, and match loudness before any comparison.

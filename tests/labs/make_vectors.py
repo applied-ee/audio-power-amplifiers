@@ -14,7 +14,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ("architectures", "bias", "distortion", "loudspeaker-load", "output-network", "power-supply", "protection", "sequencing"):
+for folder in ("architectures", "bias", "class-d", "distortion", "loudspeaker-load", "output-network", "power-supply", "protection", "sequencing"):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", folder))
 import architecture_model as am         # noqa: E402
 import bias_model as bm                 # noqa: E402
@@ -23,6 +23,7 @@ import load_model as lm                 # noqa: E402
 import network_model as nm             # noqa: E402
 import protection_model as pm           # noqa: E402
 import sequencing_model as qm           # noqa: E402
+import subsystems_model as cd           # noqa: E402
 import supply_model as sm               # noqa: E402
 
 POINTS = 12000                          # finer than the chapters use, so table error is small
@@ -152,6 +153,17 @@ def looping():
     return out
 
 
+def switching():
+    """The Class D stage: every switching edge, a few of them kept, and the harmonics at the switching node."""
+    out = []
+    for peak, f0, how in ((20, 1000, {}), (40, 1000, dict(dead=0)), (12, 1000, dict(dead=40e-9, fsw=200e3, load=4)), (30, 20e3, dict(fsw=200e3)), (40, 10e3, dict(fsw=800e3, dead=40e-9, load=16)),
+                          (28.6, 200, dict(res=1e-4)), (0, 1000, {})):
+        rows, top = cd.bridge(peak, f0, **how), min(19, int(20e3 / f0))
+        out.append({"peak": peak, "f0": f0, "how": how, "heat": sig(cd.stage_heat(peak, how.get("load", 8), how.get("fsw", 400e3))),
+                    "harmonics": [sig(v) for v in cd.node_harmonics(rows, f0, top)], "rows": [[sig(v) for v in r] for r in rows[::max(1, len(rows) // 25)]]})
+    return out
+
+
 def close(a, b):
     if isinstance(a, dict):
         return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
@@ -164,7 +176,7 @@ def close(a, b):
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "vectors.json")
-    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails(), "looping": looping(), "feeding": feeding(), "starting": json.loads(json.dumps(starting()))}
+    data = {"rail": am.RAIL, "follower": follower(), "clipping": clipping(), "warming": warming(), "guarding": guarding(), "rails": rails(), "looping": looping(), "feeding": feeding(), "starting": json.loads(json.dumps(starting())), "switching": switching()}
     if "--check" in sys.argv:
         if not close(data, json.load(open(path))):
             sys.exit("vectors.json is out of date: the Python model changed. Run make_vectors.py and review the difference.")

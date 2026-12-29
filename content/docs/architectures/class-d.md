@@ -228,6 +228,33 @@ The unloaded peak is a practical warning. A Class D amplifier driven hard at hig
 
 The inductor is also an audio component. Its core saturates if the current is too high, its inductance falls, and the current rises faster still. It must be rated for the peak load current plus the ripple.
 
+### Try It: Magnify the Switching
+
+Audio and switching differ in speed by hundreds of times, so no single graph can show both. The upper graph is one cycle of audio. The green frame marks the place that is magnified below it. The magnifier plays two switching cycles in slow motion, and then moves on.
+
+{{< lab name="class-d" models="switching" caption="Calculated live, for the running example without feedback. The magnifier runs hundreds of thousands of times slower than the amplifier." >}}
+**Included:** every switching edge, the dead time after it, the filter's exact response, and rails that can be pumped. The heat comes from the formula in [Class D]({{< relref "class-d#where-the-losses-go" >}}).
+
+**Left out:**
+
+- **Feedback.** This is the raw stage. A finished amplifier has far less distortion.
+- **What happens if the switches overlap.** With no dead time the lab looks perfect. A real stage would short its rails and be destroyed.
+- **The resistance and capacitance of the switches, and the time they take.** Edges are instant.
+- **A real loudspeaker.** The load is a resistor.
+
+**Assumed:** the clock is fixed, and the supply can charge a rail but never discharge it. The 2 W of fixed loss does not change with the switching frequency. In a real stage it would.
+{{< /lab >}}
+
+1. **[Look at silence](#lab=class-d&preset=quiet).** The node still swings the full 90 V, high for 50% of the time. The current sways in and out of the inductor, and its average is zero. The filter leaves 0.41 V of switching.
+2. **[Play a tone](#lab=class-d&preset=tone).** Watch *high for* in the magnifier. It climbs to about 71% near the top of the wave, and falls to 29% near the bottom. The audio is in that number and nowhere else.
+3. **[Use very few pulses](#lab=class-d&preset=coarse).** At 20 kHz audio and 200 kHz switching, ten pulses must describe a whole cycle, and they can be counted. The output is visibly rough. Now [switch at 800 kHz](#lab=class-d&preset=coarse&fsw=800). It is smooth, but the heat rises from 3.4 W to 6 W.
+4. **[Change the loudspeaker at 20 kHz](#lab=class-d&f0=20000&dead=0&load=4).** Into 4 Ω the treble is 4 dB too low. Into [16 Ω](#lab=class-d&f0=20000&dead=0&load=16) it is 1.6 dB too high. The filter suits one load only.
+5. **[Compare the heat](#lab=class-d&preset=tone&peak=40).** At full power this stage makes 5.3 W, and an ideal Class B stage makes 43 W.
+
+**The lesson:** the pulses carry the audio in their width, and the filter turns width back into voltage.
+
+*The same lab continues in [Class D Subsystems]({{< relref "class-d-subsystems#try-it-dead-time-and-pumping" >}}), with the faults.*
+
 ## Feedback
 
 Feedback has much to correct here: supply sag, dead time, and the filter. It also has less time in which to do it:
